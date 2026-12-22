@@ -1,0 +1,18 @@
+# Naufrages, served at https://www.libertarien.net/Naufrages/ (covers every country folder below it).
+#
+# The libertarien.net root .htaccess sends every unknown path to the React app.
+# Having RewriteEngine On here replaces those rules for this folder, so Apache
+# serves the index.html of each folder instead.
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_headers.c>
+  # Pages: always revalidated, so an update shows up at once.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
