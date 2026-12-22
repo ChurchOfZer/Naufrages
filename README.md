@@ -19,7 +19,7 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `tools/rates.mjs` | Downloads the exchange rates into `devises.js`. |
 | `tools/update.mjs` | Finds newer debt and inflation figures (IMF, AMECO, World Bank) and lists the ones to look up by hand. |
 | `tools/latest.json` | Figures newer than the charts, for the clocks and the tiles only. Absent until there are some. |
-| `tools/clocks.mjs` | Writes the flag, the crown, the PDF button, the debt clock, the debt/GDP ratio, the law clock, the currency menu and the link to the master page into every country page. |
+| `tools/clocks.mjs` | Writes the preview for social networks (headline and `comparaison-lien.png` of the page), the flag, the crown, the PDF button, the debt clock, the debt/GDP ratio, the law clock, the currency menu and the link to the master page into every country page. |
 | `tools/currency.mjs` | The flag and currency part of `clocks.mjs`, with the currency of each page. |
 | `tools/preview.mjs` | Takes `apercu.png` with Edge or Chrome. Run it, then `master.mjs`, after a change to the title, the introduction or the maps of the main page. |
 | `tools/regimes.mjs` | Which countries get a crown. |

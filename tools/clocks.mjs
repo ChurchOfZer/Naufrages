@@ -1,4 +1,4 @@
-// Writes the flag, the crown, the PDF button, the debt clock, the debt/GDP ratio, the law clock, the currency selector
+// Writes the preview for social networks, the flag, the crown, the PDF button, the debt clock, the debt/GDP ratio, the law clock, the currency selector
 // and the link to the master page into every country page.
 //
 //   node tools/clocks.mjs
@@ -7,6 +7,7 @@
 // it replaces what it wrote before. The clocks are estimates:
 // - debt: last known amount, plus last year's increase spread evenly over each second;
 // - laws: average of the last three known years, spread evenly over the current year.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -261,6 +262,27 @@ function note(dir) {
 
 const crownNote = (dir) => (regime(dir) ? `\n<!--clocks--><li><b>Couronne.</b> Elle signale les pays que l’institut suédois V-Dem ne classe pas parmi les démocraties. Celui-ci est une ${regime(dir)} en ${REGIME_YEAR} : ${MEANING[regime(dir)]}. Classement publié par <a href="${SOURCE}">Our World in Data</a>.</li><!--/clocks-->` : '');
 
+// What social networks show under a link to the page: its headline and the picture of its first chart.
+// The address of the picture changes with it, so that they fetch the new one.
+function preview(dir, html) {
+  const file = 'export/apercu-lien-1200x630/comparaison-lien.png', url = `https://www.libertarien.net/Naufrages/${dir}/`;
+  const headline = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').replaceAll('"', '&quot;').trim();
+  const name = html.match(/<title>(.+?) 1974–2025/)[1];
+  const hash = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, dir, file))).digest('hex').slice(0, 8);
+  const text = `${headline}. Graphiques année par année, tableau complet et sources.`;
+  return `<!--clocks--><meta name="description" content="${text}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NAUFRAGES : ${name}, 1974–2025">
+<meta property="og:description" content="${text}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${url}${file}?v=${hash}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graphique. ${headline}.">
+<meta name="twitter:card" content="summary_large_image"><!--/clocks-->`;
+}
+
 function once(text, from, to, where) {
   if (text.split(from).length !== 2) throw new Error(`${where}: expected exactly one "${from}"`);
   return text.replace(from, () => to);
@@ -276,6 +298,7 @@ export function render(dir, html) {
       '<nav class="lt"><a href="https://www.libertarien.net/Naufrages/">Naufrages</a><a href="https://libertarien.net/" target="_blank" rel="noopener">Libertarien.net</a></nav>', dir);
     t = once(t, 'align-items:center;font-size:14px;font-weight:600}', 'align-items:center;gap:18px;font-size:14px;font-weight:600}.lt a{line-height:38px}', dir);
   }
+  t = once(t, '</title>', `</title>\n${preview(dir, t)}`, dir);
   t = once(t, '</style>', `/*clocks*/${CSS}\n${CURRENCY_CSS}/*/clocks*/\n</style>`, dir);
   t = once(t, '</h1>', `</h1>${block(dir) && '\n'}${block(dir)}`, dir);
   t = currency(dir, t);
