@@ -35,8 +35,24 @@ footer h2{margin-bottom:10px}footer li{margin:7px 0;max-width:85ch}footer ul{pad
 details{margin:28px 0 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary:before{content:"+";margin-right:10px;color:var(--red);font-size:22px}details[open] summary:before{content:"–"}
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--grid)}th{vertical-align:bottom;min-width:92px;font-weight:600}
 @media(max-width:820px){.p{grid-template-columns:minmax(0,1fr)}.bar{gap:0 16px}#yr{width:34vw}}
+/*clocks*/.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:26px 0 28px}.ck>div{border-top:2px solid var(--ink);padding-top:10px;container-type:inline-size}
+.ck p{margin:0;max-width:none;font-size:14px;color:var(--mut)}.ck .h{color:var(--ink);font-weight:600}.ck .h span{font-weight:400;color:var(--mut)}
+.ck .n{font:600 clamp(22px,7.2cqi,42px)/1.25 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;margin:2px 0 4px}.ck b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.ck{grid-template-columns:minmax(0,1fr)}}/*/clocks*/
 </style></head><body><main>
 <header><nav class="lt"><a href="https://www.libertarien.net/Naufrages/">Naufrages</a><a href="https://libertarien.net/" target="_blank" rel="noopener">Libertarien.net</a></nav><h1>Depuis 1974, la dette publique belge a été multipliée par 4,9, l’économie par 2,6</h1>
+<!--clocks--><div class="ck">
+<div><p class="h">Dette publique à cet instant <span>(estimation)</span></p>
+<p class="n" id="ck-d" role="timer" data-v="692832000000" data-r="1546.537" data-t="2026-01-01T00:00:00Z">692 832 000 000<span> €</span></p>
+<p>+ 1 547 € par seconde, au rythme de 2025. Dernier chiffre connu : 693 milliards d’euros, fin 2025.</p></div>
+<div><p class="h">Pages du Moniteur belge depuis le 1<sup>er</sup> janvier <span>(estimation)</span></p>
+<p class="n" id="ck-l" role="timer" data-y="124133.333" data-u="page">124 133 pages par an</p>
+<p>Prochaine page dans <b id="ck-c">…</b>, au rythme moyen de 2021, 2024 et 2025.</p></div>
+</div><script>{const e=i=>document.getElementById(i),d=e('ck-d'),l=e('ck-l'),c=e('ck-c'),f=v=>Math.floor(v).toLocaleString('fr-FR').replace(/\s/g,'\u00a0'),z=v=>String(v).padStart(2,'0');
+const tick=()=>{const t=Date.now();if(d)d.firstChild.data=f(+d.dataset.v+d.dataset.r*(t-Date.parse(d.dataset.t))/1e3);
+if(l){const y=new Date(t).getUTCFullYear(),a=Date.UTC(y,0),b=Date.UTC(y+1,0),x=l.dataset.y*(t-a)/(b-a),s=Math.ceil((1-x%1)*(b-a)/l.dataset.y/1e3),j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;
+l.textContent=f(x)+'\u00a0'+l.dataset.u+(x<2?'':'s');c.textContent=(j?j+'\u00a0j ':'')+(j||h?z(h)+'\u00a0h ':'')+z(m)+'\u00a0min '+z(s%60)+'\u00a0s'}};
+tick();setInterval(tick,matchMedia('(prefers-reduced-motion:reduce)').matches?1e3:100)}</script><!--/clocks-->
 <p>Évolution hors inflation, 1974 = 1. L’échelle double à chaque graduation.</p>
 <svg id="idx" height="400" role="img" aria-label="Évolution depuis 1974, hors inflation"></svg></header>
 <div class="bar"><label for="yr">Année <input type="range" id="yr" min="1974" max="2025" value="2025"></label><output id="yo" for="yr">2025</output>
@@ -44,7 +60,8 @@ details{margin:28px 0 0}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <div id="ps"></div>
 <details><summary>Toutes les données, année par année (montants en milliards d’euros courants)</summary><div class="scroll"><table id="t"></table></div></details>
 </main><footer><div><h2>Ce que mesurent ces courbes, et leurs trous</h2><ul>
-<li><b>Aucune série officielle homogène ne couvre tout depuis 1974.</b> Les années manquantes restent vides ; rien n’est estimé.</li>
+<li><b>Aucune série officielle homogène ne couvre tout depuis 1974.</b> Les années manquantes restent vides ; rien n’est estimé dans les courbes ni dans le tableau.</li>
+<!--clocks--><li><b>Compteurs.</b> Les compteurs en haut de page sont des estimations, pas des relevés : personne ne publie ces chiffres en temps réel. Dette : dernier montant connu, fin 2025, augmenté chaque seconde au rythme de 2025. Pages : moyenne annuelle de 2021, 2024 et 2025, répartie également sur l’année en cours, selon les mêmes comptages que les graphiques. Le compteur du Moniteur mesure un volume de pages, pas un nombre de lois.</li><!--/clocks-->
 <li><b>Agents publics.</b> Emploi des administrations publiques en comptabilité nationale, <a href="https://www.oecd.org/en/publications/oecd-economic-outlook_16097408.html">Perspectives économiques de l’OCDE</a>.</li>
 <li><b>Dette.</b> Total : <a href="https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en">AMECO</a>, Commission européenne. Par niveau : OCDE, total des passifs ; ces montants dépassent la définition européenne.</li>
 <li><b>Lois.</b> Le Moniteur et la base Justel refusent la consultation automatique : aucun décompte annuel des lois, arrêtés et décrets n’a pu être établi. Pages du Moniteur : <a href="https://fr.wikipedia.org/wiki/Moniteur_belge">relevé publié sur Wikipédia</a> jusqu’en 2021 et <a href="https://www.dhnet.be/dernieres-depeches/2026/01/07/plus-de-100000-pages-au-moniteur-belge-pour-la-cinquieme-annee-daffilee-L4UFCRCODVFOHBXQ7CYIF7LJ34/">presse belge</a> pour 2024 et 2025. Le journal contient aussi des avis et des annonces : il mesure un volume, pas un nombre de lois.</li>

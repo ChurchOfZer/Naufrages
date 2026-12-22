@@ -35,8 +35,24 @@ footer h2{margin-bottom:10px}footer li{margin:7px 0;max-width:85ch}footer ul{pad
 details{margin:28px 0 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary:before{content:"+";margin-right:10px;color:var(--red);font-size:22px}details[open] summary:before{content:"–"}
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--grid)}th{vertical-align:bottom;min-width:92px;font-weight:600}
 @media(max-width:820px){.p{grid-template-columns:minmax(0,1fr)}.bar{gap:0 16px}#yr{width:34vw}}
+/*clocks*/.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:26px 0 28px}.ck>div{border-top:2px solid var(--ink);padding-top:10px;container-type:inline-size}
+.ck p{margin:0;max-width:none;font-size:14px;color:var(--mut)}.ck .h{color:var(--ink);font-weight:600}.ck .h span{font-weight:400;color:var(--mut)}
+.ck .n{font:600 clamp(22px,7.2cqi,42px)/1.25 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;margin:2px 0 4px}.ck b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.ck{grid-template-columns:minmax(0,1fr)}}/*/clocks*/
 </style></head><body><main>
 <header><nav class="lt"><a href="https://www.libertarien.net/Naufrages/">Naufrages</a><a href="https://libertarien.net/" target="_blank" rel="noopener">Libertarien.net</a></nav><h1>Depuis 1981, la dette publique canadienne a été multipliée par près de 5, l’économie par 2,7</h1>
+<!--clocks--><div class="ck">
+<div><p class="h">Dette publique à cet instant <span>(estimation)</span></p>
+<p class="n" id="ck-d" role="timer" data-v="4142260000000" data-r="7635.562" data-t="2026-01-01T00:00:00Z">4 142 260 000 000<span> $</span></p>
+<p>+ 7 636 $ par seconde, au rythme de 2025. Dernier chiffre connu : 4 142 milliards de dollars, fin 2025.</p></div>
+<div><p class="h">Lois, règlements et décrets fédéraux depuis le 1<sup>er</sup> janvier <span>(estimation)</span></p>
+<p class="n" id="ck-l" role="timer" data-y="1560.000" data-u="texte">1 560 textes par an</p>
+<p>Prochain texte dans <b id="ck-c">…</b>, au rythme moyen de 2023 à 2025.</p></div>
+</div><script>{const e=i=>document.getElementById(i),d=e('ck-d'),l=e('ck-l'),c=e('ck-c'),f=v=>Math.floor(v).toLocaleString('fr-FR').replace(/\s/g,'\u00a0'),z=v=>String(v).padStart(2,'0');
+const tick=()=>{const t=Date.now();if(d)d.firstChild.data=f(+d.dataset.v+d.dataset.r*(t-Date.parse(d.dataset.t))/1e3);
+if(l){const y=new Date(t).getUTCFullYear(),a=Date.UTC(y,0),b=Date.UTC(y+1,0),x=l.dataset.y*(t-a)/(b-a),s=Math.ceil((1-x%1)*(b-a)/l.dataset.y/1e3),j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;
+l.textContent=f(x)+'\u00a0'+l.dataset.u+(x<2?'':'s');c.textContent=(j?j+'\u00a0j ':'')+(j||h?z(h)+'\u00a0h ':'')+z(m)+'\u00a0min '+z(s%60)+'\u00a0s'}};
+tick();setInterval(tick,matchMedia('(prefers-reduced-motion:reduce)').matches?1e3:100)}</script><!--/clocks-->
 <p>Évolution hors inflation, 1981 = 1. L’échelle double à chaque graduation. Dette publique : fédéral, provinces, territoires et municipalités.</p>
 <svg id="idx" height="400" role="img" aria-label="Évolution depuis 1981, hors inflation"></svg></header>
 <div class="bar"><label for="yr">Année <input type="range" id="yr" min="1974" max="2025" value="2025"></label><output id="yo" for="yr">2025</output>
@@ -44,7 +60,8 @@ details{margin:28px 0 0}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <div id="ps"></div>
 <details><summary>Toutes les données, année par année (montants en milliards de dollars courants)</summary><div class="scroll"><table id="t"></table></div></details>
 </main><footer><div><h2>Ce que mesurent ces courbes, et leurs trous</h2><ul>
-<li><b>Aucune série officielle homogène ne couvre tout depuis 1974.</b> Les années manquantes restent vides ; rien n’est estimé.</li>
+<li><b>Aucune série officielle homogène ne couvre tout depuis 1974.</b> Les années manquantes restent vides ; rien n’est estimé dans les courbes ni dans le tableau.</li>
+<!--clocks--><li><b>Compteurs.</b> Les compteurs en haut de page sont des estimations, pas des relevés : personne ne publie ces chiffres en temps réel. Dette : dernier montant connu, fin 2025, augmenté chaque seconde au rythme de 2025. Textes : moyenne annuelle de 2023 à 2025, répartie également sur l’année en cours, selon les mêmes comptages que les graphiques.</li><!--/clocks-->
 <li><b>Agents publics.</b> Le total vient de l’<a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1410002701">Enquête sur la population active</a> : moyenne annuelle, depuis 1976, sociétés d’État comprises, militaires exclus. Le détail par niveau vient d’une <a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=1010002501">autre statistique</a>, qui s’arrête en 2011 et compte à part les sociétés d’État : les trois niveaux ne s’additionnent donc pas au total. Une nouvelle méthode de comptage crée la marche de 2001. Les hôpitaux, universités et collèges sont comptés avec les provinces.</li>
 <li><b>Dette publique.</b> Total des passifs en valeur comptable au 31 décembre : obligations, mais aussi engagements de retraite et comptes à payer. C’est plus large que la dette nette ou les « déficits accumulés » cités dans les budgets. Statistique Canada, tableaux <a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610053201">36-10-0532</a>, <a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610053301">0533</a>, <a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610053501">0535</a> et <a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610053601">0536</a> jusqu’en 1989, puis <a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610058001">36-10-0580</a>. Sur l’année commune, 1990, les deux séries diffèrent de 1 %. Le total dépasse un peu la somme des niveaux, car il couvre d’autres administrations.</li>
 <li><b>Dette locale.</b> Même source. Elle comprend les municipalités et les conseils scolaires.</li>
