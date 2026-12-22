@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES, clocks } from './clocks.mjs';
 import { BUTTON_CSS, CODE, DAY, RATE, RATES_DAY, VERSION, flag, pdfButton, PACE_CSS, pace } from './currency.mjs';
+import { HERITAGE_EDITION } from './rules.mjs';
 import { indicators } from './panels.mjs';
 import { CROWNED, NOT_RATED, SOURCE, YEAR as REGIME_YEAR, crown, regime } from './regimes.mjs';
 
@@ -87,7 +88,7 @@ const names = Object.fromEntries(list.map((c) => [c.dir, c.name]));
 const listed = (dirs) => dirs.map((d) => names[d]).sort((p, q) => p.localeCompare(q, 'fr')).join(', ').replace(/, ([^,]+)$/, ' et $1');
 
 // What the tiles can be sorted by. of(country): [value, year], or nothing; a figure from before `since` does not count.
-// name: in the menu and in the tile; unit: '%', 't' (% with two decimals), 'n' (people, in thousands), 'i' (count), 'f' (mark), 'r' (per 1,000 inhabitants),
+// name: in the menu and in the tile; unit: '%', 't' (% with two decimals), 'n' (people, in thousands), 'i' (count), 'f' (mark), 'r' (per 1,000 inhabitants, or any figure with one decimal),
 // 'k' (per million inhabitants) or 'j' (day of the year, from a share of GDP). A figure of year 0 has no year of its own.
 const latest = (o) => { const y = Object.keys(o ?? {}).at(-1); return y && [o[y], +y]; };
 const perHead = (o, people) => { const l = latest(o); return l && people?.[l[1]] && [l[0] / people[l[1]] * 1e3, l[1]]; };
@@ -113,7 +114,8 @@ const CRITERIA = [
   ['u', 'Armée et police', 'Policiers pour 1 000 habitants', 'r', (c) => perHead(c.more.officers, c.more.people), 'Les pays ne comptent pas tous les mêmes corps.'],
   ['k', POLICE, 'Tués par la police, par million d’habitants', 'k', (c) => deaths(c) && [deaths(c).rate, deaths(c).year], 'Chiffres nationaux ou, à défaut, décompte mondial de 2021. Les définitions varient, et un chiffre bas peut n’être qu’un chiffre caché.'],
   ['z', POLICE, 'Tués par la police, en un an', 'i', (c) => deaths(c) && [deaths(c).killed, deaths(c).year], 'Chiffres nationaux ou, à défaut, décompte mondial de 2021. Les définitions varient, et un chiffre bas peut n’être qu’un chiffre caché.'],
-  ['x', RULES, 'Liberté économique, sur 10', 'f', (c) => c.more.rules.free && [c.more.rules.free.all[c.more.rules.free.year], c.more.rules.free.year], 'Indice de l’institut Fraser : plus la note est haute, plus l’économie est libre.'],
+  ['x', RULES, 'Liberté économique, indice Fraser, sur 10', 'f', (c) => c.more.rules.free && [c.more.rules.free.all[c.more.rules.free.year], c.more.rules.free.year], 'Plus la note est haute, plus l’économie est libre.'],
+  ['hf', RULES, 'Liberté économique, indice Heritage, sur 100', 'r', (c) => c.more.rules.heritage && [c.more.rules.heritage.value, 0], `Édition ${HERITAGE_EDITION.year} de la fondation Heritage : plus la note est haute, plus l’économie est libre. Elle ne note pas les pays en guerre ou sans chiffres fiables.`],
   ['w', RULES, 'Normes sur les produits, depuis 1995', 'i', (c) => c.more.rules.norms?.total && [c.more.rules.norms.total, 0], 'Règles notifiées à l’Organisation mondiale du commerce, celles de l’Union européenne comprises pour ses membres. Un pays peut en déclarer peu et en avoir beaucoup.'],
   ['l', RULES, 'Textes sur le travail', 'i', (c) => c.more.rules.labour && [c.more.rules.labour.value, c.more.rules.labour.year], 'Textes sur le travail et la sécurité sociale recensés par l’Organisation internationale du travail, dont le registre n’est pas exhaustif.'],
   ['e', RULES, 'Ordres professionnels', 'i', (c) => c.more.rules.orders && [c.more.rules.orders.value, 0], 'Décomptes nationaux de 2017 à 2026, plus anciens pour la Colombie et le Liban. Les pays ne donnent pas tous le même sens au mot.'],

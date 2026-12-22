@@ -8,7 +8,7 @@ Live at **https://www.libertarien.net/Naufrages/**
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The master page, NAUFRAGES: a world map and a map of Europe with a link to each country, the list of the debts that are falling, then one tile per country with its flag, a small chart, the debt/GDP ratio, inflation, unemployment, tax freedom day and a live debt clock. One menu sorts the tiles by any of 25 figures, in either direction, another converts all the clocks, and one button downloads every page as PDF in a ZIP file. Written by `tools/master.mjs`. |
+| `index.html` | The master page, NAUFRAGES: a world map and a map of Europe with a link to each country, the list of the debts that are falling, then one tile per country with its flag, a small chart, the debt/GDP ratio, inflation, unemployment, tax freedom day and a live debt clock. One menu sorts the tiles by any of 26 figures, in either direction, another converts all the clocks, and one button downloads every page as PDF in a ZIP file. Written by `tools/master.mjs`. |
 | `<Country>/index.html` | The country page: interactive charts, a currency menu, a PDF button, the full data table, definitions and sources. Apart from the flag, the currency menu and the PDF button it is one self-contained file, with no build step. |
 | `<Country>/export/` | The same charts as images (`site-1600x900`, `site-svg`, `reseaux-1080x1350`, `apercu-lien-1200x630`), the data as CSV, a standalone copy of the page and texts for social media. The charts added by `tools/panels.mjs` are in the CSV and the standalone copy, not in the images. |
 | `apercu.png` | The picture social networks show under a link to the main page: a snapshot of its top. |
@@ -112,6 +112,7 @@ and publish `devises.js` with the pages.
 - South Africa raised its GDP in October 2026, from 2018 onwards: its ratios are recomputed. Taxes of Pakistan and Somalia come from the OECD.
 - The counters of product rules and labour texts extend the last known total at the pace of the last years. Where the total does not rise steadily, the page shows it without a counter.
 - An average property tax rate (tax divided by the value of housing) is only given where the statistical office publishes the value of dwellings; elsewhere the page shows the share of GDP.
+- Economic freedom: two indices with nearly the same name, both named on the pages. Fraser Institute, 0 to 10, two years late, drawn as a chart; Heritage Foundation, 0 to 100, typed by hand in `HERITAGE` (`tools/rules.mjs`) from the first page of its yearly report.
 - Killings by the police: national sources first, then the worldwide count of 2021 (Small Arms Survey). Its zeros mostly mean “not published” and are left out.
 
 ## Crowns

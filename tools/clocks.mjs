@@ -274,10 +274,11 @@ function ruleClocks(dir) {
 const last = (o) => Object.entries(o ?? {}).at(-1);
 /** Figures without a yearly pace. */
 function facts(dir) {
-  const { free, land, noLandTax, orders, professions } = rules(dir), k = killedRate(dir), out = [];
+  const { free, heritage, land, noLandTax, orders, professions } = rules(dir), nth = (n) => `${n}<sup>${n === 1 ? 'er' : 'e'}</sup>`, k = killedRate(dir), out = [];
   const add = (title, value, text) => out.push(`<div><p class="h">${title}</p><p class="v">${value}</p><p>${text}</p></div>`);
-  if (free) add('Liberté économique', `${fr(free.all[free.year], 2)}${NB}/${NB}10`, `${free.rank}<sup>${free.rank === 1 ? 'er' : 'e'}</sup> sur ${free.of} en ${free.year}`);
-  if (dir === 'Quebec') add('Liberté économique', `${fr(QUEBEC_FREEDOM.value, 2)}${NB}/${NB}10`, 'dernier des 60 États américains et provinces canadiennes');
+  if (free) add('Liberté économique, indice Fraser', `${fr(free.all[free.year], 2)}${NB}/${NB}10`, `${nth(free.rank)} sur ${free.of}, chiffres de ${free.year}`);
+  if (heritage) add('Liberté économique, indice Heritage', `${fr(heritage.value, 1)}${NB}/${NB}100`, `${nth(heritage.rank)} sur ${heritage.of}, édition ${heritage.year}`);
+  if (dir === 'Quebec') add('Liberté économique, indice Fraser', `${fr(QUEBEC_FREEDOM.value, 2)}${NB}/${NB}10`, 'dernier des 60 États américains et provinces canadiennes');
   if (noLandTax) add('Impôt foncier', `0${NB}%`, 'pas d’impôt annuel sur les biens immobiliers');
   else if (land?.measured) add('Impôt foncier', `${fr(last(land.rate)[1], 2)}${NB}%`, `${dir === 'Quebec' ? 'de la valeur imposable des immeubles' : 'de la valeur des logements'}, chaque année (${last(land.rate)[0]})`);
   else if (land) add('Impôt foncier', `${fr(last(land.gdp)[1], 2)}${NB}%`, `du PIB (${last(land.gdp)[0]}) ; taux moyen non connu`);

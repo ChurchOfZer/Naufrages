@@ -87,6 +87,21 @@ const MEASURED = 'AUS AUT BEL BGR CAN CHL CZE DEU DNK ESP EST FIN FRA GBR GRC HR
 // Québec: taxes of the 1,008 local municipalities in 2025 (item CRAIX00015 of their accounts) and value of the taxable property (item CIALX02147), in dollars.
 export const QUEBEC_LAND = { year: 2025, tax: 17.932e9, value: 1850.1e9 };
 // Economic Freedom of North America 2026, all levels of government: not on the same scale as the world index.
+// The other index, of the Heritage Foundation: score out of 100 and rank, copied from the table on the first page of the report. A new edition comes out every winter.
+// Not ranked: Iraq, Libya, Somalia, Ukraine, Yemen; not covered: Andorra, Cayman Islands, Liechtenstein, Monaco, Québec.
+export const HERITAGE_EDITION = { year: 2026, of: 176, url: 'https://static.heritage.org/index/pdf/2026/2026_indexofeconomicfreedom.pdf' };
+export const HERITAGE = {
+  ZAF: [58.6, 100], ALB: [68, 46], DZA: [45.8, 163], SAU: [65.4, 59], ARG: [57.4, 106], BGD: [54.8, 120], BLR: [49.1, 150], BOL: [42.4, 168], BIH: [63.1, 76],
+  BRA: [52.4, 134], CHL: [74.3, 17], CHN: [48.3, 154], COL: [59.8, 91], CRI: [69.1, 37], EGY: [50.3, 146], ARE: [71.9, 23], ETH: [48.1, 155], GEO: [69.6, 35],
+  GHA: [57.3, 107], IND: [52.5, 132], IDN: [65.1, 60], IRN: [41.8, 169], ISL: [75, 16], KAZ: [64.2, 68], KWT: [59.9, 90], LAO: [50.9, 141], LBN: [43.1, 166],
+  LUX: [79.7, 6], MDG: [57, 108], MYS: [68, 45], MLI: [52.1, 135], MAR: [61.8, 83], MEX: [59.8, 92], MNG: [63.9, 69], MNE: [63.8, 70], NPL: [52.9, 129],
+  NER: [51, 140], NGA: [54.8, 119], NZL: [77.8, 12], OMN: [68.5, 39], UGA: [52.4, 133], PAK: [48.9, 152], PAN: [64.9, 63], PRY: [66.4, 55], PER: [66.3, 56],
+  PHL: [62.9, 77], QAT: [70.2, 31], ROU: [65.4, 58], RUS: [50.3, 145], RWA: [56.5, 110], SEN: [53.2, 126], TWN: [79.8, 5], THA: [62.2, 82], TGO: [51.6, 138],
+  TUR: [55, 117], VEN: [27.3, 174], VNM: [64.4, 66], ZWE: [35.2, 172], AUT: [69.8, 33], BEL: [69.2, 36], BGR: [68.9, 38], HRV: [67.5, 49], ESP: [66.8, 53],
+  EST: [78.7, 9], USA: [72.8, 22], FIN: [76.6, 13], FRA: [64.6, 65], GRC: [63.2, 75], HUN: [62.5, 79], IRL: [83.3, 3], ITA: [63.3, 73], JPN: [70.3, 30],
+  LTU: [75.3, 15], NLD: [78.5, 10], POL: [68.5, 40], PRT: [71.2, 27], GBR: [70.4, 29], SVN: [69.7, 34], SWE: [77.8, 11], CZE: [73.2, 20], DEU: [71.7, 24],
+  AUS: [80.1, 4], CAN: [75.6, 14], KOR: [73.7, 19], CUB: [25.2, 175], DNK: [79, 7], NOR: [78.8, 8], CHE: [83.7, 2],
+};
 export const QUEBEC_FREEDOM = { value: 6.99, rank: 60, of: 60 };
 
 // Numbers of the countries at the WTO (ISO 3166); U918 is the European Union.
@@ -203,6 +218,7 @@ export function rules(dir) {
     o.labour = { year, value, from: y0, pace: steady ? (value - v0) / (year - y0) : 0 };
   }
   if (ORDERS[dir]) { const [value, what, year, url, name] = ORDERS[dir]; o.orders = { value, what, year, url, name }; }
+  if (HERITAGE[iso]) o.heritage = { value: HERITAGE[iso][0], rank: HERITAGE[iso][1], ...HERITAGE_EDITION };
   if (PROFESSIONS[iso]) o.professions = PROFESSIONS[iso];
   if (dir === 'Quebec') { o.land = { gdp: {}, rate: { [QUEBEC_LAND.year]: +(QUEBEC_LAND.tax / QUEBEC_LAND.value * 100).toPrecision(3) }, measured: true }; }
   if (NO_LAND_TAX.includes(dir)) o.noLandTax = true;
