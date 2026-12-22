@@ -6,7 +6,7 @@ export const SOURCE = 'https://ourworldindata.org/grapher/political-regime';
 
 const ELECTORAL = ['Albanie', 'Algerie', 'Bosnie-Herzegovine', 'Egypte', 'Ethiopie', 'Georgie', 'Hongrie', 'Inde', 'Indonesie', 'Irak', 'Iran', 'Kazakhstan', 'Liban', 'Mexique', 'Ouganda',
   'Pakistan', 'Philippines', 'Russie', 'Rwanda', 'Thailande', 'Togo', 'Turquie', 'Ukraine', 'Venezuela', 'Zimbabwe'];
-const CLOSED = ['Arabie-saoudite', 'Bangladesh', 'Bielorussie', 'Chine', 'Emirats-arabes-unis', 'Koweit', 'Laos', 'Libye', 'Madagascar', 'Mali', 'Maroc', 'Niger', 'Oman', 'Qatar', 'Somalie', 'Viet-Nam', 'Yemen'];
+const CLOSED = ['Arabie-saoudite', 'Bangladesh', 'Bielorussie', 'Chine', 'Cuba', 'Emirats-arabes-unis', 'Koweit', 'Laos', 'Libye', 'Madagascar', 'Mali', 'Maroc', 'Niger', 'Oman', 'Qatar', 'Somalie', 'Viet-Nam', 'Yemen'];
 export const NOT_RATED = ['Andorre', 'Iles-Caimans', 'Liechtenstein', 'Monaco'];
 
 /** "autocratie électorale", "autocratie fermée", or undefined for a democracy or a country V-Dem does not rate. */

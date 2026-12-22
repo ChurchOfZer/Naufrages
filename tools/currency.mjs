@@ -7,8 +7,11 @@ import { fileURLToPath } from 'node:url';
 import { YEAR, crown, regime } from './regimes.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = new Function(`return ${fs.readFileSync(path.join(ROOT, 'devises.js'), 'utf8').match(/\/\*cours\*\/([\s\S]*?)\/\*fin\*\//)[1]}`)();
-export const VERSION = DATA.jour; // in the address of devises.js, so that browsers fetch new rates
+const JS = fs.readFileSync(path.join(ROOT, 'devises.js'), 'utf8'), DATA = new Function(`return ${JS.match(/\/\*cours\*\/([\s\S]*?)\/\*fin\*\//)[1]}`)();
+export const RATES_DAY = DATA.jour;
+const md5 = (text) => crypto.createHash('md5').update(text).digest('hex').slice(0, 8);
+// In the address of devises.js, so that browsers fetch a new version of it.
+export const VERSION = md5(JS);
 export const DAY = new Date(`${DATA.jour}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // Currency of each page. Somalia's budget, debt and GDP are kept in US dollars.
@@ -16,7 +19,7 @@ export const CODE = {
   'Afrique-du-Sud': 'ZAR', Albanie: 'ALL', Algerie: 'DZD', Allemagne: 'EUR', Andorre: 'EUR', 'Arabie-saoudite': 'SAR', Argentine: 'ARS',
   Australie: 'AUD', Autriche: 'EUR', Bangladesh: 'BDT', Belgique: 'EUR', Bielorussie: 'BYN', Bolivie: 'BOB', 'Bosnie-Herzegovine': 'BAM',
   Bresil: 'BRL', Bulgarie: 'EUR', Canada: 'CAD', Chili: 'CLP', Chine: 'CNY', Colombie: 'COP', 'Coree-du-Sud': 'KRW', 'Costa-Rica': 'CRC',
-  Croatie: 'EUR', Danemark: 'DKK', Egypte: 'EGP', 'Emirats-arabes-unis': 'AED', Espagne: 'EUR', Estonie: 'EUR', 'Etats-Unis': 'USD', Ethiopie: 'ETB',
+  Croatie: 'EUR', Cuba: 'CUP', Danemark: 'DKK', Egypte: 'EGP', 'Emirats-arabes-unis': 'AED', Espagne: 'EUR', Estonie: 'EUR', 'Etats-Unis': 'USD', Ethiopie: 'ETB',
   Finlande: 'EUR', France: 'EUR', Georgie: 'GEL', Ghana: 'GHS', Grece: 'EUR', Hongrie: 'HUF', 'Iles-Caimans': 'KYD', Inde: 'INR', Indonesie: 'IDR',
   Irak: 'IQD', Iran: 'IRR', Irlande: 'EUR', Islande: 'ISK', Italie: 'EUR', Japon: 'JPY', Kazakhstan: 'KZT', Koweit: 'KWD', Laos: 'LAK', Liban: 'LBP',
   Libye: 'LYD', Liechtenstein: 'CHF', Lituanie: 'EUR', Luxembourg: 'EUR', Madagascar: 'MGA', Malaisie: 'MYR', Mali: 'XOF', Maroc: 'MAD',
@@ -28,7 +31,8 @@ export const CODE = {
 };
 /** Units of a currency for one US dollar, latest rate. */
 export const RATE = (code) => DATA.m[code][5];
-const NOTE = { Irak: ' De 1991 à 1999, sous embargo, le dinar n’a pas de cours utilisable : les montants courants convertis s’interrompent.' };
+const NOTE = { Irak: ' De 1991 à 1999, sous embargo, le dinar n’a pas de cours utilisable : les montants courants convertis s’interrompent.',
+  Cuba: ' Jusqu’en 2020, le cours officiel de 1 peso pour 1 dollar ne valait que pour l’État et ses entreprises : la population changeait à 24 pesos pour 1 dollar. Les montants convertis de ces années sont donc très surévalués. Depuis 2021, les cours sont ceux de la Commission économique des Nations unies pour l’Amérique latine (CEPAL).' };
 
 // A currency that has lost a lot since 2025 makes the converted counter lower than the charts.
 const fall = (dir) => {
@@ -36,8 +40,12 @@ const fall = (dir) => {
   return now && lost >= 15 ? ` ${feminine ? 'La' : 'Le'} ${name[0].toLowerCase()}${name.slice(1)} vaut ${lost} % de moins, en dollars, qu’en moyenne en 2025 : convertie, la dette du compteur est donc plus basse que celle des graphiques.` : '';
 };
 
+// Counters that go up are red, those that go down green.
+export const PACE_CSS = '.up{color:var(--red)}.dn{color:light-dark(#0b7d3e,#4fc37f)}';
+export const pace = (rate) => (rate < 0 ? 'dn' : 'up');
+
 // In the address of pdf.js, so that browsers fetch a new version of it.
-export const PDF_VERSION = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'pdf.js'))).digest('hex').slice(0, 8);
+export const PDF_VERSION = md5(fs.readFileSync(path.join(ROOT, 'pdf.js')));
 
 /** Image tag of a flag; its width follows the real proportions of the flag. */
 export function flag(dir, height, base) {
@@ -56,7 +64,8 @@ export function flag(dir, height, base) {
 /** Menu with the page's own currency; devises.js adds the others. */
 export const menu = (dir, attributes) => `<select ${attributes}><option value="${CODE[dir]}">${DATA.m[CODE[dir]][0]}</option></select>`;
 
-export const BUTTON_CSS = `.b{font:600 14px/1.2 Inter,sans-serif;min-height:44px;padding:0 14px;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:4px;cursor:pointer}.b:hover{border-color:var(--red)}.b[disabled]{cursor:progress;color:var(--mut)}.cr{fill:light-dark(#b87b00,#e8b63c)}`;
+// "button.b": the legends of the charts have a class b too.
+export const BUTTON_CSS = `button.b{font:600 14px/1.2 Inter,sans-serif;min-height:44px;padding:0 14px;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:4px;cursor:pointer}button.b:hover{border-color:var(--red)}button.b[disabled]{cursor:progress;color:var(--mut)}.cr{fill:light-dark(#b87b00,#e8b63c)}`;
 export const CSS = `${BUTTON_CSS}
 .pays{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:none!important;margin:0 0 16px!important;font-size:18px;font-weight:600}.pays .b{margin-left:auto}.pays .re{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:400;color:var(--mut)}.pays .re svg{width:20px;flex:none}.pays img{display:block;box-shadow:0 0 0 1px var(--grid)}
 .ck .h:has(select){display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}#dc{font-size:14px;min-height:32px;padding:0 6px;margin:2px 0}
@@ -70,7 +79,7 @@ export const pdfButton = (base) => `document.getElementById('pdf').onclick=e=>{c
 /** Note at the bottom of the page. */
 export function note(dir, hasClock, html) {
   const own = DATA.m[CODE[dir]][1], current = html.includes('<option value="n">');
-  return `<li><b>Devises.</b> Les montants sont en ${own}, sauf si une autre devise est choisie. Ceux « de 2025 » sont alors convertis au cours moyen de 2025${current ? ', les montants courants au cours moyen de chaque année' : ''}${hasClock ? ` et le compteur au cours du ${DAY}` : ''}.${current ? ' Un montant courant converti varie donc aussi avec le cours. Avant 1999, l’écu remplace l’euro.' : ''}${current ? ' Quand le cours officiel était fictif, il est remplacé par le cours corrigé de la Banque mondiale.' : ''}${NOTE[dir] || ''}${hasClock ? fall(dir) : ''} Sources : <a href="https://data.imf.org/en/datasets/IMF.RES:WEO">FMI</a>, <a href="https://data.worldbank.org/indicator/PA.NUS.FCRF">Banque mondiale</a>, <a href="https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a/default/table">Eurostat</a>${hasClock ? ', <a href="https://github.com/fawazahmed0/exchange-api">exchange-api</a> pour le cours du jour' : ''}. Le peso argentin, le rial iranien, le riyal yéménite, la livre libanaise, le bolivar et le ZiG, trop instables, ne sont proposés que sur leur propre page.</li>`;
+  return `<li><b>Devises.</b> Les montants sont en ${own}, sauf si une autre devise est choisie. Ceux « de 2025 » sont alors convertis au cours moyen de 2025${current ? ', les montants courants au cours moyen de chaque année' : ''}${hasClock ? ` et le compteur au cours du ${DAY}` : ''}.${current ? ' Un montant courant converti varie donc aussi avec le cours. Avant 1999, l’écu remplace l’euro.' : ''}${current && dir !== 'Cuba' ? ' Quand le cours officiel était fictif, il est remplacé par le cours corrigé de la Banque mondiale.' : ''}${NOTE[dir] || ''}${hasClock ? fall(dir) : ''} Sources : <a href="https://data.imf.org/en/datasets/IMF.RES:WEO">FMI</a>, <a href="https://data.worldbank.org/indicator/PA.NUS.FCRF">Banque mondiale</a>, <a href="https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a/default/table">Eurostat</a>${hasClock ? ', <a href="https://github.com/fawazahmed0/exchange-api">exchange-api</a> pour le cours du jour' : ''}. Le peso argentin, le rial iranien, le riyal yéménite, la livre libanaise, le bolivar, le peso cubain et le ZiG, trop instables, ne sont proposés que sur leur propre page.</li>`;
 }
 
 function swap(text, from, to, where) {

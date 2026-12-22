@@ -3,18 +3,25 @@
 //
 //   node tools/clocks.mjs
 //
-// Run it again once the CSV files in <Country>/export/ have a new year, or after a page was regenerated:
+// Run it again once latest.json has new figures (see update.mjs), or after a page was regenerated:
 // it replaces what it wrote before. The clocks are estimates:
 // - debt: last known amount, plus last year's increase spread evenly over each second;
 // - laws: average of the last three known years, spread evenly over the current year.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CSS as CURRENCY_CSS, currency, menu, note as currencyNote } from './currency.mjs';
+import { CSS as CURRENCY_CSS, PACE_CSS, currency, menu, note as currencyNote, pace as colour } from './currency.mjs';
 import { MEANING, SOURCE, YEAR as REGIME_YEAR, regime } from './regimes.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const YEAR = 365.25 * 86400; // seconds
+// Figures newer than the CSV files: { <Country>: { debt, ratio, inflation, laws: { "<column>": … }, estimate, note } }, each figure as
+// { "2026": value }. Amounts in full units of the national currency. Ignored once the CSV files reach the same year.
+export const LATEST_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'latest.json');
+const LATEST = fs.existsSync(LATEST_FILE) ? JSON.parse(fs.readFileSync(LATEST_FILE, 'utf8')) : {};
+const byYear = (o) => Object.entries(o ?? {}).map(([y, v]) => [+y, v]).sort((a, b) => a[0] - b[0]);
+/** The last two years of `late` when they are newer than `values`. */
+const newest = (values, late) => { const l = byYear(late); return l.length && l.at(-1)[0] > (values.at(-1)?.[0] ?? 0) ? l : values; };
 const TOTAL = /^Dette publique : Dette publique totale/;
 const EUR = ['€', 'd’euros'];
 const LAW = { one: 'loi', next: 'Prochaine loi' };
@@ -109,6 +116,7 @@ export const PAGES = {
   'Bosnie-Herzegovine': { debt: TOTAL, cur: ['KM', 'de marks convertibles'], note: NO_LAWS },
   Bulgarie: { debt: TOTAL, cur: EUR, note: NO_LAWS },
   Croatie: { debt: TOTAL, cur: EUR, laws: [/^Textes publiés au Journal officiel/], what: 'Textes publiés au Journal officiel' },
+  Cuba: { laws: [/^Textes publiés au Journal officiel/], what: 'Textes publiés à la Gazette officielle', note: 'Pas de compteur pour la dette : l’État ne publie pas sa dette totale, et plus rien sur sa dette extérieure depuis 2020.' },
   Egypte: { debt: TOTAL, cur: ['£E', 'de livres'], at: JUNE, pace: 'au rythme du dernier exercice', note: NO_LAWS },
   Estonie: { debt: TOTAL, cur: EUR, note: NO_LAWS },
   Ghana: { debt: TOTAL, cur: ['GH₵', 'de cedis'], note: `La dette a reculé en 2025, surtout parce que le cedi s’est redressé : ce recul, que le compteur prolonge, peut s’inverser vite. ${NO_LAWS}` },
@@ -163,7 +171,7 @@ function readCsv(dir) {
 const span = (years) => (years.at(-1) - years[0] === years.length - 1 ? `${years[0]} à ${years.at(-1)}` : `${years.slice(0, -1).join(', ')} et ${years.at(-1)}`);
 
 export function clocks(dir) {
-  const p = PAGES[dir], column = readCsv(dir), out = {};
+  const p = PAGES[dir], column = readCsv(dir), out = {}, late = LATEST[dir] ?? {};
   if (p.debt || p.values || p.share) {
     let values = p.values || p.share?.map((gdp, i) => [2024 + i, column(TOTAL).values.find((v) => v[0] === 2024 + i)[1] / 100 * gdp]);
     if (!values) {
@@ -172,7 +180,10 @@ export function clocks(dir) {
       if (!unit) throw new Error(`${dir}: unknown unit in "${c.head}"`);
       values = c.values.map(([y, v]) => [y, v * unit]);
     }
+    const csv = values.at(-1)[0];
+    values = newest(values, late.debt);
     const [[y0, v0], [y1, v1]] = values.slice(-2);
+    if (late.estimate && y1 > csv) out.estimate = true;
     if (y1 - y0 !== 1) throw new Error(`${dir}: debt years ${y0} and ${y1} do not follow each other`);
     const [date, when] = p.at ? p.at(y1) : [`${y1 + 1}-01-01`, `fin ${y1}`];
     out.debt = { value: Math.round(v1), rate: (v1 - v0) / YEAR, date, when, year: y1 };
@@ -180,11 +191,17 @@ export function clocks(dir) {
   // Debt as a share of GDP: the last two known years.
   const amount = column(p.debt || TOTAL, true), gdp = column(/^PIB \(/, true);
   if (amount) out.ratio = (/% du PIB/.test(amount.head) ? amount.values : amount.values.map(([y, v]) => [y, v / gdp.values.find((g) => g[0] === y)[1] * 100])).slice(-2);
+  if (out.ratio) out.ratio = newest(out.ratio, late.ratio).slice(-2);
+  if (out.debt && out.ratio.at(-1)[0] !== out.debt.year) throw new Error(`${dir}: debt of ${out.debt.year}, but debt/GDP of ${out.ratio.at(-1)[0]}`);
   // Last known inflation. Argentina: price of GDP; Monaco: prices in France.
-  const prices = column(/Inflation/);
-  out.inflation = prices.values.at(-1);
+  out.inflation = newest(column(/Inflation/).values, late.inflation).at(-1);
+  if (late.laws && !p.laws) throw new Error(`${dir}: latest.json has laws, but the page has no law clock`);
   if (p.laws) {
-    const series = p.laws.map((re) => column(re).values.slice(-3));
+    const columns = p.laws.map((re) => [column(re).head, column(re).values]);
+    const unknown = Object.keys(late.laws ?? {}).filter((k) => !columns.some(([head]) => head === k));
+    if (unknown.length) throw new Error(`${dir}: latest.json names no law column with "${unknown}"`);
+    out.columns = columns.map(([head, values]) => [head, byYear({ ...late.laws?.[head], ...Object.fromEntries(values) }).slice(-3)]);
+    const series = out.columns.map(([, values]) => values);
     const spans = series.map((s) => span(s.map((v) => v[0])));
     out.laws = { perYear: series.reduce((t, s) => t + s.reduce((a, v) => a + v[1], 0) / s.length, 0), spans, span: [...new Set(spans)] };
   }
@@ -193,7 +210,7 @@ export function clocks(dir) {
 
 const CSS = `.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:26px 0 28px}.ck>div{border-top:2px solid var(--ink);padding-top:10px;container-type:inline-size}
 .ck p{margin:0;max-width:none;font-size:14px;color:var(--mut)}.ck .h{color:var(--ink);font-weight:600}.ck .h span{font-weight:400;color:var(--mut)}
-.ck .n{font:600 clamp(22px,7.2cqi,42px)/1.25 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;margin:2px 0 4px}.ck .l{font-size:clamp(17px,6cqi,36px)}.ck b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.ck .q{font-size:16px;margin:0 0 4px}.ck .q b{font-size:18px}
+.ck .n{font:600 clamp(22px,7.2cqi,42px)/1.25 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;margin:2px 0 4px}.ck .l{font-size:clamp(17px,6cqi,36px)}.ck b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.ck .q{font-size:16px;margin:0 0 4px}.ck .q b{font-size:18px}${PACE_CSS.replace(/\.(up|dn)/g, '.ck .$1')}
 @media(max-width:640px){.ck{grid-template-columns:minmax(0,1fr)}}`;
 
 // Same number for every visitor: it only depends on the time. Drawn right after the markup, so nothing jumps.
@@ -212,7 +229,7 @@ function block(dir) {
     const pace = `<span id="ck-r">${fr(Math.abs(debt.rate), Math.abs(debt.rate) < 10 ? 2 : 0)}${NB}${sign}</span> par seconde`;
     const last = debt.value < 1e9 ? `${fr(debt.value / 1e6, 1)}${NB}millions ${words}` : big ? `${fr(debt.value / 1e12)}${NB}milliers de milliards ${words}` : `${fr(debt.value / 1e9, debt.value < 1e11 ? 1 : 0)}${NB}milliards ${words}`;
     parts.push(`<div><p class="h">${p.title || 'Dette publique'} à cet instant <span>(estimation)</span> ${menu(dir, 'id="dc" aria-label="Devise"')}</p>
-<p class="n${`${fr(debt.value)} ${sign}`.length > 26 ? ' l' : ''}" id="ck-d" role="timer" data-v="${debt.value}" data-r="${debt.rate.toFixed(3)}" data-t="${debt.date}T00:00:00Z">${fr(debt.value)}<span>${NB}${sign}</span></p>
+<p class="n ${colour(debt.rate)}${`${fr(debt.value)} ${sign}`.length > 26 ? ' l' : ''}" id="ck-d" role="timer" data-v="${debt.value}" data-r="${debt.rate.toFixed(3)}" data-t="${debt.date}T00:00:00Z">${fr(debt.value)}<span>${NB}${sign}</span></p>
 <p class="q"><b>${fr(ratio[1][1], 1)}${NB}% du PIB</b> ${debt.when}, ${before}</p>
 <p>${debt.rate < 0 ? '−' : '+'}${NB}${pace}, ${p.pace || `au rythme de ${debt.year}`}. Dernier chiffre connu : <span id="ck-v">${last}</span>, ${debt.when}.<span id="ck-x"></span></p></div>`);
   }
@@ -222,7 +239,7 @@ function block(dir) {
   if (laws) {
     const one = p.one || 'texte';
     parts.push(`<div><p class="h">${p.what} depuis le 1<sup>er</sup> janvier <span>(estimation)</span></p>
-<p class="n" id="ck-l" role="timer" data-y="${laws.perYear.toFixed(3)}" data-u="${one}">${fr(laws.perYear)}${NB}${one}s par an</p>
+<p class="n up" id="ck-l" role="timer" data-y="${laws.perYear.toFixed(3)}" data-u="${one}">${fr(laws.perYear)}${NB}${one}s par an</p>
 <p>${p.next || 'Prochain texte'} dans <b id="ck-c">…</b>, au rythme moyen de ${laws.span[0]}.</p></div>`);
   }
   if (!parts.length) return '';
@@ -230,14 +247,15 @@ function block(dir) {
 }
 
 function note(dir) {
-  const p = PAGES[dir], { debt, laws, ratio } = clocks(dir), s = ['Les compteurs en haut de page sont des estimations, pas des relevés : personne ne publie ces chiffres en temps réel.'];
-  if (debt) s.push(`Dette : dernier montant connu, ${debt.when}, ${debt.rate < 0 ? 'diminué' : 'augmenté'} chaque seconde ${p.pace || `au rythme de ${debt.year}`}. En % du PIB : même montant, rapporté au PIB de ${ratio[1][0]}.`);
+  const p = PAGES[dir], { debt, laws, ratio, estimate } = clocks(dir), s = ['Les compteurs en haut de page sont des estimations, pas des relevés : personne ne publie ces chiffres en temps réel.'];
+  const own = LATEST[dir]?.note ?? p.note;
+  if (debt) s.push(`Dette : dernier montant connu, ${debt.when}, ${debt.rate < 0 ? 'diminué' : 'augmenté'} chaque seconde ${p.pace || `au rythme de ${debt.year}`}. En % du PIB : même montant, rapporté au PIB de ${ratio[1][0]}.${estimate ? ` Les chiffres de ${debt.year} peuvent être des estimations du FMI.` : ''}`);
   if (laws) {
     const other = laws.span.length > 1 ? ` (arrêtés : ${laws.spans.at(-1)})` : '';
     s.push(`${p.one === 'page' ? 'Pages' : 'Textes'} : moyenne annuelle de ${laws.span[0]}${other}, répartie également sur l’année en cours, selon les mêmes comptages que les graphiques.`);
   }
-  if (!debt && !laws) return `<!--clocks--><li><b>Compteurs.</b> ${p.note}</li><!--/clocks-->`;
-  if (p.note) s.push(p.note);
+  if (!debt && !laws) return `<!--clocks--><li><b>Compteurs.</b> ${own}</li><!--/clocks-->`;
+  if (own) s.push(own);
   return `<!--clocks--><li><b>Compteurs.</b> ${s.join(' ')}</li><!--/clocks-->`;
 }
 
@@ -270,6 +288,8 @@ export function render(dir, html) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const strangers = Object.keys(LATEST).filter((dir) => !PAGES[dir]);
+  if (strangers.length) throw new Error(`latest.json: no page called ${strangers}`);
   const pages = Object.keys(PAGES).map((dir) => {
     const file = path.join(ROOT, dir, 'index.html');
     return [file, render(dir, fs.readFileSync(file, 'utf8'))];

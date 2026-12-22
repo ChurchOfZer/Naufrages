@@ -4,7 +4,9 @@
 (() => {
   const BASE = new URL('.', document.currentScript.src), SITE = 'https://www.libertarien.net/Naufrages/';
   const W = 595.28, H = 841.89, L = 40, R = W - 40, WIDE = R - L, BOTTOM = H - 48;
-  const INK = [18, 18, 18], MUT = [85, 98, 106], GRID = [214, 222, 227], RED = [227, 18, 11], GOLD = [184, 123, 0];
+  const INK = [18, 18, 18], MUT = [85, 98, 106], GRID = [214, 222, 227], RED = [227, 18, 11], GREEN = [11, 125, 62], GOLD = [184, 123, 0];
+  /** Red for a counter that goes up, green for one that goes down. */
+  const tint = (e) => (e?.classList.contains('up') ? RED : e?.classList.contains('dn') ? GREEN : INK);
   const bytes = (s) => Uint8Array.from(s, (c) => c.charCodeAt(0));
   const join = (parts) => {
     const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
@@ -365,7 +367,7 @@
           for (const p of b.children) {
             if (p.classList.contains('n')) {
               const s = plain(p), size = Math.min(19, 19 * cw / doc.width(s, 's', 19));
-              doc.text(bx, y + 10, s, 's', size);
+              doc.text(bx, y + 10, s, 's', size, tint(p));
               y += 23;
             } else y = doc.put(doc.wrap(rich(p, p.classList.contains('h') ? { f: 'b', color: INK } : {}), cw, p.classList.contains('q') ? 9 : 8), bx, y, p.classList.contains('q') ? 9 : 8, p.classList.contains('q') ? 13 : 11);
           }
@@ -389,7 +391,7 @@
         const title = doc.wrap([{ s: plain(sec.querySelector('h2')), f: 's', color: INK }], lw, 12.5);
         const keys = [...sec.querySelectorAll('.k li')].map((li) => {
           const [i, label, value] = li.children, v = value.textContent;
-          return { c: rgb(w.getComputedStyle(i).backgroundColor), clear: /, 0\)$|transparent/.test(w.getComputedStyle(i).backgroundColor), box: i.classList.contains('b'), v, l: doc.wrap([{ s: label.textContent }], lw - 22 - doc.width(v, 'b', 8), 8) };
+          return { c: rgb(w.getComputedStyle(i).backgroundColor), clear: /^rgba\(.*, 0\)$|transparent/.test(w.getComputedStyle(i).backgroundColor), box: i.classList.contains('b'), v, l: doc.wrap([{ s: label.textContent }], lw - 22 - doc.width(v, 'b', 8), 8) };
         });
         const about = doc.wrap(rich(sec.querySelector('p')), lw, 7.5);
         const height = Math.max(ch, title.length * 14 + 4 + keys.reduce((t, k) => t + k.l.length * 10 + 2, 0) + 4 + about.length * 10);
@@ -434,26 +436,53 @@
     } finally { f.remove(); }
   }
 
+  // Second table: the other figures the tiles can be sorted by.
+  function more(doc, tiles, { K, show, val, year, sorted }) {
+    // Key, heading in two lines, width.
+    const cols = [['t', 'Impôts', '/ PIB', 48], ['j', 'Libération', 'fiscale', 40], ['s', 'Dépenses', '/ PIB', 48], ['c', 'Chômage', '', 45], ['a', 'Armée', '/ PIB', 41], ['m', 'Militaires', '', 38], ['p', 'Police', '/ PIB', 42], ['o', 'Policiers', '', 48], ['r', 'Aide reçue', '/ PIB', 42], ['g', 'Aide versée', '/ PIB', 43]], at = (i) => R - cols.slice(i + 1).reduce((t, c) => t + c[3], 0);
+    const head = () => {
+      doc.text(L, doc.y, 'Pays', 'b', 7);
+      cols.forEach(([k, a, b], i) => { doc.text(at(i), doc.y - 8, a, 'b', 7, INK, 1); doc.text(at(i), doc.y, k === 'j' ? b : `${b} ${K[k].usual}`.trim(), 'b', 7, INK, 1); });
+      doc.y += 5;
+      doc.line(L, doc.y, R, doc.y, INK, 1);
+      doc.y += 11;
+    };
+    doc.add();
+    doc.text(L, 58, 'Impôts, emploi, armée, police et aide', 's', 16);
+    doc.y = doc.put(doc.wrap([{ s: 'Une année entre parenthèses remplace celle de l’en-tête. La libération fiscale est celle de la même année que les impôts. Un tiret : pas de chiffre depuis 2015. Les définitions et les sources sont au bas de la page de chaque pays.' }], WIDE, 8), L, 74, 8, 11) + 16;
+    head();
+    const row = Math.max(11.5, Math.min(15, (2 * BOTTOM - doc.y - 70) / (tiles.length + 1)));
+    let rank = 0;
+    for (const c of tiles) {
+      if (doc.y > BOTTOM) { doc.add(); doc.y = 54; head(); }
+      doc.text(L, doc.y, `${sorted && !c.e.classList.contains('x') ? `${++rank}. ` : ''}${c.name}`, 'b', 7);
+      cols.forEach(([k], i) => { const v = val(c.e, k), y = k === 'j' ? '' : year(c.e, k); doc.text(at(i), doc.y, v == null ? '–' : `${y ? `(${y.slice(2)}) ` : ''}${show(v, K[k].unit)}`, sorted === k ? 'b' : 'r', 6.5, v == null ? MUT : INK, 1); });
+      doc.line(L, doc.y + 3.8, R, doc.y + 3.8, GRID, 0.4);
+      doc.y += row;
+    }
+  }
+
   // Table of all countries, in the order and currency shown on the master page.
   async function overview(t) {
     const doc = new Doc(await loadFonts()), when = moment(t), now = Date.now;
     Date.now = () => t;
     window.tick?.();
     Date.now = now;
-    const sorted = document.querySelector('[data-k][aria-pressed=true]').dataset.k, tiles = [...document.querySelectorAll('.l > .c')].map((e) => {
-      const b = [...e.querySelectorAll('.k b')], debt = e.querySelector('.d b');
-      return { e, name: e.querySelector('h2 span').textContent.replace(/\u00ad/g, ''), crown: !!e.querySelector('h2 .cr'), href: e.querySelector('h2 a').href, since: e.querySelector('.y').textContent, debt: debt ? debt.textContent : 'pas de compteur', none: !debt, ratio: b[2].textContent, old: e.querySelector('.q span').textContent.match(/\(\d+\)/)?.[0], inflation: b[3].textContent };
+    const { K, show, val, year } = window.TRI, sorted = document.getElementById('ks').value, tiles = [...document.querySelectorAll('.l > .c')].map((e) => {
+      const row = (k) => e.querySelector(`[data-f=${k}]`).children, [q, i] = [row('q'), row('i')], debt = e.querySelector('.d b');
+      return { e, name: e.querySelector('h2 span').textContent.replace(/\u00ad/g, ''), crown: !!e.querySelector('h2 .cr'), href: e.querySelector('h2 a').href, since: e.querySelector('.y').textContent, debt: debt ? debt.textContent : 'pas de compteur', none: !debt, tint: tint(debt), ratio: q[2].textContent, old: q[1].textContent.match(/\(\d+\)/)?.[0], inflation: i[2].textContent, year: i[1].textContent.match(/\(\d+\)/)?.[0] };
     });
     top(doc, SITE);
     doc.text(L, 76, 'Naufrages', 's', 30);
     doc.text(L, 96, document.querySelector('header .s').textContent, 's', 14, RED);
     doc.y = doc.put(doc.wrap([{ s: `Compteurs relevés le ${when.full}. ` , f: 'b', color: INK }, { s: `Ce sont des estimations : le dernier montant connu, prolongé au rythme de la dernière année.${` ${document.getElementById('so').textContent}`.trimEnd()} Les courbes montrent la dette (ou, à défaut, les impôts ou les dépenses) et, en gris, le PIB, hors inflation. La couronne signale les pays qui ne sont pas des démocraties selon l’institut V-Dem.` }], WIDE, 8.5), L, 116, 8.5, 12) + 10;
+    // The year of most countries goes into the heading; the others show theirs.
     const cols = [L, L + 190, L + 372, L + 446, R];
     const head = () => {
       doc.text(cols[0], doc.y, 'Pays', 'b', 8);
       doc.text(cols[2], doc.y, 'Dette publique', 'b', 8, INK, 1);
       doc.text(cols[3], doc.y, 'Dette / PIB', 'b', 8, INK, 1);
-      doc.text(cols[4], doc.y, 'Inflation 2025', 'b', 8, INK, 1);
+      doc.text(cols[4], doc.y, `Inflation ${K.i.usual}`, 'b', 8, INK, 1);
       doc.y += 5;
       doc.line(L, doc.y, R, doc.y, INK, 1);
       doc.y += 12;
@@ -474,12 +503,13 @@
         doc.path(p.getAttribute('d'), L + 146, doc.y - 9.500, 50 / 510, 11.5 / 150);
         doc.op('S Q');
       }
-      doc.text(cols[2], doc.y, c.debt, c.none ? 'r' : 'b', 8.5, c.none ? MUT : INK, 1);
+      doc.text(cols[2], doc.y, c.debt, c.none ? 'r' : 'b', 8.5, c.none ? MUT : c.tint, 1);
       doc.text(cols[3], doc.y, `${c.old ? `${c.old} ` : ''}${c.ratio}`, 'r', 8.5, INK, 1);
-      doc.text(cols[4], doc.y, c.inflation, 'r', 8.5, INK, 1);
+      doc.text(cols[4], doc.y, `${c.year ? `${c.year} ` : ''}${c.inflation}`, 'r', 8.5, INK, 1);
       doc.line(L, doc.y + 4.2, R, doc.y + 4.2, GRID, 0.4);
       doc.y += row;
     }
+    more(doc, tiles, { K, show, val, year, sorted });
     footers(doc, `Naufrages. Compteurs du ${when.full}.`, SITE);
     return { name: `naufrages-0-tous-les-pays-${when.file}.pdf`, data: await doc.bytes('Naufrages : tous les pays', `Compteurs relevés le ${when.full}`, new Date(t)) };
   }

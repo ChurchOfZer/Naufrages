@@ -1,15 +1,17 @@
 // Writes index.html, the page that links to every country page: maps, then one tile per page with its curve and debt clock.
 //
-//   node tools/clocks.mjs && node tools/master.mjs
+//   node tools/clocks.mjs && node tools/panels.mjs && node tools/master.mjs
 //
-// The buttons above the tiles sort them; the menu converts the debt clocks (devises.js); pdf.js makes the PDF files.
+// The first menu above the tiles sorts them, in either direction; the menu converts the debt clocks (devises.js); pdf.js makes the PDF files.
 // Everything is read from the country pages: headline, comparison chart (export/site-svg/comparaison.svg) and CSV.
 // tools/map.json holds the outlines of the two maps, drawn from Natural Earth (public domain).
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES, clocks } from './clocks.mjs';
-import { BUTTON_CSS, CODE, DAY, RATE, VERSION, flag, pdfButton } from './currency.mjs';
+import { BUTTON_CSS, CODE, DAY, RATE, RATES_DAY, VERSION, flag, pdfButton, PACE_CSS, pace } from './currency.mjs';
+import { indicators } from './panels.mjs';
 import { CROWNED, NOT_RATED, SOURCE, YEAR as REGIME_YEAR, crown, regime } from './regimes.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,7 +25,7 @@ const SERIES = {
   depenses: { colour: '#ee7fac', name: 'Dépenses publiques', label: /^Dépenses publiques/ },
 };
 const PIB = '#7a868d';
-const NO_CLOCK = { Argentine: 'monnaie trop instable', Zimbabwe: 'monnaie trop instable', Venezuela: 'dette non publiée depuis 2015', Yemen: 'dette non publiée depuis 2015', Monaco: 'l’État n’a pas de dette' };
+const NO_CLOCK = { Argentine: 'monnaie trop instable', Zimbabwe: 'monnaie trop instable', Venezuela: 'dette non publiée depuis 2015', Yemen: 'dette non publiée depuis 2015', Monaco: 'l’État n’a pas de dette', Cuba: 'dette totale non publiée' };
 
 const num = (s) => parseFloat(s.replace(',', '.'));
 
@@ -53,7 +55,7 @@ function country(dir) {
   // The chart must be the one of this page: its last values are those of the headline ("multipliée par 4,1, l’économie par 3,7").
   const told = [...headline.matchAll(/par (?:près de )?([\d,]+)/g)].map((q) => Math.abs(Math.log(num(q[1]))));
   for (const [, v] of [label(SERIES[key].label), label(/^PIB/)]) if (!told.some((t) => Math.abs(t - Math.abs(Math.log(num(v)))) < 0.12)) throw new Error(`${dir}: "${headline}" but the chart says × ${v}`);
-  return { dir, name, since, key, main: curve(SERIES[key].colour), pib: curve(PIB), mainLabel: label(SERIES[key].label), pibLabel: label(/^PIB/), ...clocks(dir) };
+  return { dir, name, since, key, main: curve(SERIES[key].colour), pib: curve(PIB), mainLabel: label(SERIES[key].label), pibLabel: label(/^PIB/), ...clocks(dir), more: indicators(dir) };
 }
 
 const list = Object.keys(PAGES).map(country).sort((p, q) => p.name.localeCompare(q.name, 'fr'));
@@ -76,19 +78,68 @@ const fr = (v) => v.toLocaleString('fr-FR').replace(/\s/g, NB);
 const clock = (c) => {
   if (!c.debt) return `<p class="d">Pas de compteur de dette : ${NO_CLOCK[c.dir]}</p>`;
   const sign = PAGES[c.dir].cur[0], long = `${fr(c.debt.value)} ${sign}`.length > 26;
-  return `<p class="d">Dette publique à cet instant <b${long ? ' class="l"' : ''} data-c="${CODE[c.dir]}" data-v="${c.debt.value}" data-r="${c.debt.rate.toFixed(3)}" data-t="${c.debt.date}T00:00:00Z">${fr(c.debt.value)}<span>${NB}${sign}</span></b></p>`;
+  return `<p class="d">Dette publique à cet instant <b class="${pace(c.debt.rate)}${long ? ' l' : ''}" data-c="${CODE[c.dir]}" data-v="${c.debt.value}" data-r="${c.debt.rate.toFixed(3)}" data-t="${c.debt.date}T00:00:00Z">${fr(c.debt.value)}<span>${NB}${sign}</span></b></p>`;
 };
-// What the tiles are sorted by: debt in dollars on the day of the exchange rates, ratio and inflation. A figure from before 2020 does not count.
-const pct = (v) => `${v.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace(/\s/g, NB)}${NB}%`;
-const keys = (c) => {
-  const ratio = c.ratio?.at(-1), day = Date.parse(`${VERSION}T12:00:00Z`);
-  const usd = c.debt && (c.debt.value + c.debt.rate * (day - Date.parse(`${c.debt.date}T00:00:00Z`)) / 1e3) / RATE(CODE[c.dir]);
-  return [['d', usd && Math.round(usd / 1e6)], ['q', ratio?.[0] >= 2020 ? ratio[1].toFixed(2) : null], ['i', c.inflation[1].toFixed(2)]].filter((k) => k[1] != null).map(([k, v]) => ` data-${k}="${v}"`).join('');
+const YEARLY = 365.25 * 86400;
+/** Change of the debt over the last year, in %. */
+const change = (c) => c.debt && c.debt.rate * YEARLY / (c.debt.value - c.debt.rate * YEARLY) * 100;
+const names = Object.fromEntries(list.map((c) => [c.dir, c.name]));
+const listed = (dirs) => dirs.map((d) => names[d]).sort((p, q) => p.localeCompare(q, 'fr')).join(', ').replace(/, ([^,]+)$/, ' et $1');
+
+// What the tiles can be sorted by. of(country): [value, year], or nothing; a figure from before `since` does not count.
+// name: in the menu and in the tile; unit: '%', 'n' (people), 'r' (per 1,000 inhabitants) or 'j' (day of the year, from a share of GDP).
+const latest = (o) => { const y = Object.keys(o ?? {}).at(-1); return y && [o[y], +y]; };
+const perHead = (o, people) => { const l = latest(o); return l && people?.[l[1]] && [l[0] / people[l[1]] * 1e3, l[1]]; };
+const usd = (c) => c.debt && [Math.round((c.debt.value + c.debt.rate * (Date.parse(`${RATES_DAY}T12:00:00Z`) - Date.parse(`${c.debt.date}T00:00:00Z`)) / 1e3) / RATE(CODE[c.dir]) / 1e6), 0];
+const jobs = (c) => { const a = latest(c.more.jobless), b = latest(c.more.joblessOwn); return a && !(b?.[1] > a[1]) ? a : b; };
+const taxed = (c) => latest(c.more.taxes);
+const CRITERIA = [
+  ['d', 'Finances publiques', 'Dette', '', usd, `Dettes converties au cours du ${DAY}.`],
+  ['v', 'Finances publiques', 'Dette, variation sur un an', '%', (c) => c.debt && [change(c), c.debt.year], 'En monnaie nationale, sans corriger l’inflation.'],
+  ['q', 'Finances publiques', 'Dette / PIB', '%', (c) => c.ratio?.at(-1).toReversed(), '', 2020],
+  ['t', 'Finances publiques', 'Impôts et cotisations / PIB', '%', taxed, 'C’est le taux global d’imposition.'],
+  ['j', 'Finances publiques', 'Libération fiscale', 'j', taxed, 'Du 1er janvier à la veille de ce jour, le pays travaille pour payer ses impôts et cotisations. L’ordre est donc celui du taux global d’imposition.'],
+  ['s', 'Finances publiques', 'Dépenses publiques / PIB', '%', (c) => latest(c.more.spending), ''],
+  ['i', 'Économie', 'Inflation', '%', (c) => c.inflation.toReversed(), 'Hausse des prix sur l’année.'],
+  ['c', 'Économie', 'Chômage', '%', jobs, 'Estimation de l’Organisation internationale du travail ou, à défaut, chiffre national. Là où presque personne ne peut vivre sans travailler, un taux bas n’est pas un signe de prospérité.'],
+  ['a', 'Armée et police', 'Dépenses militaires / PIB', '%', (c) => latest(c.more.army), 'Estimations de l’institut suédois SIPRI.'],
+  ['m', 'Armée et police', 'Militaires', 'n', (c) => latest(c.more.forces), 'Militaires d’active et paramilitaires.'],
+  ['n', 'Armée et police', 'Militaires pour 1 000 habitants', 'r', (c) => perHead(c.more.forces, c.more.people), 'Militaires d’active et paramilitaires.'],
+  ['p', 'Armée et police', 'Dépenses de police / PIB', '%', (c) => latest(c.more.police), 'Selon les pays, l’État central seul ou toutes les administrations.'],
+  ['o', 'Armée et police', 'Policiers', 'n', (c) => latest(c.more.officers), 'Les pays ne comptent pas tous les mêmes corps.'],
+  ['u', 'Armée et police', 'Policiers pour 1 000 habitants', 'r', (c) => perHead(c.more.officers, c.more.people), 'Les pays ne comptent pas tous les mêmes corps.'],
+  ['r', 'Aide internationale', 'Aide reçue / PIB', '%', (c) => latest(c.more.received), 'Aide publique au développement, remboursements déduits.'],
+  ['g', 'Aide internationale', 'Aide versée / PIB', '%', (c) => latest(c.more.given), 'Aide publique au développement. Le Brésil, la Chine, l’Inde et la Russie ne déclarent pas la leur à l’OCDE.'],
+].map(([key, group, name, unit, of, about, since = 2015]) => {
+  const values = {}, years = {};
+  for (const c of list) { const l = of(c); if (l && Number.isFinite(l[0]) && (!l[1] || l[1] >= since)) { values[c.dir] = +l[0].toPrecision(key === 'd' ? 12 : 5); years[c.dir] = l[1]; } }
+  // The year of most countries goes without saying; the tile names the others.
+  const n = {};
+  for (const y of Object.values(years)) n[y] = (n[y] ?? 0) + 1;
+  const usual = +Object.entries(n).sort((a, b) => b[1] - a[1])[0][0], none = list.filter((c) => values[c.dir] == null).map((c) => c.dir);
+  const text = [usual ? `Chiffres de ${usual}${Object.keys(n).length > 1 ? ', sauf année indiquée' : ''}.` : '', about,
+    none.length > 12 ? `${none.length} pages sans chiffre${usual ? ` depuis ${since}` : ''} sont à la fin.` : none.length ? `Sans chiffre${usual ? ` depuis ${since}` : ''}, donc à la fin : ${listed(none)}.` : ''].filter(Boolean).join(' ');
+  return { key, group, name, unit, values, years, usual, text, none };
+});
+const by = Object.fromEntries(CRITERIA.map((k) => [k.key, k]));
+for (const k of 'tj') by[k].text += ` Faute de détail, toutes les recettes publiques sont comptées ici : ${listed(list.filter((c) => c.more.taxesFrom === 'receipts').map((c) => c.dir))}. Impôts seuls, sans les cotisations : ${listed(list.filter((c) => c.more.taxesOnly).map((c) => c.dir))}.`;
+const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+// The same function writes the tiles here and in the page.
+const show = (v, unit) => {
+  const f = (d) => v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/\s/g, '\u00a0');
+  if (unit === 'j') { const d = new Date(Date.UTC(2025, 0, 1 + Math.floor(v * 3.65 + 1e-9))), q = d.getUTCDate(); return `${q === 1 ? '1er' : q}\u00a0${MONTHS[d.getUTCMonth()]}`; }
+  if (unit === 'n') { v = v < 10 ? Math.round(v * 1e3) : Math.round(v) * 1e3; return f(0); }
+  if (Math.abs(v) < 0.005) v = 0;
+  return unit === 'r' ? f(1) : `${f(v && Math.abs(v) < 0.095 ? 2 : 1)}\u00a0%`;
 };
-const facts = (c) => {
-  const ratio = c.ratio?.at(-1);
-  return `<li class="q"><i></i><span>Dette / PIB${ratio && ratio[0] !== 2025 ? ` (${ratio[0]})` : ''}</span><b>${ratio ? pct(ratio[1]) : 'pas de dette'}</b></li><li class="f"><i></i><span>Inflation ${c.inflation[0]}${c.dir === 'Monaco' ? ' (France)' : ''}</span><b>${pct(c.inflation[1])}</b></li>`;
-};
+const pct = (v) => show(v, '%');
+const keys = (c) => CRITERIA.filter((k) => k.key !== 'j' && k.values[c.dir] != null).map((k) => ` data-${k.key}="${k.values[c.dir]}"${k.usual && k.years[c.dir] !== k.usual ? ` data-y${k.key}="${k.years[c.dir]}"` : ''}`).join('');
+/** Figures shown whatever the order; the page adds the one the tiles are sorted by. */
+const ALWAYS = ['q', 'i', 'c', 'j'];
+const facts = (c) => ALWAYS.map((k) => by[k]).map((k, n) => {
+  const old = k.key === 'q' && k.values[c.dir] == null && c.ratio?.at(-1), v = old ? old[1] : k.values[c.dir], year = old ? old[0] : k.years[c.dir];
+  return `<li${n ? '' : ' class="q"'} data-f="${k.key}"><i></i><span>${k.name}${v != null && year !== k.usual ? ` (${year})` : ''}${k.key === 'i' && c.dir === 'Monaco' ? ' (France)' : ''}</span><b>${v != null ? show(v, k.unit) : c.dir === 'Monaco' && k.key === 'q' ? 'pas de dette' : k.key === 'q' ? 'non publiée' : 'non publié'}</b></li>`;
+}).join('');
 // Long names may be cut here when a tile is narrow.
 const HYPHENS = ['Bangla|desh', 'Biélo|russie', 'Herzé|govine', 'Indo|nésie', 'Kazakh|stan', 'Liechten|stein', 'Luxem|bourg', 'Mada|gascar', 'Monté|négro', 'Philip|pines', 'Thaï|lande', 'Zim|babwe'];
 const cell = (c) => {
@@ -102,7 +153,6 @@ ${clock(c)}</li>`;
 // Maps. Small countries get a dot, or a larger invisible area to aim at.
 const DOTS = { world: { 'Iles-Caimans': 3.2, Liechtenstein: 1.9, Monaco: 1.9, Andorre: 1.9 }, europe: { Liechtenstein: 4.5, Monaco: 4, Andorre: 4 } };
 const AIM = { world: { 'Iles-Caimans': 9, Koweit: 8, Taiwan: 9, 'Costa-Rica': 7, Georgie: 7, 'Emirats-arabes-unis': 7, Qatar: 6, Liban: 6, Rwanda: 6 }, europe: { Luxembourg: 9, Liechtenstein: 8, Monaco: 8, Andorre: 8 } };
-const names = Object.fromEntries(list.map((c) => [c.dir, c.name]));
 function map(kind, title) {
   const m = MAP[kind], on = Object.keys(names).filter((d) => m.c[d] || DOTS[kind][d]);
   // Québec lies on top of Canada; the countries with a dot come last, on top of their neighbours.
@@ -111,15 +161,27 @@ function map(kind, title) {
   const link = (d) => `<a href="${d}/" tabindex="-1" data-n="${names[d]}">${DOTS[kind][d] ? circle(d, DOTS[kind][d], '') : `<path d="${m.c[d]}"/>`}${circle(d, AIM[kind][d], ' class="h"')}</a>`;
   return `<svg class="${kind}" viewBox="0 0 ${m.w} ${m.h}" aria-label="${title}"><path class="r" d="${m.rest}"/>${on.sort((p, q) => rank(p) - rank(q)).map(link).join('\n')}</svg>`;
 }
+// Debts that go down, the fastest first: change over the last year, as a share of the debt.
+const falling = list.filter((c) => c.debt?.rate < 0).map((c) => ({ ...c, change: change(c) })).sort((a, b) => a.change - b.change);
+const fallen = falling.length ? `<div class="fall" id="fall"><p><b>${falling.length > 1 ? `${falling.length} compteurs baissent` : 'Un seul compteur baisse'}.</b> Variation de la dette sur un an, en monnaie nationale, d’après les derniers chiffres connus. En vert, les compteurs qui baissent ; en rouge, ceux qui montent.</p>
+<ul>${falling.map((c) => `<li>${flag(c.dir, 18, '')}<a href="${c.dir}/">${c.name}</a><span>−${pct(Math.max(0.1, -c.change))}</span></li>`).join('\n')}</ul></div>` : '';
 const missing = Object.keys(names).filter((d) => !MAP.world.c[d] && !DOTS.world[d]);
 if (missing.length) throw new Error(`Not on the world map: ${missing}`);
 
 const count = list.length - 1; // without Québec
-const listed = (dirs) => dirs.map((d) => names[d]).sort((p, q) => p.localeCompare(q, 'fr')).join(', ').replace(/, ([^,]+)$/, ' et $1');
-const noDebt = listed(list.filter((c) => !c.debt).map((c) => c.dir)), noRatio = listed(list.filter((c) => !(c.ratio?.at(-1)[0] >= 2020)).map((c) => c.dir));
-const WORDS = { 52: 'Cinquante-deux', 55: 'Cinquante-cinq', 96: 'Quatre-vingt-seize' };
+const WORDS = { 52: 'Cinquante-deux', 55: 'Cinquante-cinq', 96: 'Quatre-vingt-seize', 97: 'Quatre-vingt-dix-sept' };
 const some = WORDS[count] || String(count);
-const description = `Dette publique, impôts, dépenses de l’État, agents publics, normes et inflation de ${some.toLowerCase()} pays et du Québec, année par année, de 1974 à 2025.`;
+const description = `Dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, armée, police et aide internationale de ${some.toLowerCase()} pays et du Québec, année par année, de 1974 à 2025.`;
+// Picture shown by social networks under a link to this page, made by preview.mjs. Its address changes with it, so that they fetch the new one.
+const PICTURE = path.join(ROOT, 'apercu.png');
+const picture = !fs.existsSync(PICTURE) ? '' : `
+<meta property="og:image" content="https://www.libertarien.net/Naufrages/apercu.png?v=${crypto.createHash('md5').update(fs.readFileSync(PICTURE)).digest('hex').slice(0, 8)}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Haut de la page NAUFRAGES : le titre, l’introduction et les cartes du monde et de l’Europe.">
+<meta name="twitter:card" content="summary_large_image">`;
+
 const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAUFRAGES : ${some.toLowerCase()} pays et le Québec, 1974–2025</title>
@@ -127,7 +189,7 @@ const html = `<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="NAUFRAGES : la magie de la démocratie">
 <meta property="og:description" content="${description}">
-<meta property="og:url" content="https://www.libertarien.net/Naufrages/">
+<meta property="og:url" content="https://www.libertarien.net/Naufrages/">${picture}
 <link rel="canonical" href="https://www.libertarien.net/Naufrages/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
@@ -155,7 +217,7 @@ header p{max-width:62ch;margin:18px 0 0;font-size:18px;text-wrap:pretty}
 .n{font-size:14px;color:var(--mut);max-width:88ch;margin:26px 0 0;text-wrap:pretty}
 .v{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--mut)}.v label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--ink);font-weight:600}
 ${BUTTON_CSS}
-.t{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:14px;font-weight:600}.t div{display:flex;flex-wrap:wrap}.t div .b{margin:0 -1px -1px 0;border-radius:0}.t div .b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.t>.b{margin-left:auto}
+.t{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:14px;font-weight:600}.t label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}#pdf{margin-left:auto}
 .e{margin:8px 0 0;font-size:14px;color:var(--mut);max-width:88ch;text-wrap:pretty}.e:empty{display:none}
 select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;max-width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:4px}
 .l{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
@@ -163,6 +225,9 @@ select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;max-width:100%;
 h2{font-size:20px;line-height:1.2}
 h2 a{text-decoration:none;display:flex;gap:7px}h2 .cr{flex:none;margin-top:4px}.n .cr{vertical-align:-2px;margin-right:2px}.l.s{counter-reset:r}.l.s .c:not(.x){counter-increment:r}.l.s .c:not(.x) h2 a>span:before{content:counter(r)".\\00a0"}h2 img{flex:none;margin-top:3px;box-shadow:0 0 0 1px var(--grid)}
 h2 a:after{content:"";position:absolute;inset:0}
+${PACE_CSS.replace(/\.(up|dn)/g, '.d .$1')}
+.fall{margin:18px 0 0;padding:12px 14px;border-left:3px solid light-dark(#0b7d3e,#4fc37f);background:light-dark(#f1f8f4,#16221b);font-size:14px;color:var(--mut)}.fall p{margin:0;max-width:88ch;text-wrap:pretty}.fall b{color:var(--ink);font-weight:600}
+.fall ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}.fall li{display:flex;align-items:center;gap:7px;white-space:nowrap;line-height:28px}.fall li a{color:var(--ink);font-weight:600}.fall li span{color:light-dark(#0b7d3e,#4fc37f);font-variant-numeric:tabular-nums}
 .y{font-size:13px;color:var(--mut)}
 .c>svg{grid-column:1/-1;display:block;width:100%;height:150px;margin:10px 0 8px}
 .c>svg{overflow:hidden}.c>svg path,#gr path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
@@ -171,7 +236,7 @@ path.pib{stroke:var(--pib);stroke-width:2.2}path.dette{stroke:var(--dette);strok
 .k{grid-column:1/-1;list-style:none;margin:0;padding:0;font-size:14px}
 .k li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;padding:2px 0}
 .k i{height:3px;border-radius:2px}i.dette{background:var(--dette)}i.impots{background:var(--impots)}i.depenses{background:var(--depenses)}i.pib{background:var(--pib)}
-.k .q{margin-top:5px;padding-top:7px;border-top:1px solid var(--grid)}.l[data-s=q] .q,.l[data-s=i] .f{color:var(--ink);font-weight:600}
+.k .q{margin-top:5px;padding-top:7px;border-top:1px solid var(--grid)}.k .on{color:var(--ink);font-weight:600}
 .k b,.d b{font-variant-numeric:tabular-nums}
 .d{container-type:inline-size;grid-column:1/-1;margin:8px 0 0;padding-top:7px;border-top:1px solid var(--grid);font-size:13px;color:var(--mut)}
 .d b{display:block;font:600 clamp(15px,7.1cqi,21px)/1.3 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}.d .l{all:unset;display:block;font:600 clamp(13px,5.9cqi,18px)/1.5 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
@@ -180,17 +245,18 @@ a:focus-visible{outline:none}.lt:focus-visible,select:focus-visible,h2 a:focus-v
 @media(max-width:1140px){.l{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.m{grid-template-columns:minmax(0,1fr);gap:22px}.europe{max-width:560px}}
 @media(max-width:860px){.l{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
-@media(max-width:600px){.t>.b{margin-left:0}.l{grid-template-columns:minmax(0,1fr)}.y{grid-column:1/-1}.c{grid-template-rows:auto}.c>svg{height:130px}header p{font-size:17px}.world{stroke-width:.9}}
+@media(max-width:600px){#pdf{margin-left:0}.l{grid-template-columns:minmax(0,1fr)}.y{grid-column:1/-1}.c{grid-template-rows:auto}.c>svg{height:130px}header p{font-size:17px}.world{stroke-width:.9}}
 </style></head><body><main>
 <header><a class="lt" href="https://www.libertarien.net/">Libertarien.net</a><h1>NAUFRAGES</h1>
 <p class="s">La magie de la démocratie</p>
-<p>${some} pays et le Québec, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes et inflation. Choisissez un pays sur la carte ou dans la liste.</p></header>
+<p>${some} pays et le Québec, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure.</p></header>
 <div class="m">${map('world', 'Carte du monde. Les mêmes liens sont dans la liste qui suit.')}
 ${map('europe', 'Carte de l’Europe. Les mêmes liens sont dans la liste qui suit.')}<span class="tip" aria-hidden="true"></span></div>
 <p class="n">Chaque courbe part de 1 l’année indiquée, hors inflation. L’échelle est la même pour tous : chaque ligne horizontale marque un doublement. ${below.length ? `Quelques courbes sortent du cadre par le bas : ${below.join(', ')}. ` : ''}La définition de la dette varie d’un pays à l’autre. Les compteurs sont des estimations : le dernier montant connu, prolongé au rythme de la dernière année.</p>
 <p class="n">${crown(18)} La couronne signale les ${CROWNED.length} pays qui ne sont pas des démocraties en ${REGIME_YEAR} selon l’institut suédois V-Dem (<a href="${SOURCE}">Our World in Data</a>) : soit le pouvoir n’y est pas soumis à des élections pluralistes, soit le vote y a lieu sans concurrence libre et équitable. ${listed(NOT_RATED)} ne sont pas classés.</p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="gr"><path class="g" d="${ticks.join('')}"/><path class="o" d="M0 ${y(1)}H${W}"/></g></defs></svg>
-<div class="t"><span id="tr">Trier par</span><div role="group" aria-labelledby="tr">${[['', 'Nom'], ['d', 'Dette'], ['q', 'Dette / PIB'], ['i', 'Inflation']].map(([k, w]) => `<button class="b" type="button" data-k="${k}" aria-pressed="${!k}">${w}</button>`).join('')}</div><button class="b" id="pdf" type="button">Tout télécharger en PDF (ZIP)</button></div>
+${fallen}
+<div class="t"><label for="ks">Trier par <select id="ks"><option value="">Nom</option>${[...new Set(CRITERIA.map((k) => k.group))].map((g) => `<optgroup label="${g}">${CRITERIA.filter((k) => k.group === g).map((k) => `<option value="${k.key}">${k.name}</option>`).join('')}</optgroup>`).join('')}</select></label><button class="b" id="di" type="button" title="Inverser l’ordre">↓ De A à Z</button><button class="b" id="pdf" type="button">Tout télécharger en PDF (ZIP)</button></div>
 <p class="e" id="so" role="status"></p>
 <p class="v"><label for="dv">Compteurs de dette en <select id="dv"><option value="">monnaie nationale</option></select></label><span id="dx"></span></p>
 <ul class="l">
@@ -201,11 +267,18 @@ ${list.map(cell).join('\n')}
 {const q=[...document.querySelectorAll('.d b')].map(b=>[b.firstChild,+b.dataset.v,+b.dataset.r,Date.parse(b.dataset.t),b]),f=new Intl.NumberFormat('fr-FR');
 const tick=()=>{const t=Date.now();for(const[n,v,r,d,b]of q){const s=f.format(Math.floor((v+r*(t-d)/1e3)*(b.dataset.k||1))).replace(/\\s/g,'\\u00a0');if(n.data!==s)n.data=s}};
 tick();window.tick=tick;setInterval(tick,matchMedia('(prefers-reduced-motion:reduce)').matches?1e3:100)}
-// Sorting: largest first, tiles without the figure last.
-{const u=document.querySelector('.l'),li=[...u.children],bs=document.querySelectorAll('[data-k]'),say={d:'Dettes converties au cours du ${DAY}. Sans compteur, donc en fin de liste : ${noDebt}.',q:'De la dette la plus lourde à la plus légère, par rapport au PIB. Sans chiffre récent, donc en fin de liste : ${noRatio}.',i:'Hausse des prix en ${Math.max(...list.map((c) => c.inflation[0]))}, dernière année complète, de la plus forte à la plus faible.'};
-for(const b of bs)b.onclick=()=>{const k=b.dataset.k,v=e=>e.dataset[k]==null?-1/0:+e.dataset[k];for(const o of bs)o.setAttribute('aria-pressed',o===b);
-u.className=k?'l s':'l';u.dataset.s=k;for(const e of li)e.classList.toggle('x',!!k&&e.dataset[k]==null);
-u.append(...(k?[...li].sort((p,q)=>v(q)-v(p)||0):li));document.getElementById('so').textContent=say[k]||''}}
+// Sorting: tiles without the figure come last, whatever the direction. pdf.js uses window.TRI too.
+{const K=${JSON.stringify(Object.fromEntries(CRITERIA.map((k) => [k.key, { name: k.name, unit: k.unit, usual: k.usual, text: k.text }]))).replaceAll('</', '<\\/')},ALWAYS=${JSON.stringify(ALWAYS)},MONTHS=${JSON.stringify(MONTHS)};
+const show=${String(show)};
+const u=document.querySelector('.l'),li=[...u.children],s=document.getElementById('ks'),b=document.getElementById('di');let up=false;
+const val=(e,k)=>{const v=e.dataset[k=='j'?'t':k];return v==null?null:+v},year=(e,k)=>e.dataset['y'+(k=='j'?'t':k)];
+const apply=()=>{const k=s.value,c=K[k];
+u.className=k?'l s':'l';b.textContent=(up?'↑ ':'↓ ')+(k=='j'?(up?'Du plus tôt au plus tard':'Du plus tard au plus tôt'):k?(up?'Du plus petit au plus grand':'Du plus grand au plus petit'):up?'De Z à A':'De A à Z');
+for(const e of li){const v=k?val(e,k):0,l=e.querySelector('.k');e.classList.toggle('x',v==null);l.querySelector('.z')?.remove();for(const o of l.children)o.classList.toggle('on',o.dataset.f==k);
+if(k&&k!='d'&&!ALWAYS.includes(k)){const r=document.createElement('li');r.className='z on';r.append(document.createElement('i'),document.createElement('span'),document.createElement('b'));r.children[1].textContent=c.name+(year(e,k)?' ('+year(e,k)+')':'');r.children[2].textContent=v==null?'–':show(v,c.unit);l.append(r)}}
+const known=li.filter(e=>!e.classList.contains('x'));if(k)known.sort((p,q)=>(val(q,k)-val(p,k))*(up?-1:1));else if(up)known.reverse();
+u.append(...known,...li.filter(e=>e.classList.contains('x')));document.getElementById('so').textContent=k?c.text:''};
+s.onchange=apply;b.onclick=()=>{up=!up;apply()};window.TRI={K,show,val,year};if(s.value)apply()}
 // Name of the country under the pointer.
 {const m=document.querySelector('.m'),tip=m.querySelector('.tip');let on;
 const off=()=>{on?.classList.remove('on');on=null;tip.style.visibility='hidden'};

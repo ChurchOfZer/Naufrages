@@ -83,6 +83,7 @@ const CURRENCIES = {
   KRW: ['KOR', 'Won', 'wons', '₩', 0],
   PLN: ['POL', 'Zloty', 'zlotys', 'zł', 0],
   // Too unstable to compare other countries with: only available on their own page.
+  CUP: ['CUB', 'Peso cubain', 'pesos cubains', 'CUP', 0, -1],
   ARS: ['ARG', 'Peso argentin', 'pesos argentins', '$ arg.', 0, -1],
   IRR: ['IRN', 'Rial iranien', 'rials iraniens', 'rials', 0, -1],
   VES: ['VEN', 'Bolivar', 'bolivars', 'Bs', 0, -1],
@@ -92,7 +93,10 @@ const CURRENCIES = {
 };
 const PEGGED = { USD: 1, PAB: 1, KYD: 1 / 1.2, AED: 3.6725, SAR: 3.75, QAR: 3.64, OMR: 0.3845 };
 // Yemen has two rates; the one published daily, set in Sanaa, is ten times lower than the one behind its GDP.
-const NO_LATEST = ['YER'];
+// Cuba has several, and none is published daily.
+const NO_LATEST = ['YER', 'CUP'];
+// Cuba is not in the IMF figures. 1 peso = 1 dollar for the State until 2020, then the rates behind the GDP in dollars of the CEPAL.
+const BY_HAND = { CUP: (y) => ({ 2021: 27.6, 2022: 32, 2023: 43.5, 2024: 57, 2025: 58.4 }[y] ?? (y < 2021 ? 1 : null)) };
 // Last year in which the official rate was far from the one really applied.
 const FICTION = { CNY: 1993, CLP: 1982, PYG: 1988, LYD: 1997, ETB: 1992, UAH: 1995, GEL: 1995, IRR: 2001, IQD: 1990, BRL: 1985,
   PEN: 1989, BOB: 1985, EGP: 1990, NGN: 1988, RON: 1989, GHS: 1985, UGX: 1983, LAK: 1988, KZT: 1993, BYN: 1991, VND: 1988 };
@@ -157,7 +161,7 @@ const ecuIndex = ecu.dimension.time.category.index;
 
 const data = { jour: latest.date, m: {}, e: {} };
 for (const [code, [iso, name, plural, sign, feminine, main = 0]] of Object.entries(CURRENCIES)) {
-  const y = code === 'EUR' ? YEARS.map((t) => short(1 / ecu.value[ecuIndex[t]])) : yearly(iso, official);
+  const y = code === 'EUR' ? YEARS.map((t) => short(1 / ecu.value[ecuIndex[t]])) : BY_HAND[code] ? YEARS.map(BY_HAND[code]) : yearly(iso, official);
   YEARS.forEach((t, i) => {
     if (t <= FICTION[code]) y[i] = short(atlas[iso]?.[t]);
     if (t >= UNKNOWN[code]?.[0] && t <= UNKNOWN[code][1]) y[i] = null;
