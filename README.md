@@ -8,7 +8,7 @@ Live at **https://www.libertarien.net/Naufrages/**
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The master page, NAUFRAGES: a world map and a map of Europe with a link to each country, the list of the debts that are falling, then one tile per country with its flag, a small chart, the debt/GDP ratio, inflation, unemployment, tax freedom day and a live debt clock. One menu sorts the tiles by any of 16 figures, in either direction, another converts all the clocks, and one button downloads every page as PDF in a ZIP file. Written by `tools/master.mjs`. |
+| `index.html` | The master page, NAUFRAGES: a world map and a map of Europe with a link to each country, the list of the debts that are falling, then one tile per country with its flag, a small chart, the debt/GDP ratio, inflation, unemployment, tax freedom day and a live debt clock. One menu sorts the tiles by any of 25 figures, in either direction, another converts all the clocks, and one button downloads every page as PDF in a ZIP file. Written by `tools/master.mjs`. |
 | `<Country>/index.html` | The country page: interactive charts, a currency menu, a PDF button, the full data table, definitions and sources. Apart from the flag, the currency menu and the PDF button it is one self-contained file, with no build step. |
 | `<Country>/export/` | The same charts as images (`site-1600x900`, `site-svg`, `reseaux-1080x1350`, `apercu-lien-1200x630`), the data as CSV, a standalone copy of the page and texts for social media. The charts added by `tools/panels.mjs` are in the CSV and the standalone copy, not in the images. |
 | `apercu.png` | The picture social networks show under a link to the main page: a snapshot of its top. |
@@ -25,7 +25,9 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `tools/regimes.mjs` | Which countries get a crown. |
 | `tools/countries.mjs` | ISO code of each page, and where its debt comes from. |
 | `tools/figures.mjs` | Downloads unemployment, taxes, army, police and aid into `tools/figures.json`. |
-| `tools/panels.mjs` | Adds the charts made from `figures.json`, their notes and their CSV columns to every country page. |
+| `tools/rules.mjs` | Gathers economic freedom, rules on products (WTO), labour texts (ILO), property tax and professional orders into `tools/rules.json`. The header says which files to fetch by hand. |
+| `tools/police.mjs` | People and animals killed or injured by the police, typed by hand, with the source of each country. |
+| `tools/panels.mjs` | Adds the charts made from `figures.json`, `rules.json` and `police.mjs`, their notes and their CSV columns to every country page. |
 | `tools/master.mjs` | Writes the master page from the country pages. |
 | `tools/map.json` | Outlines of the two maps, drawn from [Natural Earth](https://www.naturalearthdata.com/) (public domain). Crimea is drawn as part of Ukraine and Somaliland as part of Somalia; Kashmir is divided along the line of control. |
 | `.htaccess` | HTTPS, caching, and keeps libertarien.net's single-page fallback away from `/Naufrages/`. |
@@ -61,6 +63,7 @@ Then, and after regenerating a page:
 
 ```
 node tools/figures.mjs     # newer unemployment, army, police and aid figures
+node tools/rules.mjs --cache <dir>   # newer economic freedom, product rules and property tax
 node tools/clocks.mjs      # before panels.mjs: it prepares a regenerated page
 node tools/panels.mjs
 node tools/master.mjs
@@ -73,7 +76,7 @@ node tools/master.mjs
 | Figure | Source |
 | --- | --- |
 | Unemployment | Model estimates of the ILO (World Bank) since 1991; national figures from the IMF, the World Bank and Statistics Canada |
-| Taxes and social contributions, tax freedom day | The OECD series already on the page; elsewhere the IMF’s World Revenue Longitudinal Data, and Taiwan’s finance ministry |
+| Taxes and social contributions | The OECD series already on the page; elsewhere the IMF’s World Revenue Longitudinal Data, and Taiwan’s finance ministry |
 | Military spending | SIPRI, through Our World in Data |
 | Police spending | IMF and OECD spending by function, Eurostat, the US Bureau of Economic Analysis, Statistics Canada |
 | Armed forces | IISS, through the World Bank. The series ends in 2020 |
@@ -82,7 +85,8 @@ node tools/master.mjs
 
 Things to know:
 
-- Tax freedom day is the tax share of GDP laid out on a year of 365 days, so it ranks countries exactly as the tax rate does. The Cayman Islands and Monaco only publish total receipts. For some countries social contributions are missing; the page and the master page say so.
+- Tax freedom day is all public spending, deficit included, as a share of GDP laid out on a year of 365 days. A second curve counts the taxes alone. Costa Rica and Taiwan publish a spending total below their taxes, so only their taxes and contributions count (`PARTIAL` in `tools/panels.mjs`, which stops if another country falls into this case).
+- For the taxes, the Cayman Islands and Monaco only publish total receipts. For some countries social contributions are missing; the page and the master page say so.
 - SIPRI’s shares for Belarus, as republished by the World Bank and Our World in Data, are those of Georgia four years off. They are recomputed here from the amounts in roubles. `figures.mjs` reports any other series that two countries share.
 - About 40 countries publish no recent figure on police spending, and as many no recent number of police officers. Countries do not all count the same forces.
 
@@ -103,13 +107,20 @@ node tools/master.mjs
 
 and publish `devises.js` with the pages.
 
+## Rules, property tax and police
+
+- South Africa raised its GDP in October 2026, from 2018 onwards: its ratios are recomputed. Taxes of Pakistan and Somalia come from the OECD.
+- The counters of product rules and labour texts extend the last known total at the pace of the last years. Where the total does not rise steadily, the page shows it without a counter.
+- An average property tax rate (tax divided by the value of housing) is only given where the statistical office publishes the value of dwellings; elsewhere the page shows the share of GDP.
+- Killings by the police: national sources first, then the worldwide count of 2021 (Small Arms Survey). Its zeros mostly mean “not published” and are left out.
+
 ## Crowns
 
 A crown marks the countries that are not democracies: the "electoral autocracies" and "closed autocracies" of [Regimes of the World](https://ourworldindata.org/grapher/political-regime) (V-Dem Institute, year 2025). Andorra, the Cayman Islands, Liechtenstein and Monaco are not rated there and have no crown.
 
 ## PDF files
 
-Nothing is stored on the server: `pdf.js` loads the page in a hidden frame, stops its counters at the moment of the click, and turns text and charts into a vector PDF in the currency, unit and year shown on screen. The ZIP file holds one PDF per page and two summary tables, in the order and currency chosen on the master page. This needs a web server: it does not work on pages opened from the disk.
+Nothing is stored on the server: `pdf.js` loads the page in a hidden frame, stops its counters at the moment of the click, and turns text and charts into a vector PDF in the currency, unit and year shown on screen. The ZIP file holds one PDF per page and three summary tables, in the order and currency chosen on the master page. This needs a web server: it does not work on pages opened from the disk.
 
 ## Publishing
 

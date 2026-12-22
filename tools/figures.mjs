@@ -22,6 +22,8 @@ const HAND = {
   // Ministry of Finance of Taiwan, Analysis of Tax Revenue Collection, 2024 and 2025 editions: taxes and social contributions.
   taiwan: [2023, 20.5, 20.3],
 };
+// The GDP of South Africa was raised in October 2026, from 2018 onwards. The World Bank follows; SIPRI and the IMF still divide by the former one.
+const REBASED = ['ZAF'];
 // Counts of police officers that do not measure the same thing as the others: [first year, last year] to leave out.
 const NOT_POLICE = { RWA: [2003, 2100], HUN: [2003, 2013], DZA: [2016, 2100] };
 // Two outliers of the series on armed forces: reservists of Switzerland, and zeros for Libya where the figure is missing.
@@ -73,8 +75,9 @@ const statcan = (list) => get(`statcan_${list.map((q) => q.join('-')).join('_')}
   .then((all) => all.map((o) => Object.fromEntries((o.vectorDataPoint ?? []).filter((p) => p.value != null).map((p) => [p.refPer.slice(0, 4), p.value * 10 ** p.scalarFactorCode]))));
 
 const IMF = 'https://api.imf.org/external/sdmx/2.1/data', OECD = 'https://sdmx.oecd.org/public/rest/data', EC = 'https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data', ALL = 'dimensionAtObservation=AllDimensions&format=csvfile';
-const [ilo, national, forces, people, dollars, localArmy, sipri, weo, cofog, world, dac1, dac2a, order, esPolice, esOfficers, unodc, bea, [quebecJobless, quebecOfficers, quebecPolice, canadaOfficers, quebecPeople]] = await Promise.all([
-  worldBank('SL.UEM.TOTL.ZS'), worldBank('SL.UEM.TOTL.NE.ZS'), worldBank('MS.MIL.TOTL.P1'), worldBank('SP.POP.TOTL'), worldBank('NY.GDP.MKTP.CD'), worldBank('MS.MIL.XPND.CN'),
+const [ilo, national, forces, people, dollars, localArmy, localGdp, revenue, sipri, weo, cofog, world, dac1, dac2a, order, esPolice, esOfficers, unodc, bea, [quebecJobless, quebecOfficers, quebecPolice, canadaOfficers, quebecPeople]] = await Promise.all([
+  worldBank('SL.UEM.TOTL.ZS'), worldBank('SL.UEM.TOTL.NE.ZS'), worldBank('MS.MIL.TOTL.P1'), worldBank('SP.POP.TOTL'), worldBank('NY.GDP.MKTP.CD'), worldBank('MS.MIL.XPND.CN'), worldBank('NY.GDP.MKTP.CN'),
+  get('rsglobal.csv', `${OECD}/OECD.CTP.TPS,DSD_REV_COMP_GLOBAL@DF_RSGLOBAL,/PAK+SOM.TAX_REV.S13._T._T.PT_B1GQ.A?startPeriod=${FIRST}&${ALL}`),
   get('sipri.csv', 'https://ourworldindata.org/grapher/military-spending-as-a-share-of-gdp-sipri.csv?csvType=full&useColumnShortNames=true'),
   get('weo.xml', `${IMF}/IMF.RES,WEO/.LUR+NGDPD+NGDP.A?startPeriod=${FIRST}`),
   get('cofog.xml', `${IMF}/IMF.STA,GFS_COFOG/.S13+S1311+S1311B+S13112+S1314.G2MF.GF0310_T+GF03_T.POGDP_PT.A?startPeriod=${FIRST}`),
@@ -100,6 +103,8 @@ series(cofog, (a, p) => { for (const [y, v] of p) if (v > 0) put(raw, a.COUNTRY,
 series(world, (a, p) => { for (const [y, v] of p) put(raw, a.COUNTRY, a.INDICATOR.replace('_POGDP_PT_R', ''), y, v); });
 for (const r of table(dac1)) put(raw, r.DONOR, 'given', +r.TIME_PERIOD, r.OBS_VALUE === '' ? NaN : +r.OBS_VALUE);
 for (const r of table(dac2a)) put(raw, r.RECIPIENT, 'received', +r.TIME_PERIOD, r.OBS_VALUE === '' ? NaN : +r.OBS_VALUE);
+// More complete than the IMF: member states of Somalia, provinces and oil levy of Pakistan, whose fiscal year ends in June of the next year.
+for (const r of table(revenue)) if (r.OBS_VALUE !== '') put(raw, r.REF_AREA, 'oecd taxes', +r.TIME_PERIOD + (r.REF_AREA === 'PAK' ? 1 : 0), +r.OBS_VALUE);
 for (const r of table(order)) if (+r.OBS_VALUE > 0) put(raw, r.REF_AREA, r.EXPENDITURE === 'GF0301' ? 'oecd police' : 'oecd order', +r.TIME_PERIOD, +r.OBS_VALUE * 10 ** r.UNIT_MULT);
 const NAMES = { 'Bolivia (Plurinational State of)': 'BOL', 'Republic of Korea': 'KOR', 'Russian Federation': 'RUS', 'Türkiye': 'TUR', 'Netherlands (Kingdom of the)': 'NLD', 'Iraq (Central Iraq)': 'IRQ', 'United States of America': 'USA', Belarus: 'BLR',
   'Viet Nam': 'VNM', 'Venezuela (Bolivarian Republic of)': 'VEN', 'Iran (Islamic Republic of)': 'IRN', "Lao People's Democratic Republic": 'LAO', Egypt: 'EGY', Yemen: 'YEM', Somalia: 'SOM', 'Cayman Islands': 'CYM', China: 'CHN' };
@@ -148,6 +153,7 @@ for (const [dir, [iso]] of Object.entries(SOURCE)) {
     f.taxesFrom = 'world';
     if (!size(paid)) f.taxesOnly = true;
   }
+  if (r['oecd taxes']) { const from = +Object.keys(r['oecd taxes'])[0]; f.taxes = clean({ ...Object.fromEntries(Object.entries(f.taxes).filter(([y]) => y < from)), ...r['oecd taxes'] }); f.taxesFrom = 'oecd'; }
   const oil = r.NONTAXRES?.[newest(r.NONTAXRES)];
   if (oil) f.oil = +oil.toFixed(1);
   // Army: SIPRI. Cuba publishes amounts before shares of GDP.
@@ -167,6 +173,7 @@ for (const [dir, [iso]] of Object.entries(SOURCE)) {
     if (size(oecd) > 2 && newest(oecd) > newest(f.police)) { f.order = clean(oecd); f.orderFrom = 'oecd'; }
     else if (all && newest(all) > newest(f.police)) { f.order = clean(all); f.orderFrom = 'imf'; if (where !== 'S13') f.orderCentral = true; }
   }
+  if (REBASED.includes(iso)) for (const k of ['army', 'police']) f[k] = clean(Object.fromEntries(Object.entries(f[k]).map(([y, v]) => [y, r.NGDP[y] && localGdp[iso][y] ? v * r.NGDP[y] / localGdp[iso][y] : v])));
   f.forces = clean(Object.fromEntries(Object.entries(forces[iso] ?? {}).filter(([y]) => !NOT_FORCES[iso]?.includes(+y)).map(([y, v]) => [y, v / 1000])));
   f.officers = clean(r.officers);
   // Aid: net payments of the year in dollars, over the GDP in dollars.

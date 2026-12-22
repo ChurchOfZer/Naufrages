@@ -358,9 +358,10 @@
       if (blocks.length) {
         doc.text(L, doc.y + 8, `Compteurs relevés le ${when.full}`, 'b', 8.5, RED);
         doc.y += 17;
-        const gap = 22, cw = (WIDE - gap) / 2, start = doc.y;
-        let low = start;
+        const gap = 22, cw = (WIDE - gap) / 2;
+        let start = doc.y, low = start;
         blocks.forEach((b, i) => {
+          if (i && i % 2 === 0) start = low + 6;
           const bx = L + (i % 2) * (cw + gap);
           doc.line(bx, start, bx + cw, start, INK, 1);
           let y = start + 12;
@@ -375,8 +376,23 @@
         });
         doc.y = low + 4;
       }
+      // Figures below the counters
+      const cells = [...d.querySelectorAll('.fx > div')];
+      if (cells.length) {
+        const gap = 14, cw = (WIDE - gap * (cells.length - 1)) / cells.length;
+        doc.line(L, doc.y, R, doc.y, GRID, 0.6);
+        const start = doc.y + 13;
+        let low = start;
+        cells.forEach((c, i) => {
+          const [h, v, t] = c.children, x = L + i * (cw + gap);
+          let y = doc.put(doc.wrap([{ s: plain(h), f: 'b', color: INK }], cw, 7.5), x, start, 7.5, 10);
+          doc.text(x, y + 6, plain(v), 's', 13);
+          low = Math.max(low, doc.put(doc.wrap(rich(t), cw, 7), x, y + 17, 7, 9.5));
+        });
+        doc.y = low;
+      }
       // Introduction and main chart
-      const lede = [...d.querySelectorAll('header p')].find((p) => !p.closest('.ck') && !p.classList.contains('pays'));
+      const lede = [...d.querySelectorAll('header p')].find((p) => !p.closest('.ck, .fx') && !p.classList.contains('pays'));
       if (lede) doc.y = doc.put(doc.wrap(rich(lede), WIDE, 9), L, doc.y + 10, 9, 12.500);
       const idx = $('#idx'), s0 = 0.92 * WIDE / idx.clientWidth, h0 = +idx.getAttribute('height');
       doc.y += 4;
@@ -436,27 +452,30 @@
     } finally { f.remove(); }
   }
 
-  // Second table: the other figures the tiles can be sorted by.
-  function more(doc, tiles, { K, show, val, year, sorted }) {
-    // Key, heading in two lines, width.
-    const cols = [['t', 'Impôts', '/ PIB', 48], ['j', 'Libération', 'fiscale', 40], ['s', 'Dépenses', '/ PIB', 48], ['c', 'Chômage', '', 45], ['a', 'Armée', '/ PIB', 41], ['m', 'Militaires', '', 38], ['p', 'Police', '/ PIB', 42], ['o', 'Policiers', '', 48], ['r', 'Aide reçue', '/ PIB', 42], ['g', 'Aide versée', '/ PIB', 43]], at = (i) => R - cols.slice(i + 1).reduce((t, c) => t + c[3], 0);
+  // Tables of the other figures the tiles can be sorted by. Columns: key, heading in two lines, width.
+  const TABLES = [
+    ['Impôts, emploi, armée, police et aide', 'La libération fiscale compte toutes les dépenses publiques, déficit compris. Sauf indication, elle est de la même année qu’elles. ', [['t', 'Impôts', '/ PIB', 48], ['j', 'Libération', 'fiscale', 46], ['s', 'Dépenses', '/ PIB', 48], ['c', 'Chômage', '', 45], ['a', 'Armée', '/ PIB', 41], ['m', 'Militaires', '', 38], ['p', 'Police', '/ PIB', 42], ['o', 'Policiers', '', 48], ['r', 'Aide reçue', '/ PIB', 42], ['g', 'Aide versée', '/ PIB', 43]]],
+    ['Règles, liberté économique et victimes de la police', 'Liberté économique : note de l’institut Fraser. Normes : règles sur les produits notifiées à l’OMC depuis 1995. Textes sur le travail : registre de l’OIT. Impôt foncier : taux moyen sur la valeur des logements, puis part du PIB. Tués par la police : pour un million d’habitants, puis en un an. ', [['x', 'Liberté', 'éco.', 44], ['w', 'Normes', '', 42], ['l', 'Textes', 'travail', 52], ['e', 'Ordres', 'prof.', 38], ['h', 'Professions', 'réglem.', 46], ['b', 'Foncier', 'taux', 50], ['y', 'Foncier', '/ PIB', 50], ['k', 'Tués', '/ million', 52], ['z', 'Tués', '', 46]]],
+  ];
+  function more(doc, tiles, { K, show, val, year, sorted }, [title, about, cols]) {
+    const at = (i) => R - cols.slice(i + 1).reduce((t, c) => t + c[3], 0);
     const head = () => {
       doc.text(L, doc.y, 'Pays', 'b', 7);
-      cols.forEach(([k, a, b], i) => { doc.text(at(i), doc.y - 8, a, 'b', 7, INK, 1); doc.text(at(i), doc.y, k === 'j' ? b : `${b} ${K[k].usual}`.trim(), 'b', 7, INK, 1); });
+      cols.forEach(([k, a, b], i) => { doc.text(at(i), doc.y - 8, a, 'b', 7, INK, 1); doc.text(at(i), doc.y, k === 'j' ? b : `${b} ${K[k].usual || ''}`.trim(), 'b', 7, INK, 1); });
       doc.y += 5;
       doc.line(L, doc.y, R, doc.y, INK, 1);
       doc.y += 11;
     };
     doc.add();
-    doc.text(L, 58, 'Impôts, emploi, armée, police et aide', 's', 16);
-    doc.y = doc.put(doc.wrap([{ s: 'Une année entre parenthèses remplace celle de l’en-tête. La libération fiscale est celle de la même année que les impôts. Un tiret : pas de chiffre depuis 2015. Les définitions et les sources sont au bas de la page de chaque pays.' }], WIDE, 8), L, 74, 8, 11) + 16;
+    doc.text(L, 58, title, 's', 16);
+    doc.y = doc.put(doc.wrap([{ s: `Une année entre parenthèses remplace celle de l’en-tête. ${about}Un tiret : pas de chiffre depuis 2015. Les définitions et les sources sont au bas de la page de chaque pays.` }], WIDE, 8), L, 74, 8, 11) + 16;
     head();
     const row = Math.max(11.5, Math.min(15, (2 * BOTTOM - doc.y - 70) / (tiles.length + 1)));
     let rank = 0;
     for (const c of tiles) {
       if (doc.y > BOTTOM) { doc.add(); doc.y = 54; head(); }
       doc.text(L, doc.y, `${sorted && !c.e.classList.contains('x') ? `${++rank}. ` : ''}${c.name}`, 'b', 7);
-      cols.forEach(([k], i) => { const v = val(c.e, k), y = k === 'j' ? '' : year(c.e, k); doc.text(at(i), doc.y, v == null ? '–' : `${y ? `(${y.slice(2)}) ` : ''}${show(v, K[k].unit)}`, sorted === k ? 'b' : 'r', 6.5, v == null ? MUT : INK, 1); });
+      cols.forEach(([k], i) => { const v = val(c.e, k), y = k === 'j' && year(c.e, 'j') === year(c.e, 's') ? '' : year(c.e, k); doc.text(at(i), doc.y, v == null ? '–' : `${y ? `(${y.slice(2)}) ` : ''}${show(v, K[k].unit)}`, sorted === k ? 'b' : 'r', 6.5, v == null ? MUT : INK, 1); });
       doc.line(L, doc.y + 3.8, R, doc.y + 3.8, GRID, 0.4);
       doc.y += row;
     }
@@ -509,7 +528,7 @@
       doc.line(L, doc.y + 4.2, R, doc.y + 4.2, GRID, 0.4);
       doc.y += row;
     }
-    more(doc, tiles, { K, show, val, year, sorted });
+    for (const table of TABLES) more(doc, tiles, { K, show, val, year, sorted }, table);
     footers(doc, `Naufrages. Compteurs du ${when.full}.`, SITE);
     return { name: `naufrages-0-tous-les-pays-${when.file}.pdf`, data: await doc.bytes('Naufrages : tous les pays', `Compteurs relevés le ${when.full}`, new Date(t)) };
   }

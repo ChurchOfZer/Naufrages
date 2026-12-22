@@ -87,18 +87,21 @@ const names = Object.fromEntries(list.map((c) => [c.dir, c.name]));
 const listed = (dirs) => dirs.map((d) => names[d]).sort((p, q) => p.localeCompare(q, 'fr')).join(', ').replace(/, ([^,]+)$/, ' et $1');
 
 // What the tiles can be sorted by. of(country): [value, year], or nothing; a figure from before `since` does not count.
-// name: in the menu and in the tile; unit: '%', 'n' (people), 'r' (per 1,000 inhabitants) or 'j' (day of the year, from a share of GDP).
+// name: in the menu and in the tile; unit: '%', 't' (% with two decimals), 'n' (people, in thousands), 'i' (count), 'f' (mark), 'r' (per 1,000 inhabitants),
+// 'k' (per million inhabitants) or 'j' (day of the year, from a share of GDP). A figure of year 0 has no year of its own.
 const latest = (o) => { const y = Object.keys(o ?? {}).at(-1); return y && [o[y], +y]; };
 const perHead = (o, people) => { const l = latest(o); return l && people?.[l[1]] && [l[0] / people[l[1]] * 1e3, l[1]]; };
 const usd = (c) => c.debt && [Math.round((c.debt.value + c.debt.rate * (Date.parse(`${RATES_DAY}T12:00:00Z`) - Date.parse(`${c.debt.date}T00:00:00Z`)) / 1e3) / RATE(CODE[c.dir]) / 1e6), 0];
 const jobs = (c) => { const a = latest(c.more.jobless), b = latest(c.more.joblessOwn); return a && !(b?.[1] > a[1]) ? a : b; };
 const taxed = (c) => latest(c.more.taxes);
+const deaths = (c) => c.more.killed;
+const RULES = 'Règles et liberté', POLICE = 'Victimes de la police';
 const CRITERIA = [
   ['d', 'Finances publiques', 'Dette', '', usd, `Dettes converties au cours du ${DAY}.`],
   ['v', 'Finances publiques', 'Dette, variation sur un an', '%', (c) => c.debt && [change(c), c.debt.year], 'En monnaie nationale, sans corriger l’inflation.'],
   ['q', 'Finances publiques', 'Dette / PIB', '%', (c) => c.ratio?.at(-1).toReversed(), '', 2020],
   ['t', 'Finances publiques', 'Impôts et cotisations / PIB', '%', taxed, 'C’est le taux global d’imposition.'],
-  ['j', 'Finances publiques', 'Libération fiscale', 'j', taxed, 'Du 1er janvier à la veille de ce jour, le pays travaille pour payer ses impôts et cotisations. L’ordre est donc celui du taux global d’imposition.'],
+  ['j', 'Finances publiques', 'Libération fiscale', 'j', (c) => latest(c.more.freedom), 'Du 1er janvier à la veille de ce jour, le pays travaille pour payer toutes les dépenses publiques, déficit compris. C’est une moyenne nationale. Dans les pays pétroliers, le pétrole en paie une grande part.'],
   ['s', 'Finances publiques', 'Dépenses publiques / PIB', '%', (c) => latest(c.more.spending), ''],
   ['i', 'Économie', 'Inflation', '%', (c) => c.inflation.toReversed(), 'Hausse des prix sur l’année.'],
   ['c', 'Économie', 'Chômage', '%', jobs, 'Estimation de l’Organisation internationale du travail ou, à défaut, chiffre national. Là où presque personne ne peut vivre sans travailler, un taux bas n’est pas un signe de prospérité.'],
@@ -108,6 +111,15 @@ const CRITERIA = [
   ['p', 'Armée et police', 'Dépenses de police / PIB', '%', (c) => latest(c.more.police), 'Selon les pays, l’État central seul ou toutes les administrations.'],
   ['o', 'Armée et police', 'Policiers', 'n', (c) => latest(c.more.officers), 'Les pays ne comptent pas tous les mêmes corps.'],
   ['u', 'Armée et police', 'Policiers pour 1 000 habitants', 'r', (c) => perHead(c.more.officers, c.more.people), 'Les pays ne comptent pas tous les mêmes corps.'],
+  ['k', POLICE, 'Tués par la police, par million d’habitants', 'k', (c) => deaths(c) && [deaths(c).rate, deaths(c).year], 'Chiffres nationaux ou, à défaut, décompte mondial de 2021. Les définitions varient, et un chiffre bas peut n’être qu’un chiffre caché.'],
+  ['z', POLICE, 'Tués par la police, en un an', 'i', (c) => deaths(c) && [deaths(c).killed, deaths(c).year], 'Chiffres nationaux ou, à défaut, décompte mondial de 2021. Les définitions varient, et un chiffre bas peut n’être qu’un chiffre caché.'],
+  ['x', RULES, 'Liberté économique, sur 10', 'f', (c) => c.more.rules.free && [c.more.rules.free.all[c.more.rules.free.year], c.more.rules.free.year], 'Indice de l’institut Fraser : plus la note est haute, plus l’économie est libre.'],
+  ['w', RULES, 'Normes sur les produits, depuis 1995', 'i', (c) => c.more.rules.norms?.total && [c.more.rules.norms.total, 0], 'Règles notifiées à l’Organisation mondiale du commerce, celles de l’Union européenne comprises pour ses membres. Un pays peut en déclarer peu et en avoir beaucoup.'],
+  ['l', RULES, 'Textes sur le travail', 'i', (c) => c.more.rules.labour && [c.more.rules.labour.value, c.more.rules.labour.year], 'Textes sur le travail et la sécurité sociale recensés par l’Organisation internationale du travail, dont le registre n’est pas exhaustif.'],
+  ['e', RULES, 'Ordres professionnels', 'i', (c) => c.more.rules.orders && [c.more.rules.orders.value, 0], 'Décomptes nationaux de 2017 à 2026, plus anciens pour la Colombie et le Liban. Les pays ne donnent pas tous le même sens au mot.'],
+  ['h', RULES, 'Professions réglementées', 'i', (c) => c.more.rules.professions && [c.more.rules.professions, 0], 'Base de la Commission européenne, qui ne couvre que l’Europe.'],
+  ['b', RULES, 'Impôt foncier, taux moyen', 't', (c) => (c.more.rules.noLandTax ? [0, 0] : c.more.rules.land?.measured && latest(c.more.rules.land.rate)), 'Impôts annuels sur les biens immobiliers, rapportés à la valeur des logements, là où elle est publiée.'],
+  ['y', RULES, 'Impôt foncier / PIB', '%', (c) => (c.more.rules.noLandTax ? [0, 0] : latest(c.more.rules.land?.gdp)), 'Impôts annuels sur les biens immobiliers.'],
   ['r', 'Aide internationale', 'Aide reçue / PIB', '%', (c) => latest(c.more.received), 'Aide publique au développement, remboursements déduits.'],
   ['g', 'Aide internationale', 'Aide versée / PIB', '%', (c) => latest(c.more.given), 'Aide publique au développement. Le Brésil, la Chine, l’Inde et la Russie ne déclarent pas la leur à l’OCDE.'],
 ].map(([key, group, name, unit, of, about, since = 2015]) => {
@@ -122,18 +134,23 @@ const CRITERIA = [
   return { key, group, name, unit, values, years, usual, text, none };
 });
 const by = Object.fromEntries(CRITERIA.map((k) => [k.key, k]));
-for (const k of 'tj') by[k].text += ` Faute de détail, toutes les recettes publiques sont comptées ici : ${listed(list.filter((c) => c.more.taxesFrom === 'receipts').map((c) => c.dir))}. Impôts seuls, sans les cotisations : ${listed(list.filter((c) => c.more.taxesOnly).map((c) => c.dir))}.`;
+by.j.text += ` Au ${listed(list.filter((c) => c.more.partial).map((c) => c.dir)).replace(' et ', ' et à ')}, dont les dépenses publiées sont incomplètes, seuls les impôts et cotisations sont comptés.`;
+for (const k of 't') by[k].text += ` Faute de détail, toutes les recettes publiques sont comptées ici : ${listed(list.filter((c) => c.more.taxesFrom === 'receipts').map((c) => c.dir))}. Impôts seuls, sans les cotisations : ${listed(list.filter((c) => c.more.taxesOnly).map((c) => c.dir))}.`;
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 // The same function writes the tiles here and in the page.
 const show = (v, unit) => {
   const f = (d) => v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/\s/g, '\u00a0');
-  if (unit === 'j') { const d = new Date(Date.UTC(2025, 0, 1 + Math.floor(v * 3.65 + 1e-9))), q = d.getUTCDate(); return `${q === 1 ? '1er' : q}\u00a0${MONTHS[d.getUTCMonth()]}`; }
+  if (unit === 'j') { if (v >= 100) return 'jamais'; const d = new Date(Date.UTC(2025, 0, 1 + Math.floor(v * 3.65 + 1e-9))), q = d.getUTCDate(); return `${q === 1 ? '1er' : q}\u00a0${MONTHS[d.getUTCMonth()]}`; }
   if (unit === 'n') { v = v < 10 ? Math.round(v * 1e3) : Math.round(v) * 1e3; return f(0); }
+  if (unit === 'i') return f(0);
+  if (unit === 'f') return f(2);
+  if (unit === 'k') return f(v < 0.095 && v ? 2 : v < 9.95 ? 1 : 0);
+  if (unit === 't') return `${f(2)}\u00a0%`;
   if (Math.abs(v) < 0.005) v = 0;
   return unit === 'r' ? f(1) : `${f(v && Math.abs(v) < 0.095 ? 2 : 1)}\u00a0%`;
 };
 const pct = (v) => show(v, '%');
-const keys = (c) => CRITERIA.filter((k) => k.key !== 'j' && k.values[c.dir] != null).map((k) => ` data-${k.key}="${k.values[c.dir]}"${k.usual && k.years[c.dir] !== k.usual ? ` data-y${k.key}="${k.years[c.dir]}"` : ''}`).join('');
+const keys = (c) => CRITERIA.filter((k) => k.values[c.dir] != null).map((k) => ` data-${k.key}="${k.values[c.dir]}"${k.usual && k.years[c.dir] && k.years[c.dir] !== k.usual ? ` data-y${k.key}="${k.years[c.dir]}"` : ''}`).join('');
 /** Figures shown whatever the order; the page adds the one the tiles are sorted by. */
 const ALWAYS = ['q', 'i', 'c', 'j'];
 const facts = (c) => ALWAYS.map((k) => by[k]).map((k, n) => {
@@ -171,7 +188,7 @@ if (missing.length) throw new Error(`Not on the world map: ${missing}`);
 const count = list.length - 1; // without Québec
 const WORDS = { 52: 'Cinquante-deux', 55: 'Cinquante-cinq', 96: 'Quatre-vingt-seize', 97: 'Quatre-vingt-dix-sept' };
 const some = WORDS[count] || String(count);
-const description = `Dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, armée, police et aide internationale de ${some.toLowerCase()} pays et du Québec, année par année, de 1974 à 2025.`;
+const description = `Dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, armée, police, aide internationale et liberté économique de ${some.toLowerCase()} pays et du Québec, année par année, de 1974 à 2025.`;
 // Picture shown by social networks under a link to this page, made by preview.mjs. Its address changes with it, so that they fetch the new one.
 const PICTURE = path.join(ROOT, 'apercu.png');
 const picture = !fs.existsSync(PICTURE) ? '' : `
@@ -225,7 +242,6 @@ select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;max-width:100%;
 h2{font-size:20px;line-height:1.2}
 h2 a{text-decoration:none;display:flex;gap:7px}h2 .cr{flex:none;margin-top:4px}.n .cr{vertical-align:-2px;margin-right:2px}.l.s{counter-reset:r}.l.s .c:not(.x){counter-increment:r}.l.s .c:not(.x) h2 a>span:before{content:counter(r)".\\00a0"}h2 img{flex:none;margin-top:3px;box-shadow:0 0 0 1px var(--grid)}
 h2 a:after{content:"";position:absolute;inset:0}
-${PACE_CSS.replace(/\.(up|dn)/g, '.d .$1')}
 .fall{margin:18px 0 0;padding:12px 14px;border-left:3px solid light-dark(#0b7d3e,#4fc37f);background:light-dark(#f1f8f4,#16221b);font-size:14px;color:var(--mut)}.fall p{margin:0;max-width:88ch;text-wrap:pretty}.fall b{color:var(--ink);font-weight:600}
 .fall ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}.fall li{display:flex;align-items:center;gap:7px;white-space:nowrap;line-height:28px}.fall li a{color:var(--ink);font-weight:600}.fall li span{color:light-dark(#0b7d3e,#4fc37f);font-variant-numeric:tabular-nums}
 .y{font-size:13px;color:var(--mut)}
@@ -239,7 +255,8 @@ path.pib{stroke:var(--pib);stroke-width:2.2}path.dette{stroke:var(--dette);strok
 .k .q{margin-top:5px;padding-top:7px;border-top:1px solid var(--grid)}.k .on{color:var(--ink);font-weight:600}
 .k b,.d b{font-variant-numeric:tabular-nums}
 .d{container-type:inline-size;grid-column:1/-1;margin:8px 0 0;padding-top:7px;border-top:1px solid var(--grid);font-size:13px;color:var(--mut)}
-.d b{display:block;font:600 clamp(15px,7.1cqi,21px)/1.3 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}.d .l{all:unset;display:block;font:600 clamp(13px,5.9cqi,18px)/1.5 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.d b{display:block;font:600 clamp(15px,7.1cqi,21px)/1.3 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}.d .l{font-size:clamp(13px,5.9cqi,18px);line-height:1.5}
+${PACE_CSS.replace(/\.(up|dn)/g, '.d .$1')}
 .c:hover{border-top-color:var(--red)}.c:hover h2 a{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px}
 a:focus-visible{outline:none}.lt:focus-visible,select:focus-visible,h2 a:focus-visible:after{outline:3px solid var(--red);outline-offset:4px}
 @media(max-width:1140px){.l{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -271,7 +288,7 @@ tick();window.tick=tick;setInterval(tick,matchMedia('(prefers-reduced-motion:red
 {const K=${JSON.stringify(Object.fromEntries(CRITERIA.map((k) => [k.key, { name: k.name, unit: k.unit, usual: k.usual, text: k.text }]))).replaceAll('</', '<\\/')},ALWAYS=${JSON.stringify(ALWAYS)},MONTHS=${JSON.stringify(MONTHS)};
 const show=${String(show)};
 const u=document.querySelector('.l'),li=[...u.children],s=document.getElementById('ks'),b=document.getElementById('di');let up=false;
-const val=(e,k)=>{const v=e.dataset[k=='j'?'t':k];return v==null?null:+v},year=(e,k)=>e.dataset['y'+(k=='j'?'t':k)];
+const val=(e,k)=>{const v=e.dataset[k];return v==null?null:+v},year=(e,k)=>e.dataset['y'+k];
 const apply=()=>{const k=s.value,c=K[k];
 u.className=k?'l s':'l';b.textContent=(up?'↑ ':'↓ ')+(k=='j'?(up?'Du plus tôt au plus tard':'Du plus tard au plus tôt'):k?(up?'Du plus petit au plus grand':'Du plus grand au plus petit'):up?'De Z à A':'De A à Z');
 for(const e of li){const v=k?val(e,k):0,l=e.querySelector('.k');e.classList.toggle('x',v==null);l.querySelector('.z')?.remove();for(const o of l.children)o.classList.toggle('on',o.dataset.f==k);

@@ -6,13 +6,17 @@
 // Run it again once latest.json has new figures (see update.mjs), or after a page was regenerated:
 // it replaces what it wrote before. The clocks are estimates:
 // - debt: last known amount, plus last year's increase spread evenly over each second;
-// - laws: average of the last three known years, spread evenly over the current year.
+// - laws: average of the last three known years, spread evenly over the current year;
+// - rules on products and texts on labour: last known total, plus the average of the last years (rules.mjs).
+// Below them, a line of figures that have no yearly pace: economic freedom, property tax, professional orders, people killed by the police.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CSS as CURRENCY_CSS, PACE_CSS, currency, menu, note as currencyNote, pace as colour } from './currency.mjs';
+import { killedRate } from './police.mjs';
 import { MEANING, SOURCE, YEAR as REGIME_YEAR, regime } from './regimes.mjs';
+import { QUEBEC_FREEDOM, rules } from './rules.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const YEAR = 365.25 * 86400; // seconds
@@ -212,14 +216,17 @@ export function clocks(dir) {
 const CSS = `.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:26px 0 28px}.ck>div{border-top:2px solid var(--ink);padding-top:10px;container-type:inline-size}
 .ck p{margin:0;max-width:none;font-size:14px;color:var(--mut)}.ck .h{color:var(--ink);font-weight:600}.ck .h span{font-weight:400;color:var(--mut)}
 .ck .n{font:600 clamp(22px,7.2cqi,42px)/1.25 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;margin:2px 0 4px}.ck .l{font-size:clamp(17px,6cqi,36px)}.ck b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.ck .q{font-size:16px;margin:0 0 4px}.ck .q b{font-size:18px}${PACE_CSS.replace(/\.(up|dn)/g, '.ck .$1')}
-@media(max-width:640px){.ck{grid-template-columns:minmax(0,1fr)}}`;
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:16px 28px;margin:0 0 28px;padding:14px 0 0;border-top:1px solid var(--grid)}.fx p{margin:0;max-width:none;font-size:14px;color:var(--mut);text-wrap:pretty}.fx .h{color:var(--ink);font-weight:600}.fx .v{font:600 24px/1.3 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+@media(max-width:640px){.ck{grid-template-columns:minmax(0,1fr)}.fx{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
 
 // Same number for every visitor: it only depends on the time. Drawn right after the markup, so nothing jumps.
 // Plain no-break spaces between the digits: the narrow ones of fr-FR are hard to see at this size.
-const SCRIPT = `{const e=i=>document.getElementById(i),d=e('ck-d'),l=e('ck-l'),c=e('ck-c'),f=v=>Math.floor(v).toLocaleString('fr-FR').replace(/\\s/g,'\\u00a0'),z=v=>String(v).padStart(2,'0');
+const SCRIPT = `{const e=i=>document.getElementById(i),d=e('ck-d'),l=e('ck-l'),c=e('ck-c'),f=v=>Math.floor(v).toLocaleString('fr-FR').replace(/\\s/g,'\\u00a0'),z=v=>String(v).padStart(2,'0'),A=[...document.querySelectorAll('.ck .nm')].map(p=>[p,p.parentNode.querySelector('.nx'),p.dataset]),
+w=s=>{const j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return(j?j+'\\u00a0j ':'')+(j||h?z(h)+'\\u00a0h ':'')+z(m)+'\\u00a0min '+z(s%60)+'\\u00a0s'};
 const tick=()=>{const t=Date.now();if(d)d.firstChild.data=f((+d.dataset.v+d.dataset.r*(t-Date.parse(d.dataset.t))/1e3)*(d.dataset.k||1));
-if(l){const y=new Date(t).getUTCFullYear(),a=Date.UTC(y,0),b=Date.UTC(y+1,0),x=l.dataset.y*(t-a)/(b-a),s=Math.ceil((1-x%1)*(b-a)/l.dataset.y/1e3),j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;
-l.textContent=f(x)+'\\u00a0'+l.dataset.u+(x<2?'':'s');c.textContent=(j?j+'\\u00a0j ':'')+(j||h?z(h)+'\\u00a0h ':'')+z(m)+'\\u00a0min '+z(s%60)+'\\u00a0s'}};
+if(l){const y=new Date(t).getUTCFullYear(),a=Date.UTC(y,0),b=Date.UTC(y+1,0),x=l.dataset.y*(t-a)/(b-a),s=Math.ceil((1-x%1)*(b-a)/l.dataset.y/1e3);
+l.textContent=f(x)+'\\u00a0'+l.dataset.u+(x<2?'':'s');c.textContent=w(s)}
+for(const[p,q,o]of A){const x=+o.v+o.y*(t-Date.parse(o.t))/${YEAR * 1e3};p.textContent=f(x)+'\\u00a0'+o.u+'s';q.textContent=w(Math.ceil((1-x%1)/o.y*${YEAR}))}};
 tick();window.tick=tick;setInterval(tick,matchMedia('(prefers-reduced-motion:reduce)').matches?1e3:100)}`;
 
 function block(dir) {
@@ -243,8 +250,41 @@ function block(dir) {
 <p class="n up" id="ck-l" role="timer" data-y="${laws.perYear.toFixed(3)}" data-u="${one}">${fr(laws.perYear)}${NB}${one}s par an</p>
 <p>${p.next || 'Prochain texte'} dans <b id="ck-c">…</b>, au rythme moyen de ${laws.span[0]}.</p></div>`);
   }
-  if (!parts.length) return '';
-  return `<!--clocks--><div class="ck">\n${parts.join('\n')}\n</div><script>${SCRIPT}</script><!--/clocks-->`;
+  parts.push(...ruleClocks(dir));
+  const strip = facts(dir);
+  if (!parts.length) return strip && `<!--clocks-->${strip}<!--/clocks-->`;
+  return `<!--clocks--><div class="ck">\n${parts.join('\n')}\n</div>${strip}<script>${SCRIPT}</script><!--/clocks-->`;
+}
+
+/** Rules on products and texts on labour: a counter where they increase steadily, the last known number elsewhere. */
+function ruleClocks(dir) {
+  const { norms, labour, day } = rules(dir), out = [], last = +day.slice(0, 4) - 1;
+  const one = (title, value, pace, date, word, before, next, still) => out.push(`<div><p class="h">${title}${pace ? ' <span>(estimation)</span>' : ''}</p>
+<p class="n${pace ? ` up nm" role="timer" data-v="${value}" data-y="${+pace.toPrecision(5)}" data-t="${date}T00:00:00Z" data-u="${word}` : ''}">${fr(value)}${NB}${word}s</p>
+<p>${before}${pace ? ` ${next}` : ` ${still}`}</p></div>`);
+  if (norms?.total) one('Normes sur les produits notifiées à l’OMC depuis 1995', norms.total, norms.pace >= 1 && norms.pace, day, 'norme',
+    norms.fromEu === norms.total ? 'Toutes viennent de l’Union européenne.' : norms.fromEu ? `Dont ${fr(norms.fromEu)} de l’Union européenne${dir === 'Royaume-Uni' ? ', jusqu’en 2020' : ', valables ici aussi'}.` : 'Règles techniques et sanitaires.',
+    `Prochaine norme dans <b class="nx">…</b>, au rythme moyen de ${last - 2} à ${last}.`, 'Le pays n’en déclare presque plus : pas de compteur.');
+  if (labour) one('Textes sur le travail et la sécurité sociale', labour.value, labour.pace >= 1 && labour.pace, `${labour.year}-07-01`, 'texte',
+    `${labour.pace >= 1 ? `${fr(labour.value)} recensés en ${labour.year}` : `Recensés en ${labour.year}`} par l’Organisation internationale du travail.`,
+    `Prochain texte dans <b class="nx">…</b>, au rythme de ${labour.from} à ${labour.year}.`, 'Pas de compteur : leur nombre n’augmente pas régulièrement.');
+  return out;
+}
+
+const last = (o) => Object.entries(o ?? {}).at(-1);
+/** Figures without a yearly pace. */
+function facts(dir) {
+  const { free, land, noLandTax, orders, professions } = rules(dir), k = killedRate(dir), out = [];
+  const add = (title, value, text) => out.push(`<div><p class="h">${title}</p><p class="v">${value}</p><p>${text}</p></div>`);
+  if (free) add('Liberté économique', `${fr(free.all[free.year], 2)}${NB}/${NB}10`, `${free.rank}<sup>${free.rank === 1 ? 'er' : 'e'}</sup> sur ${free.of} en ${free.year}`);
+  if (dir === 'Quebec') add('Liberté économique', `${fr(QUEBEC_FREEDOM.value, 2)}${NB}/${NB}10`, 'dernier des 60 États américains et provinces canadiennes');
+  if (noLandTax) add('Impôt foncier', `0${NB}%`, 'pas d’impôt annuel sur les biens immobiliers');
+  else if (land?.measured) add('Impôt foncier', `${fr(last(land.rate)[1], 2)}${NB}%`, `${dir === 'Quebec' ? 'de la valeur imposable des immeubles' : 'de la valeur des logements'}, chaque année (${last(land.rate)[0]})`);
+  else if (land) add('Impôt foncier', `${fr(last(land.gdp)[1], 2)}${NB}%`, `du PIB (${last(land.gdp)[0]}) ; taux moyen non connu`);
+  if (orders) add('Ordres professionnels', fr(orders.value), `${orders.what === 'ordres professionnels' ? 'adhésion obligatoire pour exercer' : orders.what}${orders.year ? ` (${orders.year})` : ''}`);
+  if (professions) add('Professions réglementées', fr(professions), 'accès soumis à un diplôme ou à une autorisation');
+  if (k) add('Tués par la police', fr(k.rate, k.rate < 9.95 ? (k.rate && k.rate < 0.095 ? 2 : 1) : 0), `par million d’habitants (${fr(k.killed)} en ${k.year})`);
+  return out.length ? `<div class="fx">\n${out.join('\n')}\n</div>` : '';
 }
 
 function note(dir) {
@@ -255,7 +295,11 @@ function note(dir) {
     const other = laws.span.length > 1 ? ` (arrêtés : ${laws.spans.at(-1)})` : '';
     s.push(`${p.one === 'page' ? 'Pages' : 'Textes'} : moyenne annuelle de ${laws.span[0]}${other}, répartie également sur l’année en cours, selon les mêmes comptages que les graphiques.`);
   }
-  if (!debt && !laws) return `<!--clocks--><li><b>Compteurs.</b> ${own}</li><!--/clocks-->`;
+  const { norms, labour } = rules(dir), more = [];
+  if (norms?.total && norms.pace >= 1) more.push(`Normes sur les produits : total des notifications depuis 1995, prolongé au rythme moyen des trois dernières années.`);
+  if (labour?.pace >= 1) more.push(`Textes sur le travail : dernier relevé, de ${labour.year}, prolongé au rythme de ${labour.from} à ${labour.year}.`);
+  if (!debt && !laws) return `<!--clocks--><li><b>Compteurs.</b> ${[...(more.length ? s : []), own, ...more].join(' ')}</li><!--/clocks-->`;
+  s.push(...more);
   if (own) s.push(own);
   return `<!--clocks--><li><b>Compteurs.</b> ${s.join(' ')}</li><!--/clocks-->`;
 }
