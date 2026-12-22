@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghana 1974–2025 en parallèle</title>
+<meta name="claude:search" content="Graphiques annuels sur le Ghana de 1974 à 2025, alignés sur le même axe du temps : dette, impôts, dépenses publiques, masse monétaire et inflation. On choisit une année et une unité. Page claire de type journal économique, avec tableau complet et sources.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#55626a,#a3b1b9);--grid:light-dark(#dfe6ea,#26343c);--pan:light-dark(#e3ecf0,#18262e);--red:light-dark(#e3120b,#ff5a4f);
+--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c5:light-dark(#ee7fac,#e24d8b);--c6:light-dark(#008a17,#0aac23);--c0:light-dark(#7a868d,#8b9aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main,footer>div{max-width:1240px;margin:auto;padding:0 20px}
+header:before{content:"";display:block;width:56px;height:16px;background:var(--red);margin-bottom:22px}
+header{position:relative}.lt{position:absolute;right:0;top:0;height:38px;display:flex;align-items:center;font-size:14px;font-weight:600}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.06;max-width:22em}
+h2{font-size:23px;line-height:1.15}
+header p{max-width:68ch;margin:14px 0 20px}
+svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mut)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding:8px 0;margin-top:32px}
+.bar label{display:flex;align-items:center;gap:10px;min-height:44px}
+#yr{width:min(320px,42vw);accent-color:var(--red);height:32px}
+output{font:600 24px "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:4px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.p{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:12px 32px;padding:26px 0;border-bottom:1px solid var(--grid)}
+.p p{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.k{list-style:none;margin:12px 0 0;padding:0;font-size:14px}
+.k li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 0}
+.k i{height:3px;border-radius:2px}.k i.b{height:12px}
+.k b{font-variant-numeric:tabular-nums}
+footer{background:var(--pan);margin-top:36px;padding:32px 0}
+footer h2{margin-bottom:10px}footer li{margin:7px 0;max-width:85ch}footer ul{padding-left:20px}a{color:inherit;text-underline-offset:3px}
+details{margin:28px 0 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary:before{content:"+";margin-right:10px;color:var(--red);font-size:22px}details[open] summary:before{content:"–"}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--grid)}th{vertical-align:bottom;min-width:92px;font-weight:600}
+@media(max-width:820px){.p{grid-template-columns:minmax(0,1fr)}.bar{gap:0 16px}#yr{width:34vw}}
+</style></head><body><main>
+<header><a class="lt" href="https://libertarien.net/" target="_blank" rel="noopener">Libertarien.net</a><h1>Depuis 1990, la dette publique ghanéenne a été multipliée par 17, l’économie par 6,1</h1>
+<p>Évolution hors inflation, 1990 = 1. L’échelle double à chaque graduation.</p>
+<svg id="idx" height="400" role="img" aria-label="Évolution depuis 1990, hors inflation"></svg></header>
+<div class="bar"><label for="yr">Année <input type="range" id="yr" min="1974" max="2025" value="2025"></label><output id="yo" for="yr">2025</output>
+<label for="un">Montants <select id="un"><option value="k">en cedis de 2025</option><option value="g">en % du PIB</option><option value="n">en cedis courants</option></select></label></div>
+<div id="ps"></div>
+<details><summary>Toutes les données, année par année (montants en milliards de cedis courants)</summary><div class="scroll"><table id="t"></table></div></details>
+</main><footer><div><h2>Ce que mesurent ces courbes, et leurs trous</h2><ul>
+<li><b>Aucune série officielle homogène ne couvre tout depuis 1974.</b> Les années manquantes restent vides ; rien n’est estimé.</li>
+<li><b>Dette de 2006.</b> La chute vient de l’annulation d’une grande partie de la dette extérieure par le FMI, la Banque mondiale et la Banque africaine de développement.</li>
+<li><b>Monnaie.</b> Un nouveau cedi vaut 10 000 anciens cedis depuis juillet 2007 ; toutes les séries sont en nouveaux cedis.</li>
+<li><b>Défaut de 2022.</b> L’État a suspendu le remboursement d’une grande partie de sa dette extérieure en décembre 2022, puis l’a renégociée.</li>
+<li><b>Dette avant 1990.</b> La série historique du FMI rapporte la dette à un PIB plus ancien, révisé depuis. Elle est donc divisée par 1,56, écart moyen entre les deux séries de 1990 à 1994.</li>
+<li><b>Dette et dépenses publiques.</b> <a href="https://data.imf.org/en/datasets/IMF.RES:WEO">Perspectives de l’économie mondiale du FMI, octobre 2026</a>. Les valeurs de 2025 peuvent être des estimations. Dette avant 1990 : <a href="https://db.nomics.world/IMF/HPDD">base historique de dette publique du FMI</a>. État central : <a href="https://data.worldbank.org/indicator/GC.XPN.TOTL.CN?locations=GH">Banque mondiale</a>, sur <a href="https://db.nomics.world/WB/WDI">DBnomics</a>.</li>
+<li><b>Agents publics : pas de graphique.</b> Aucune série annuelle suffisante n’a été trouvée.</li>
+<li><b>Lois : pas de graphique.</b> Aucun décompte annuel fiable n’a pu être établi pour ce pays.</li>
+<li><b>Subventions : pas de graphique.</b> Aucune série annuelle comparable n’a été trouvée.</li>
+<li><b>TVA.</b> <a href="https://www.guillermovuletin.com/datasets">base mondiale de taux d’imposition</a> de Carlos Vegh et Guillermo Vuletin (2015, mise à jour jusqu’en 2023), et <a href="https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates">PwC</a> pour les années suivantes.</li>
+<li><b>Impôts.</b> Recettes fiscales et cotisations de toutes les administrations. Source : <a href="https://www.oecd.org/en/data/datasets/oecd-revenue-statistics.html">OCDE, statistiques des recettes publiques</a>.</li>
+
+
+<li><b>Masse monétaire et inflation.</b> Monnaie : <a href="https://data.worldbank.org/indicator/FM.LBL.BMNY.CN?locations=GH">Banque mondiale</a>, en fin d’année, série relevée sur <a href="https://db.nomics.world/WB/WDI">DBnomics</a>. Inflation : <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=GH">Banque mondiale</a>. Les deux courbes sont des hausses annuelles en %, sur le même axe. Leur rapprochement ne prouve pas, à lui seul, que l’une cause l’autre.</li>
+<li><b>PIB et cedis de 2025.</b> Conversion par l’indice des prix du PIB (<a href="https://data.imf.org/en/datasets/IMF.RES:WEO">FMI ; Banque mondiale avant 1980</a>). Les chiffres des dernières années peuvent encore être révisés.</li>
+</ul></div></footer>
+<script>{
+const Y=[...Array(52)].map((_,i)=>1974+i),n=null,BASE=1990,SYM=" Md GH₵",HY=0;
+const sum=(...a)=>Y.map((_,i)=>a.some(s=>s[i]==n)?n:a.reduce((t,s)=>t+s[i],0));
+const D={pib:[0.00115619,0.00131076,0.00161916,0.00276965,0.00520683,0.00700215,0.010632,0.0169,0.019502,0.043541,0.064733,0.086775,0.134503,0.195013,0.274359,0.370315,0.518005,0.654202,0.771722,0.942708,1.28372,1.88168,2.71964,3.48635,4.28294,5.11017,6.72942,9.39277,12.068,16.2866,19.5675,23.9108,28.3344,34.0877,43.4654,52.218,64.9826,81.5256,101.749,124.478,158.684,183.525,219.595,262.798,308.587,356.544,391.941,461.695,614.336,887.748,1182.8,1434.11],
+vol:[29.8383,26.1289,25.2066,25.7798,27.9648,27.2616,27.3901,26.3621,24.1732,22.669,24.7949,26.3899,28.0232,29.8894,31.8226,33.2677,34.4636,36.1091,37.7243,39.5246,40.911,42.6426,44.6745,47.2644,49.6323,51.88,53.7457,55.8029,58.3796,61.3641,64.6801,68.7099,72.7065,75.6685,82.481,87.1665,93.9467,107.057,116.073,124.478,128.033,130.748,135.159,146.146,155.207,165.308,166.157,174.592,181.257,186.926,197.856,209.638]};
+const def=i=>D.pib[i]/D.vol[i];
+const P=[
+{"id":"dette","t":"Dette publique","u":"e","m":"line","d":"Dette brute selon le FMI, depuis 1990. Avant 1990 : base historique du FMI, dont la définition est souvent plus étroite.","s":[["Dette publique totale",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0921552,0.113215,0.164584,0.321738,0.649392,0.894844,1.16594,1.57414,1.60994,2.63996,5.01092,5.42616,6.52412,8.02905,7.50691,7.57846,4.89919,7.17938,10.0781,13.2582,21.3949,25.4529,36.0936,53.4385,79.518,98.9123,122.847,149.753,191.25,224.362,309.982,401.098,569.631,702.139,829.565,699.982],1],["Série historique du FMI",[0.000145363,0.000138347,0.000141894,0.000189084,0.000314623,0.000501574,0.000614488,0.000615288,0.000630355,0.00199411,0.00673779,0.0117932,0.0261718,0.0581899,0.0726671,0.101849,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],0,1,0,0]]},
+{"id":"impots","t":"Taxes et impôts","u":"e","m":"line","d":"Recettes de toutes les administrations, depuis 2000.","s":[["Impôts, taxes et cotisations, total",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.487344,0.725883,0.948948,1.46383,1.89308,2.3306,2.59899,3.15363,4.28542,5.12161,6.64943,9.51145,12.0645,13.8564,18.787,22.9648,27.3049,33.5392,40.0595,44.5568,48.9416,61.7482,81.076,116.519,155.38,195.489],0],["Impôts sur le revenu et les bénéfices",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.14094,0.21237,0.27901,0.4058,0.5344,0.6422,0.718326,0.940366,1.24199,1.69491,2.41722,3.54215,4.88534,5.46953,7.36042,7.5699,8.08417,11.7123,16.3438,19.8534,21.0751,24.9786,33.3831,50.1281,69.1021,87.3088],1],["Taxes générales sur la consommation (TVA)",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.12721,0.193724,0.227286,0.328304,0.44608,0.583276,0.573965,0.810806,1.38015,1.55624,1.96079,2.83706,3.32753,3.94217,5.5149,6.93528,7.08438,8.56275,9.20173,10.0277,10.2879,15.5788,21.3011,32.8002,43.8009,65.7201],2],["Cotisations sociales",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.0458838,0.0728349,0.100172,0.134022,0.163753,0.190577,0.286791,0.352772,0.418753,0.667603,0.576833,0.825955,0.934133,1.15971,1.78443,2.12238,1.84896,2.37423,2.21349,2.454,4.16756,3.37569,4.35623,6.01479,6.26673,6.88743],3]]},
+{"id":"tva","t":"Taux normal de la TVA","u":"%","m":"step","h":120,"max":20,"d":"Au 31 décembre, depuis 1998. Des prélèvements spéciaux s’y ajoutent.","s":[["Taux normal",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,10,10,12.5,12.5,12.5,12.5,12.5,12.5,12.5,12.5,12.5,12.5,12.5,12.5,12.5,12.5,15,15,15,15,12.5,12.5,12.5,12.5,12.5,15,15,15],2]]},
+{"id":"etat","t":"Budget de l’État et dépenses publiques","u":"e","m":"line","d":"Total selon le FMI depuis 1980 ; État central, au sens du FMI, de 2001 à 2022.","s":[["Toutes les administrations",[null,null,null,null,null,null,0.000797976,0.00097031,0.00092201,0.0015178,0.00300412,0.00527258,0.0098075,0.0142832,0.0198363,0.026818,0.0341376,0.0463524,0.0710305,0.11405,0.163075,0.244044,0.338187,0.417236,0.504826,0.567515,0.806353,1.29474,1.2857,1.97452,2.68977,3.08074,4.07233,5.72735,7.22856,8.65132,12.3261,15.8964,22.4384,26.8429,33.2703,34.1786,43.6788,46.2057,64.4799,80.1889,123.504,125.647,168.896,164.557,258.024,244.179],0],["État central",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.712365,0.978658,1.45682,1.87571,2.21227,2.92192,4.13658,6.20052,6.5978,9.28094,12.6457,20.2477,24.0007,28.8861,31.8679,40.1629,45.6092,54.3171,62.4343,85.7706,95.8057,139.325,null,null,null],1]]},
+{"id":"monnaie","t":"Masse monétaire et inflation","u":"%","m":"line","h":270,"d":"Hausse annuelle. Monnaie de 1975 à 2025.","s":[["Masse monétaire (monnaie au sens large)",[null,37.9173,37.0692,60.3033,68.5299,15.7667,33.8001,51.3178,23.3455,40.2063,53.6238,46.1664,47.9353,53.3299,46.2772,54.6674,13.3014,39.0778,52.2839,33.5006,52.5697,43.1717,39.1983,44.0871,17.4893,25.4173,54.244,56.5348,39.214,23.2407,27.275,19.4676,39.3404,36.8346,39.178,24.7388,31.9181,33.995,25.1394,19.5005,37.2923,25.5741,22.4992,16.0655,15.7609,21.3547,28.3615,21.303,32.027,37.4107,32.9762,17.2708],1],["Inflation (prix à la consommation)",[18.1347,29.8246,56.0811,116.45,73.0917,54.4413,50.0701,116.504,22.2956,122.875,39.6653,10.3054,24.5654,39.8151,31.3593,25.2237,37.2591,18.0314,10.0561,24.9598,24.8703,59.4616,46.561,27.8852,14.6242,4.8654,40.2409,41.5095,9.36093,29.773,18.0427,15.439,11.6792,10.7343,16.4946,19.2469,10.7334,8.72846,11.1863,11.6662,15.4896,17.15,17.4546,12.3719,7.80877,7.14364,9.88729,9.97109,31.2559,38.107,22.8483,14.2047],2]]}];
+const I=[["Dette publique",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,1.01921,1.31221,2.20012,3.37544,3.30749,3.12377,3.48065,3.04289,4.37135,6.52736,5.25786,5.14756,4.93403,4.04716,3.55189,2.05039,2.59931,3.1192,3.60966,5.04486,5.45146,6.71561,8.71582,10.4642,11.4933,12.3322,13.5829,15.6888,16.9662,21.4332,24.7385,27.4117,24.1133,22.633,16.6889],1],["Recettes publiques",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,1.26105,1.10407,1.6501,1.96245,2.24164,1.89638,1.71329,2.01239,1.7629,2.67607,3.52346,2.87989,3.86784,4.71744,4.70734,5.09605,5.59666,5.68318,6.24912,6.92109,9.34816,9.89146,9.64095,10.4794,11.8907,11.0546,12.3816,13.6207,15.3993,14.5444,16.4934,17.7435,17.6443,19.4214,20.4545],4],["Dépenses publiques",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,1.12646,1.52878,2.10536,2.28822,2.43505,2.44594,2.49049,2.57576,2.53678,2.83551,3.38677,2.73846,3.27557,3.91463,3.89781,4.60091,5.59773,6.03952,6.35847,7.84604,9.19097,11.2703,11.8187,11.8192,10.721,11.8368,11.3136,14.279,16.3695,23.0526,20.92,21.9407,15.2558,19.0037,15.7158],5],["PIB",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,1.04775,1.09461,1.14685,1.18708,1.23732,1.29628,1.37143,1.44014,1.50536,1.55949,1.61918,1.69395,1.78055,1.87677,1.99369,2.10966,2.19561,2.39328,2.52923,2.72597,3.10638,3.36799,3.61187,3.71502,3.7938,3.92179,4.24059,4.50351,4.7966,4.82123,5.06598,5.25938,5.42387,5.74101,6.08288],0]];
+const $=i=>document.getElementById(i),yr=$('yr'),un=$('un');
+const L=51,conv=(v,i,u)=>v==n?n:u!='e'||un.value=='n'?v:un.value=='g'?v/D.pib[i]*100:v*def(L)/def(i);
+const nf=(v,d=0)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const unit=u=>u=='e'?(un.value=='g'?' %':SYM):u=='%'?' %':u=='milliers'?' 000':'';
+const KM=SYM.startsWith(' 000 '),fmt=(v,u)=>v==n?'n. d.':u=='milliers'&&v<10?nf(v*1e3):KM&&u=='e'&&un.value!='g'?nf(+(v*1e3).toPrecision(v<100?3:4))+SYM.slice(4):nf(v,u=='%'||u=='e'&&(un.value=='g'||Math.abs(v)<100)?1:0)+unit(u);
+const col=c=>`var(--c${c})`,W=e=>e.clientWidth,ML=58,MR=14;
+const X=(e,y,r=MR)=>ML+(y-1974+.5)/52*(W(e)-ML-r);
+const nice=m=>{const p=10**Math.floor(Math.log10(m/4)),q=m/4/p,s=(q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10)*p;return[s,Math.ceil(m/s-1e-9)*s]};
+const seg=(a,brk)=>{const o=[];let c=[];a.forEach((v,i)=>{const y=Y[i];if(v==n){if(c.length)o.push(c);c=[];return}if(y==brk&&c.length){o.push(c);c=[]}c.push([y,v,i])});if(c.length)o.push(c);return o};
+const xax=(e,h,r)=>(W(e)<520?[1980,2000,2020]:[1975,1980,1985,1990,1995,2000,2005,2010,2015,2020,2025]).map(y=>`<text x="${X(e,y,r)}" y="${h-4}" text-anchor="middle">${y}</text>`).join('');
+$('ps').innerHTML=P.map(p=>`<section class="p"><div><h2 id="h-${p.id}">${p.t}</h2><ul class="k" id="k-${p.id}"></ul><p>${p.d}</p></div><svg id="s-${p.id}" height="${p.h||230}" role="img" aria-labelledby="h-${p.id}"></svg></section>`).join('');
+const cross=(e,h,r)=>`<line class="x" x1="${X(e,+yr.value,r)}" x2="${X(e,+yr.value,r)}" y1="8" y2="${h-22}" stroke="var(--ink)" stroke-width="1"/>`;
+const draw=p=>{const e=$('s-'+p.id),h=p.h||230,H=h-24,st=p.m=='stack'||p.m=='bars';
+ const V=p.s.map(s=>s[1].map((v,i)=>conv(v,i,p.u))),T=st?sum(...V):n;
+ const al=(st?T:V.flat()).filter(v=>v!=n),lo=Math.min(0,...al),lf=v=>Math.log10(1+v/100);let [s,mx]=nice(p.max||Math.max(...al));let mn=lo<0?-Math.ceil(-lo/s)*s:0,y=v=>H-(v-mn)/(mx-mn)*(H-14),tk=[];for(let v=mn;v<=mx+1e-9;v+=s)tk.push(v);if(p.log){tk=(m=>m>1e6?[0,1e3,1e5]:m>2e4?[0,200,3e3,5e4]:m>500?[0,50,200,1e3,3e3]:[0,20,50,100,200,500])(Math.max(...al));mx=Math.max(Math.max(...al)>500?3000:500,...al);mn=lo;y=v=>H-(lf(v)-lf(mn))/(lf(mx)-lf(mn))*(H-14)}let g='';
+ for(const v of tk)g+=`<line x1="${ML}" x2="${W(e)-MR}" y1="${y(v)}" y2="${y(v)}" stroke="${v==0&&mn<0?'var(--mut)':'var(--grid)'}"/><text x="${ML-8}" y="${y(v)+4}" text-anchor="end">${nf(v,v%1?1:0)}${(p.log&&v<1e4||!p.log&&v+s>mx+1e-9)&&(p.u=='%'||p.u=='e'&&un.value=='g')?' %':''}</text>`;
+ const base=Y.map(()=>0),bw=Math.max(2,(W(e)-ML-MR)/52-2);
+ p.s.forEach((q,k)=>{const a=V[k],c=col(q[2]);
+  if(p.m=='bars')a.forEach((v,i)=>{if(v==n)return;g+=`<rect x="${X(e,Y[i])-bw/2}" width="${bw}" y="${y(base[i]+v)}" height="${Math.max(0,y(base[i])-y(base[i]+v)-(k?1.5:0))}" fill="${c}"/>`;base[i]+=v});
+  else if(p.m=='stack'){seg(a,p.brk).forEach(r=>{g+=`<path fill="${c}" stroke="var(--bg)" stroke-width="1.5" d="M${r.map(([t,v,i])=>X(e,t)+' '+y(base[i]+v)).join('L')}L${r.slice().reverse().map(([t,v,i])=>X(e,t)+' '+y(base[i])).join('L')}Z"/>`});a.forEach((v,i)=>base[i]+=v??0)}
+  else (q[5]?[seg(a).flat()]:seg(a,q[4])).forEach(r=>{g+=`<path fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" ${q[3]?'stroke-dasharray="4 4"':''} d="M${r.map(([t,v],j)=>(p.m=='step'&&j?X(e,t)+' '+y(r[j-1][1])+'L':'')+X(e,t)+' '+y(v)).join('L')}${r.length<2?'h.01':''}"/>`})});
+ if(p.brk)g+=`<text x="${X(e,p.brk)+(p.brk>2010?-4:4)}" text-anchor="${p.brk>2010?"end":"start"}" y="12">${p.bt||'nouvelle méthode'}</text>`;
+ e.innerHTML=g+xax(e,h)+cross(e,h);
+ const i=+yr.value-1974;$('k-'+p.id).innerHTML=p.s.map((q,k)=>`<li><i class="${st?'b':''}" style="background:${col(q[2])}"></i><span>${q[0]}</span><b>${fmt(V[k][i],p.u)}</b></li>`).join('')+(p.tot?`<li><i></i><span>${p.tot}</span><b>${fmt(T[i],p.u)}</b></li>`:'')};
+const didx=()=>{const e=$('idx'),h=400,H=h-24,sm=W(e)<560,sh=t=>t.replace("Impôts et cotisations","Impôts, cotis.").replace(/^Dépenses/,"Dép.").replace(" publiques"," publ."),ml=Math.max(...I.map(q=>(sm?sh(q[0]):q[0]).length)),r=sm?Math.max(118,ml*7+28):Math.max(200,ml*7.1+100),LV=I.flatMap(q=>q[1].filter(v=>v!=n)).map(Math.log2),lo=Math.min(...LV)-.12,hi=Math.max(Math.max(...LV)+.12,lo>-1?1.05:-9),q0=lo<-3?4:lo<-2?8:14,x=t=>ML-q0+(t-BASE)/(2025-BASE)*(W(e)-ML-r+q0),y=v=>H-14-(Math.log2(v)-lo)/(hi-lo)*(H-28);let g='';
+ [.125,.25,.5,1,2,4,8,16,32,64].filter(v=>Math.log2(v)>lo&&Math.log2(v)<hi).forEach(v=>g+=`<line x1="${ML-q0}" x2="${W(e)-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${ML-q0-8}" y="${y(v)+4}" text-anchor="end">× ${v<.5?nf(v,v<.2?3:2):nf(v,v%1?1:0)}</text>`);
+ (sm?[1990,2005,2020]:[1975,1980,1985,1990,1995,2000,2005,2010,2015,2020,2025]).filter(t=>t>=BASE).forEach(t=>g+=`<text x="${x(t)}" y="${h-4}" text-anchor="middle">${t}</text>`);
+ const E=[];I.forEach(([t,a,c])=>{const q=seg(a).flat(),z=q.at(-1);const ze=z[0]<2025?' ('+z[0]+')':'';g+=`<path fill="none" stroke="${col(c)}" stroke-width="${c==1?3.5:2.2}" stroke-linejoin="round" d="M${q.map(([d,v])=>x(d)+' '+y(v)).join('L')}"/>`;E.push({t,ze,c,v:z[1],y:y(z[1]),o:y(z[1]),x:x(z[0])})});
+ E.sort((a,b)=>a.y-b.y);const gap=sm?31:19;for(let k=1;k<E.length;k++)E[k].y=Math.max(E[k].y,E[k-1].y+gap);const ov=E.at(-1).y-(H-4);if(ov>0){E.at(-1).y-=ov;for(let k=E.length-2;k>=0;k--)E[k].y=Math.min(E[k].y,E[k+1].y-gap)}
+ const lx=W(e)-r+22;E.forEach(q=>{g+=`<path d="M${q.x+3} ${q.o}L${lx-4} ${q.y}" stroke="${col(q.c)}" fill="none"/>`+(sm?`<text x="${lx}" y="${q.y-2}" style="fill:var(--ink)">${sh(q.t)}</text><text x="${lx}" y="${q.y+13}">× ${nf(q.v,1)}${q.ze}</text>`:`<text x="${lx}" y="${q.y+4}" style="fill:var(--ink)">${q.t} <tspan font-weight="600">× ${nf(q.v,1)}${q.ze}</tspan></text>`)});
+ e.innerHTML=g};
+const all=()=>{$('yo').textContent=yr.value;P.forEach(draw)};
+yr.addEventListener('input',all);un.addEventListener('change',all);
+P.forEach(p=>{const e=$('s-'+p.id),f=v=>{const b=e.getBoundingClientRect(),t=Math.max(1974,Math.min(2025,Math.floor(1974+(v.clientX-b.left-ML)/(b.width-ML-MR)*52)));if(t!=yr.value){yr.value=t;all()}};e.addEventListener('pointermove',f);e.addEventListener('pointerdown',f)});
+const C=P.flatMap(p=>p.s.map(q=>[(p.s.length>1?p.t+' : ':'')+q[0]+(p.u=='milliers'?' (milliers)':p.u=='%'?' (%)':''),HY&&p.u=='e'?q[1].map((v,i)=>v==n?n:v/D.pib[i]*100):q[1],p.u]));C.push(HY?['Prix du PIB, hausse annuelle (%)',Y.map((_,i)=>i&&isFinite(def(i)/def(i-1))&&def(i-1)?(def(i)/def(i-1)-1)*100:n),'%']:['PIB',D.pib,'e']);
+$('t').innerHTML='<thead><tr><th>Année</th>'+C.map(c=>`<th>${c[0]}</th>`).join('')+'</tr></thead><tbody>'+Y.map((y,i)=>`<tr><th>${y}</th>`+C.map(c=>`<td>${c[1][i]==n?'–':nf(c[1][i],['e','%','milliers'].includes(c[2])?1:0)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({y:yr.value,u:un.value}));const start=d=>{if(d?.y)yr.value=d.y;if(d?.u)un.value=d.u;all();didx()};hot?.ready?hot.ready(start):start(hot?.data);
+let w=0;const ro=new ResizeObserver(()=>{if(w!=innerWidth){w=innerWidth;all();didx()}});ro.observe(document.body);
+}</script></body></html>

@@ -1,4 +1,5 @@
-// Writes the debt clock, the law clock and the link to the master page into every country page.
+// Writes the flag, the crown, the PDF button, the debt clock, the debt/GDP ratio, the law clock, the currency selector
+// and the link to the master page into every country page.
 //
 //   node tools/clocks.mjs
 //
@@ -9,14 +10,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CSS as CURRENCY_CSS, currency, menu, note as currencyNote } from './currency.mjs';
+import { MEANING, SOURCE, YEAR as REGIME_YEAR, regime } from './regimes.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const YEAR = 365.25 * 86400; // seconds
 const TOTAL = /^Dette publique : Dette publique totale/;
 const EUR = ['€', 'd’euros'];
+const LAW = { one: 'loi', next: 'Prochaine loi' };
+const NO_LAWS = 'Pas de compteur pour les lois, faute de décompte annuel.';
+const CFA = ['FCFA', 'de francs CFA'];
+const JUNE = (y) => [`${y}-07-01`, `fin juin ${y}`];
+const SHARE = (unit) => `La dette, connue en % du PIB, est convertie en ${unit} avec le PIB de la même année.`;
 
+// share: GDP of 2024 and 2025 (IMF) where the CSV only has the debt as a share of GDP.
 // debt: column of the CSV, currency sign and words. laws: columns that are added up.
-const PAGES = {
+export const PAGES = {
   Allemagne: { debt: TOTAL, cur: EUR, laws: [/^Lois fédérales/, /^Règlements fédéraux/], what: 'Lois et règlements fédéraux' },
   Argentine: {
     laws: [/^Lois nationales/, /^Décrets du pouvoir/], what: 'Lois et décrets nationaux',
@@ -42,6 +51,96 @@ const PAGES = {
   Quebec: { debt: /^Dette brute/, cur: ['$', 'de dollars'], title: 'Dette du Québec', at: (y) => [`${y + 1}-04-01`, `au 31 mars ${y + 1}`], pace: 'au rythme du dernier exercice', laws: [/^Lois du Québec : Lois sanctionnées/, /^Décrets/], what: 'Lois et décrets' },
   'Royaume-Uni': { debt: TOTAL, cur: ['£', 'de livres'], laws: [/^Lois du Parlement/, /^Règlements/], what: 'Lois et règlements' },
   Suisse: { debt: TOTAL, cur: ['CHF', 'de francs'], laws: [/^Lois fédérales/, /^Ordonnances du Conseil/, /^Ordonnances des départements/], what: 'Lois et ordonnances fédérales' },
+
+  // Added in December 2026.
+  'Afrique-du-Sud': { debt: TOTAL, cur: ['R', 'de rands'], laws: [/^Lois nationales/], what: 'Lois nationales', ...LAW, note: 'Les règlements ne sont pas comptés, faute de décompte annuel.' },
+  Algerie: { debt: TOTAL, cur: ['DA', 'de dinars'], laws: [/^Lois et ordonnances/, /^Décrets/], what: 'Lois, ordonnances et décrets' },
+  Autriche: { debt: TOTAL, cur: EUR, laws: [/^Lois fédérales/, /^Règlements fédéraux/], what: 'Lois et règlements fédéraux' },
+  Chili: { debt: TOTAL, cur: ['$', 'de pesos'], laws: [/^Lois/], what: 'Lois', ...LAW, note: 'Les règlements ne sont pas comptés, faute de décompte annuel.' },
+  Chine: { debt: TOTAL, cur: ['¥', 'de yuans'], laws: [/: Lois nouvelles/, /: Lois modifiées/], what: 'Lois adoptées ou modifiées', ...LAW, note: 'Les règlements, bien plus nombreux, ne sont pas comptés.' },
+  Colombie: { debt: TOTAL, cur: ['$', 'de pesos'], note: NO_LAWS },
+  'Costa-Rica': { debt: TOTAL, cur: ['₡', 'de colons'], note: NO_LAWS },
+  Danemark: { debt: TOTAL, cur: ['kr', 'de couronnes'], laws: [/^Lois et règlements/], what: 'Lois et règlements' },
+  'Emirats-arabes-unis': { debt: TOTAL, cur: ['AED', 'de dirhams'], note: NO_LAWS },
+  'Etats-Unis': { debt: TOTAL, cur: ['$', 'de dollars'], laws: [/^Lois fédérales/, /^Règlements fédéraux/], what: 'Lois et règlements fédéraux', note: 'La dette comprend celle des États et des villes : elle diffère donc un peu des compteurs qui ne suivent que l’État fédéral.' },
+  Ethiopie: { debt: TOTAL, cur: ['Br', 'de birrs'], note: `Le bond de 2025 vient surtout de la chute du birr, qui renchérit la dette en devises. ${NO_LAWS}` },
+  Finlande: { debt: TOTAL, cur: EUR, laws: [/^Lois et règlements/], what: 'Lois et règlements' },
+  Georgie: { debt: TOTAL, cur: ['GEL', 'de laris'], note: NO_LAWS },
+  Grece: { debt: TOTAL, cur: EUR, laws: [/^Lois/, /^Décrets présidentiels/], what: 'Lois et décrets' },
+  'Iles-Caimans': { debt: TOTAL, cur: ['CI$', 'de dollars'], note: NO_LAWS },
+  Irak: { debt: TOTAL, cur: ['DI', 'de dinars'], note: NO_LAWS },
+  Iran: { debt: TOTAL, cur: ['rials', 'de rials'], note: NO_LAWS },
+  Islande: { debt: TOTAL, cur: ['kr', 'de couronnes'], note: NO_LAWS },
+  Koweit: { debt: TOTAL, cur: ['KD', 'de dinars'], note: `La dette a été multipliée par cinq en 2025, quand le pays a de nouveau emprunté après des années d’interruption : ce rythme peut retomber vite. ${NO_LAWS}` },
+  Libye: { debt: TOTAL, cur: ['DL', 'de dinars'], note: NO_LAWS },
+  Liechtenstein: { debt: TOTAL, cur: ['CHF', 'de francs'], laws: [/^Textes du Landesgesetzblatt/], what: 'Textes du Landesgesetzblatt' },
+  Luxembourg: { debt: TOTAL, cur: EUR, laws: [/^Lois/, /^Règlements grand-ducaux/], what: 'Lois et règlements' },
+  Maroc: { debt: TOTAL, cur: ['DH', 'de dirhams'], note: NO_LAWS },
+  Mexique: { debt: TOTAL, cur: ['$', 'de pesos'], laws: [/^Lois et réformes/], what: 'Lois et réformes de lois fédérales', note: 'Les règlements ne sont pas comptés, faute de décompte annuel.' },
+  Norvege: { debt: TOTAL, cur: ['kr', 'de couronnes'], laws: [/^Lois et règlements/], what: 'Lois et règlements' },
+  'Nouvelle-Zelande': { debt: TOTAL, cur: ['$', 'de dollars'], laws: [/^Lois/], what: 'Lois', ...LAW, note: 'Les règlements ne sont pas comptés, et les derniers chiffres connus pour les lois datent de 2023.' },
+  Panama: { debt: TOTAL, cur: ['B/.', 'de balboas'], note: NO_LAWS },
+  Paraguay: { debt: TOTAL, cur: ['₲', 'de guaranis'], note: NO_LAWS },
+  Pologne: { debt: TOTAL, cur: ['zł', 'de zlotys'], laws: [/^Lois/, /^Règlements/], what: 'Lois et règlements' },
+  // Known only as a share of GDP: 14.758 % of 202,320 billion roubles in 2024 and 16.587 % of 214,261 billion in 2025.
+  Russie: { values: [[2024, 0.14758 * 202320e9], [2025, 0.16587 * 214261e9]], cur: ['₽', 'de roubles'], laws: [/^Lois fédérales/, /^Arrêtés du gouvernement/], what: 'Lois fédérales et arrêtés du gouvernement', note: 'La dette, connue en % du PIB, est convertie en roubles avec le PIB de la même année.' },
+  Suede: { debt: TOTAL, cur: ['kr', 'de couronnes'], laws: [/^Lois et règlements/], what: 'Lois et règlements' },
+  Taiwan: { debt: TOTAL, cur: ['NT$', 'de dollars'], laws: [/^Lois créées/], what: 'Lois créées ou modifiées', ...LAW },
+  Thailande: { debt: TOTAL, cur: ['฿', 'de bahts'], note: NO_LAWS },
+  // Known only as a share of GDP: 23.560 % of 44,676 billion liras in 2024 and 23.665 % of 63,240.5 billion in 2025.
+  Turquie: { values: [[2024, 0.235597 * 44676e9], [2025, 0.236649 * 63240.5e9]], cur: ['₺', 'de livres'], laws: [/^Lois/], what: 'Lois', ...LAW, note: 'La dette, connue en % du PIB, est convertie en livres avec le PIB de la même année. Les décrets ne sont pas comptés.' },
+  Ukraine: { debt: TOTAL, cur: ['₴', 'de hryvnias'], note: NO_LAWS },
+  // The year is the start of the fiscal year: "2025" ends in March 2026.
+  Inde: { debt: TOTAL, cur: ['₹', 'de roupies'], at: (y) => [`${y + 1}-04-01`, `fin mars ${y + 1}`], pace: 'au rythme du dernier exercice', laws: [/^Lois fédérales/], what: 'Lois fédérales', ...LAW, note: 'Les lois des États fédérés et les règlements ne sont pas comptés.' },
+  // The year is the end of the fiscal year: "2025" ends in June 2025.
+  Pakistan: { debt: TOTAL, cur: ['Rs', 'de roupies'], at: (y) => [`${y}-07-01`, `fin juin ${y}`], pace: 'au rythme du dernier exercice', laws: [/^Lois du Parlement/], what: 'Lois du Parlement', ...LAW, note: 'Les ordonnances du président et les lois des provinces ne sont pas comptées.' },
+  Somalie: { debt: TOTAL, cur: ['$', 'de dollars'], note: `La dette baisse depuis 2020 grâce aux effacements accordés par les créanciers. ${NO_LAWS}` },
+  Venezuela: { note: `Pas de compteur pour la dette : le dernier chiffre du FMI remonte à 2015. ${NO_LAWS}` },
+  Zimbabwe: { note: `Pas de compteur pour la dette : elle n’est connue ici qu’en % du PIB et change trop brutalement avec la monnaie, de 70 % en 2024 à 38 % en 2025. ${NO_LAWS}` },
+
+  // Added at the end of December 2026.
+  Albanie: { debt: TOTAL, cur: ['ALL', 'de leks'], note: NO_LAWS },
+  Andorre: { debt: TOTAL, cur: EUR, note: NO_LAWS },
+  'Arabie-saoudite': { debt: TOTAL, cur: ['SAR', 'de riyals'], note: NO_LAWS },
+  // The IMF counts by fiscal year: "2025" ended on 30 June 2025, in mid-July in Nepal.
+  Bangladesh: { debt: TOTAL, cur: ['Tk', 'de takas'], at: JUNE, pace: 'au rythme du dernier exercice', laws: [/^Lois du Parlement/, /^Ordonnances/], what: 'Lois et ordonnances', note: 'Les règlements ne sont pas comptés, faute de décompte annuel.' },
+  Bielorussie: { share: [255124.2e6, 286652.4e6], cur: ['BYN', 'de roubles'], note: `${SHARE('roubles')} ${NO_LAWS}` },
+  Bolivie: { share: [379229.973e6, 447553.427e6], cur: ['Bs', 'de bolivianos'], note: `${SHARE('bolivianos')} ${NO_LAWS}` },
+  'Bosnie-Herzegovine': { debt: TOTAL, cur: ['KM', 'de marks convertibles'], note: NO_LAWS },
+  Bulgarie: { debt: TOTAL, cur: EUR, note: NO_LAWS },
+  Croatie: { debt: TOTAL, cur: EUR, laws: [/^Textes publiés au Journal officiel/], what: 'Textes publiés au Journal officiel' },
+  Egypte: { debt: TOTAL, cur: ['£E', 'de livres'], at: JUNE, pace: 'au rythme du dernier exercice', note: NO_LAWS },
+  Estonie: { debt: TOTAL, cur: EUR, note: NO_LAWS },
+  Ghana: { debt: TOTAL, cur: ['GH₵', 'de cedis'], note: `La dette a reculé en 2025, surtout parce que le cedi s’est redressé : ce recul, que le compteur prolonge, peut s’inverser vite. ${NO_LAWS}` },
+  Hongrie: { debt: TOTAL, cur: ['Ft', 'de forints'], note: NO_LAWS },
+  Indonesie: { debt: TOTAL, cur: ['Rp', 'de roupies'], note: NO_LAWS },
+  Irlande: { debt: TOTAL, cur: EUR, laws: [/^Lois du Parlement/, /^Règlements/], what: 'Lois et règlements' },
+  Kazakhstan: { debt: TOTAL, cur: ['₸', 'de tenges'], note: NO_LAWS },
+  Laos: { debt: TOTAL, cur: ['₭', 'de kips'], note: NO_LAWS },
+  Liban: { share: [2728402e9, 3087241.43104e9], cur: ['£L', 'de livres'], note: `${SHARE('livres')} ${NO_LAWS}` },
+  Lituanie: { debt: TOTAL, cur: EUR, note: NO_LAWS },
+  Madagascar: { debt: TOTAL, cur: ['Ar', 'd’ariarys'], note: NO_LAWS },
+  Malaisie: { debt: TOTAL, cur: ['RM', 'de ringgits'], note: NO_LAWS },
+  Mali: { debt: TOTAL, cur: CFA, note: NO_LAWS },
+  Monaco: { laws: [/^Lois : Lois/], what: 'Lois', ...LAW, note: 'Pas de compteur pour la dette : la Principauté n’en a pas. Les ordonnances souveraines et les arrêtés ne sont pas comptés.' },
+  Mongolie: { debt: TOTAL, cur: ['₮', 'de tugriks'], note: NO_LAWS },
+  Montenegro: { debt: TOTAL, cur: EUR, note: NO_LAWS },
+  Nepal: { debt: TOTAL, cur: ['Rs', 'de roupies'], at: (y) => [`${y}-07-16`, `mi-juillet ${y}`], pace: 'au rythme du dernier exercice', note: NO_LAWS },
+  Niger: { debt: TOTAL, cur: CFA, note: NO_LAWS },
+  Nigeria: { debt: TOTAL, cur: ['₦', 'de nairas'], note: NO_LAWS },
+  Oman: { debt: TOTAL, cur: ['OMR', 'de rials'], note: NO_LAWS },
+  Ouganda: { debt: TOTAL, cur: ['USh', 'de shillings'], note: NO_LAWS },
+  Perou: { share: [1109217e6, 1213902e6], cur: ['S/', 'de sols'], note: `${SHARE('sols')} ${NO_LAWS}` },
+  Philippines: { debt: TOTAL, cur: ['₱', 'de pesos'], laws: [/^Lois de la République/], what: 'Lois', ...LAW, note: 'Les décrets du président ne sont pas comptés.' },
+  Qatar: { debt: TOTAL, cur: ['QAR', 'de riyals'], note: NO_LAWS },
+  Roumanie: { debt: TOTAL, cur: ['lei', 'de lei'], note: NO_LAWS },
+  Rwanda: { debt: TOTAL, cur: ['FRw', 'de francs'], note: NO_LAWS },
+  Senegal: { debt: TOTAL, cur: CFA, note: NO_LAWS },
+  Slovenie: { debt: TOTAL, cur: EUR, note: NO_LAWS },
+  Tchequie: { debt: TOTAL, cur: ['Kč', 'de couronnes'], laws: [/^Textes du recueil des lois/], what: 'Textes du recueil des lois' },
+  Togo: { debt: TOTAL, cur: CFA, note: NO_LAWS },
+  'Viet-Nam': { debt: TOTAL, cur: ['₫', 'de dongs'], note: NO_LAWS },
+  Yemen: { note: `Pas de compteur pour la dette : la série du FMI s’arrête en 2015. ${NO_LAWS}` },
 };
 
 const NB = '\u00A0';
@@ -51,8 +150,9 @@ function readCsv(dir) {
   const folder = path.join(ROOT, dir, 'export');
   const text = fs.readFileSync(path.join(folder, fs.readdirSync(folder).find((f) => f.endsWith('.csv'))), 'utf8').replace(/^\uFEFF/, '');
   const rows = text.trim().split(/\r?\n/).map((l) => [...l.matchAll(/(?:^|;)(?:"((?:[^"]|"")*)"|([^;]*))/g)].map((m) => m[1] ?? m[2]));
-  return (re) => {
+  return (re, optional) => {
     const found = rows[0].flatMap((h, i) => (re.test(h) ? [i] : []));
+    if (optional && !found.length) return null;
     if (found.length !== 1) throw new Error(`${dir}: ${found.length} columns match ${re}`);
     const i = found[0];
     return { head: rows[0][i], values: rows.slice(1).filter((r) => r[i]).map((r) => [+r[0], +r[i].replace(',', '.')]) };
@@ -64,11 +164,11 @@ const span = (years) => (years.at(-1) - years[0] === years.length - 1 ? `${years
 
 export function clocks(dir) {
   const p = PAGES[dir], column = readCsv(dir), out = {};
-  if (p.debt || p.values) {
-    let values = p.values;
+  if (p.debt || p.values || p.share) {
+    let values = p.values || p.share?.map((gdp, i) => [2024 + i, column(TOTAL).values.find((v) => v[0] === 2024 + i)[1] / 100 * gdp]);
     if (!values) {
       const c = column(p.debt);
-      const unit = /milliers de milliards/.test(c.head) ? 1e12 : /milliards|Md€|G\$/.test(c.head) ? 1e9 : 0;
+      const unit = /milliers de milliards/.test(c.head) ? 1e12 : /milliards|Md€|G\$/.test(c.head) ? 1e9 : /millions/.test(c.head) ? 1e6 : 0;
       if (!unit) throw new Error(`${dir}: unknown unit in "${c.head}"`);
       values = c.values.map(([y, v]) => [y, v * unit]);
     }
@@ -77,6 +177,12 @@ export function clocks(dir) {
     const [date, when] = p.at ? p.at(y1) : [`${y1 + 1}-01-01`, `fin ${y1}`];
     out.debt = { value: Math.round(v1), rate: (v1 - v0) / YEAR, date, when, year: y1 };
   }
+  // Debt as a share of GDP: the last two known years.
+  const amount = column(p.debt || TOTAL, true), gdp = column(/^PIB \(/, true);
+  if (amount) out.ratio = (/% du PIB/.test(amount.head) ? amount.values : amount.values.map(([y, v]) => [y, v / gdp.values.find((g) => g[0] === y)[1] * 100])).slice(-2);
+  // Last known inflation. Argentina: price of GDP; Monaco: prices in France.
+  const prices = column(/Inflation/);
+  out.inflation = prices.values.at(-1);
   if (p.laws) {
     const series = p.laws.map((re) => column(re).values.slice(-3));
     const spans = series.map((s) => span(s.map((v) => v[0])));
@@ -87,45 +193,55 @@ export function clocks(dir) {
 
 const CSS = `.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin:26px 0 28px}.ck>div{border-top:2px solid var(--ink);padding-top:10px;container-type:inline-size}
 .ck p{margin:0;max-width:none;font-size:14px;color:var(--mut)}.ck .h{color:var(--ink);font-weight:600}.ck .h span{font-weight:400;color:var(--mut)}
-.ck .n{font:600 clamp(22px,7.2cqi,42px)/1.25 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;margin:2px 0 4px}.ck b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ck .n{font:600 clamp(22px,7.2cqi,42px)/1.25 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;margin:2px 0 4px}.ck .l{font-size:clamp(17px,6cqi,36px)}.ck b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.ck .q{font-size:16px;margin:0 0 4px}.ck .q b{font-size:18px}
 @media(max-width:640px){.ck{grid-template-columns:minmax(0,1fr)}}`;
 
 // Same number for every visitor: it only depends on the time. Drawn right after the markup, so nothing jumps.
 // Plain no-break spaces between the digits: the narrow ones of fr-FR are hard to see at this size.
 const SCRIPT = `{const e=i=>document.getElementById(i),d=e('ck-d'),l=e('ck-l'),c=e('ck-c'),f=v=>Math.floor(v).toLocaleString('fr-FR').replace(/\\s/g,'\\u00a0'),z=v=>String(v).padStart(2,'0');
-const tick=()=>{const t=Date.now();if(d)d.firstChild.data=f(+d.dataset.v+d.dataset.r*(t-Date.parse(d.dataset.t))/1e3);
+const tick=()=>{const t=Date.now();if(d)d.firstChild.data=f((+d.dataset.v+d.dataset.r*(t-Date.parse(d.dataset.t))/1e3)*(d.dataset.k||1));
 if(l){const y=new Date(t).getUTCFullYear(),a=Date.UTC(y,0),b=Date.UTC(y+1,0),x=l.dataset.y*(t-a)/(b-a),s=Math.ceil((1-x%1)*(b-a)/l.dataset.y/1e3),j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;
 l.textContent=f(x)+'\\u00a0'+l.dataset.u+(x<2?'':'s');c.textContent=(j?j+'\\u00a0j ':'')+(j||h?z(h)+'\\u00a0h ':'')+z(m)+'\\u00a0min '+z(s%60)+'\\u00a0s'}};
-tick();setInterval(tick,matchMedia('(prefers-reduced-motion:reduce)').matches?1e3:100)}`;
+tick();window.tick=tick;setInterval(tick,matchMedia('(prefers-reduced-motion:reduce)').matches?1e3:100)}`;
 
 function block(dir) {
-  const p = PAGES[dir], { debt, laws } = clocks(dir), parts = [];
+  const p = PAGES[dir], { debt, laws, ratio } = clocks(dir), parts = [];
+  const before = ratio && `contre ${fr(ratio[0][1], 1)}${NB}% un an plus tôt`;
   if (debt) {
     const [sign, words] = p.cur, big = debt.value >= 1e15 || p.cur[0] === '₩';
-    const last = big ? `${fr(debt.value / 1e12)}${NB}milliers de milliards ${words}` : `${fr(debt.value / 1e9)}${NB}milliards ${words}`;
-    parts.push(`<div><p class="h">${p.title || 'Dette publique'} à cet instant <span>(estimation)</span></p>
-<p class="n" id="ck-d" role="timer" data-v="${debt.value}" data-r="${debt.rate.toFixed(3)}" data-t="${debt.date}T00:00:00Z">${fr(debt.value)}<span>${NB}${sign}</span></p>
-<p>+${NB}${fr(debt.rate)}${NB}${sign} par seconde, ${p.pace || `au rythme de ${debt.year}`}. Dernier chiffre connu : ${last}, ${debt.when}.</p></div>`);
+    const pace = `<span id="ck-r">${fr(Math.abs(debt.rate), Math.abs(debt.rate) < 10 ? 2 : 0)}${NB}${sign}</span> par seconde`;
+    const last = debt.value < 1e9 ? `${fr(debt.value / 1e6, 1)}${NB}millions ${words}` : big ? `${fr(debt.value / 1e12)}${NB}milliers de milliards ${words}` : `${fr(debt.value / 1e9, debt.value < 1e11 ? 1 : 0)}${NB}milliards ${words}`;
+    parts.push(`<div><p class="h">${p.title || 'Dette publique'} à cet instant <span>(estimation)</span> ${menu(dir, 'id="dc" aria-label="Devise"')}</p>
+<p class="n${`${fr(debt.value)} ${sign}`.length > 26 ? ' l' : ''}" id="ck-d" role="timer" data-v="${debt.value}" data-r="${debt.rate.toFixed(3)}" data-t="${debt.date}T00:00:00Z">${fr(debt.value)}<span>${NB}${sign}</span></p>
+<p class="q"><b>${fr(ratio[1][1], 1)}${NB}% du PIB</b> ${debt.when}, ${before}</p>
+<p>${debt.rate < 0 ? '−' : '+'}${NB}${pace}, ${p.pace || `au rythme de ${debt.year}`}. Dernier chiffre connu : <span id="ck-v">${last}</span>, ${debt.when}.<span id="ck-x"></span></p></div>`);
   }
+  if (!debt && ratio) parts.push(`<div><p class="h">Dette publique en % du PIB</p>
+<p class="n">${fr(ratio[1][1], 1)}${NB}% <span class="h">en ${ratio[1][0]}</span></p>
+<p>Dernier chiffre connu, ${before}.</p></div>`);
   if (laws) {
     const one = p.one || 'texte';
     parts.push(`<div><p class="h">${p.what} depuis le 1<sup>er</sup> janvier <span>(estimation)</span></p>
 <p class="n" id="ck-l" role="timer" data-y="${laws.perYear.toFixed(3)}" data-u="${one}">${fr(laws.perYear)}${NB}${one}s par an</p>
 <p>${p.next || 'Prochain texte'} dans <b id="ck-c">…</b>, au rythme moyen de ${laws.span[0]}.</p></div>`);
   }
+  if (!parts.length) return '';
   return `<!--clocks--><div class="ck">\n${parts.join('\n')}\n</div><script>${SCRIPT}</script><!--/clocks-->`;
 }
 
 function note(dir) {
-  const p = PAGES[dir], { debt, laws } = clocks(dir), s = ['Les compteurs en haut de page sont des estimations, pas des relevés : personne ne publie ces chiffres en temps réel.'];
-  if (debt) s.push(`Dette : dernier montant connu, ${debt.when}, augmenté chaque seconde ${p.pace || `au rythme de ${debt.year}`}.`);
+  const p = PAGES[dir], { debt, laws, ratio } = clocks(dir), s = ['Les compteurs en haut de page sont des estimations, pas des relevés : personne ne publie ces chiffres en temps réel.'];
+  if (debt) s.push(`Dette : dernier montant connu, ${debt.when}, ${debt.rate < 0 ? 'diminué' : 'augmenté'} chaque seconde ${p.pace || `au rythme de ${debt.year}`}. En % du PIB : même montant, rapporté au PIB de ${ratio[1][0]}.`);
   if (laws) {
     const other = laws.span.length > 1 ? ` (arrêtés : ${laws.spans.at(-1)})` : '';
     s.push(`${p.one === 'page' ? 'Pages' : 'Textes'} : moyenne annuelle de ${laws.span[0]}${other}, répartie également sur l’année en cours, selon les mêmes comptages que les graphiques.`);
   }
+  if (!debt && !laws) return `<!--clocks--><li><b>Compteurs.</b> ${p.note}</li><!--/clocks-->`;
   if (p.note) s.push(p.note);
   return `<!--clocks--><li><b>Compteurs.</b> ${s.join(' ')}</li><!--/clocks-->`;
 }
+
+const crownNote = (dir) => (regime(dir) ? `\n<!--clocks--><li><b>Couronne.</b> Elle signale les pays que l’institut suédois V-Dem ne classe pas parmi les démocraties. Celui-ci est une ${regime(dir)} en ${REGIME_YEAR} : ${MEANING[regime(dir)]}. Classement publié par <a href="${SOURCE}">Our World in Data</a>.</li><!--/clocks-->` : '');
 
 function once(text, from, to, where) {
   if (text.split(from).length !== 2) throw new Error(`${where}: expected exactly one "${from}"`);
@@ -133,6 +249,7 @@ function once(text, from, to, where) {
 }
 
 export function render(dir, html) {
+  const p = PAGES[dir];
   // Remove what an earlier run wrote.
   let t = html.replace(/\n?<!--clocks-->[\s\S]*?<!--\/clocks-->/g, '').replace(/\/\*clocks\*\/[\s\S]*?\/\*\/clocks\*\/\n/, '');
   // Link to the master page, when a regenerated page lacks it.
@@ -141,13 +258,15 @@ export function render(dir, html) {
       '<nav class="lt"><a href="https://www.libertarien.net/Naufrages/">Naufrages</a><a href="https://libertarien.net/" target="_blank" rel="noopener">Libertarien.net</a></nav>', dir);
     t = once(t, 'align-items:center;font-size:14px;font-weight:600}', 'align-items:center;gap:18px;font-size:14px;font-weight:600}.lt a{line-height:38px}', dir);
   }
-  t = once(t, '</style>', `/*clocks*/${CSS}/*/clocks*/\n</style>`, dir);
-  t = once(t, '</h1>', `</h1>\n${block(dir)}`, dir);
+  t = once(t, '</style>', `/*clocks*/${CSS}\n${CURRENCY_CSS}/*/clocks*/\n</style>`, dir);
+  t = once(t, '</h1>', `</h1>${block(dir) && '\n'}${block(dir)}`, dir);
+  t = currency(dir, t);
   // The page says that nothing is estimated: that stays true for the charts and the table only.
   t = t.replace(/rien n’est estimé(?! dans)/, 'rien n’est estimé dans les courbes ni dans le tableau');
   const first = t.match(/<li><b>Aucune série officielle homogène[^\n]*<\/li>/);
   if (!first) throw new Error(`${dir}: first note not found`);
-  return once(t, first[0], `${first[0]}\n${note(dir)}`, dir);
+  const notes = note(dir).replace('<!--/clocks-->', () => `\n${currencyNote(dir, !!(p.debt || p.values || p.share), t)}<!--/clocks-->`);
+  return once(t, first[0], `${first[0]}\n${notes}${crownNote(dir)}`, dir);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

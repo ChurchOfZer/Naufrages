@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koweït 1974–2025 en parallèle</title>
+<meta name="claude:search" content="Graphiques annuels sur le Koweït de 1974 à 2025, alignés sur le même axe du temps : dette, recettes publiques, dépenses publiques, masse monétaire et inflation. On choisit une année et une unité. Page claire de type journal économique, avec tableau complet et sources.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#55626a,#a3b1b9);--grid:light-dark(#dfe6ea,#26343c);--pan:light-dark(#e3ecf0,#18262e);--red:light-dark(#e3120b,#ff5a4f);
+--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c5:light-dark(#ee7fac,#e24d8b);--c6:light-dark(#008a17,#0aac23);--c0:light-dark(#7a868d,#8b9aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main,footer>div{max-width:1240px;margin:auto;padding:0 20px}
+header:before{content:"";display:block;width:56px;height:16px;background:var(--red);margin-bottom:22px}
+header{position:relative}.lt{position:absolute;right:0;top:0;height:38px;display:flex;align-items:center;font-size:14px;font-weight:600}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.06;max-width:22em}
+h2{font-size:23px;line-height:1.15}
+header p{max-width:68ch;margin:14px 0 20px}
+svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mut)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding:8px 0;margin-top:32px}
+.bar label{display:flex;align-items:center;gap:10px;min-height:44px}
+#yr{width:min(320px,42vw);accent-color:var(--red);height:32px}
+output{font:600 24px "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:4px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.p{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:12px 32px;padding:26px 0;border-bottom:1px solid var(--grid)}
+.p p{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.k{list-style:none;margin:12px 0 0;padding:0;font-size:14px}
+.k li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 0}
+.k i{height:3px;border-radius:2px}.k i.b{height:12px}
+.k b{font-variant-numeric:tabular-nums}
+footer{background:var(--pan);margin-top:36px;padding:32px 0}
+footer h2{margin-bottom:10px}footer li{margin:7px 0;max-width:85ch}footer ul{padding-left:20px}a{color:inherit;text-underline-offset:3px}
+details{margin:28px 0 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary:before{content:"+";margin-right:10px;color:var(--red);font-size:22px}details[open] summary:before{content:"–"}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--grid)}th{vertical-align:bottom;min-width:92px;font-weight:600}
+@media(max-width:820px){.p{grid-template-columns:minmax(0,1fr)}.bar{gap:0 16px}#yr{width:34vw}}
+</style></head><body><main>
+<header><a class="lt" href="https://libertarien.net/" target="_blank" rel="noopener">Libertarien.net</a><h1>Depuis 1995, les dépenses publiques koweïtiennes ont été multipliées par 2,1, l’économie par 2,2</h1>
+<p>Évolution hors inflation, 1995 = 1. L’échelle double à chaque graduation.</p>
+<svg id="idx" height="400" role="img" aria-label="Évolution depuis 1995, hors inflation"></svg></header>
+<div class="bar"><label for="yr">Année <input type="range" id="yr" min="1974" max="2025" value="2025"></label><output id="yo" for="yr">2025</output>
+<label for="un">Montants <select id="un"><option value="k">en dinars de 2025</option><option value="g">en % du PIB</option><option value="n">en dinars courants</option></select></label></div>
+<div id="ps"></div>
+<details><summary>Toutes les données, année par année (montants en milliards de dinars courants)</summary><div class="scroll"><table id="t"></table></div></details>
+</main><footer><div><h2>Ce que mesurent ces courbes, et leurs trous</h2><ul>
+<li><b>Aucune série officielle homogène ne couvre tout depuis 1974.</b> Les années manquantes restent vides ; rien n’est estimé.</li>
+<li><b>Guerre du Golfe.</b> Occupé d’août 1990 à février 1991, le pays perd l’essentiel de son PIB pendant deux ans : les ratios de ces années n’ont pas de sens comparable. L’évolution hors inflation part donc de 1995.</li>
+<li><b>Actifs.</b> Le fonds souverain koweïtien dépasse très largement la dette, qui est ici une dette brute.</li>
+<li><b>Dette, recettes et dépenses publiques.</b> <a href="https://data.imf.org/en/datasets/IMF.RES:WEO">Perspectives de l’économie mondiale du FMI, octobre 2026</a>. Les valeurs de 2025 peuvent être des estimations. Dette avant 1991 : <a href="https://db.nomics.world/IMF/HPDD">base historique de dette publique du FMI</a>. État central : <a href="https://data.worldbank.org/indicator/GC.XPN.TOTL.CN?locations=KW">Banque mondiale</a>, sur <a href="https://db.nomics.world/WB/WDI">DBnomics</a>.</li>
+<li><b>Agents publics : pas de graphique.</b> Aucune série annuelle suffisante n’a été trouvée.</li>
+<li><b>Lois : pas de graphique.</b> Aucun décompte annuel fiable n’a pu être établi pour ce pays.</li>
+<li><b>Subventions : pas de graphique.</b> Aucune série annuelle comparable n’a été trouvée.</li>
+<li><b>TVA.</b> Le Koweït n’a pas de TVA.</li>
+
+
+
+<li><b>Masse monétaire et inflation.</b> Monnaie : <a href="https://data.worldbank.org/indicator/FM.LBL.BMNY.CN?locations=KW">Banque mondiale</a>, en fin d’année, série relevée sur <a href="https://db.nomics.world/WB/WDI">DBnomics</a>. Inflation : <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=KW">Banque mondiale</a>. Les deux courbes sont des hausses annuelles en %, sur le même axe. Leur rapprochement ne prouve pas, à lui seul, que l’une cause l’autre.</li>
+<li><b>PIB et dinars de 2025.</b> Conversion par l’indice des prix du PIB (<a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CN?locations=KW">Banque mondiale</a>). Les chiffres des dernières années peuvent encore être révisés.</li>
+</ul></div></footer>
+<script>{
+const Y=[...Array(52)].map((_,i)=>1974+i),n=null,BASE=1995,SYM=" Md KD",HY=0;
+const sum=(...a)=>Y.map((_,i)=>a.some(s=>s[i]==n)?n:a.reduce((t,s)=>t+s[i],0));
+const D={pib:[3.813,3.487,3.8397,4.0513,4.2643,6.8398,7.741,6.9858,6.2123,6.08344,6.42457,6.44994,5.20281,6.23333,5.7732,7.1429,5.3072,3.1298,5.8265,7.2303,7.38,8.1139,9.4291,9.2067,7.9065,9.1697,11.5703,10.7,11.59,14.2672,17.5167,23.5932,29.4695,32.5806,39.6198,30.4962,33.0791,42.5116,48.7222,49.3922,46.285,34.4733,33.0558,36.6106,41.8651,42.7656,34.0058,44.7489,56.1975,50.8276,49.3475,48.1775],
+vol:[17.3149,15.1896,16.1931,15.57,16.7152,19.0385,15.343,12.4393,10.9778,11.8493,12.4704,11.9386,12.9614,14.0173,12.6082,15.8728,11.7096,6.90773,12.628,16.9203,18.3477,19.2391,19.3555,19.8342,20.5606,20.1927,21.1407,21.1858,21.8244,25.6057,28.2278,31.2225,33.5688,35.5801,36.4624,33.8823,33.0791,36.2642,38.667,39.1115,39.3074,39.5404,40.6974,38.7796,39.8435,40.7454,38.7826,39.4311,42.0961,41.4054,40.795,41.9095]};
+const def=i=>D.pib[i]/D.vol[i];
+const P=[
+{"id":"dette","t":"Dette publique","u":"e","m":"line","d":"Dette brute selon le FMI, depuis 1991. Le pic de 1991 suit l’invasion irakienne et la libération du pays. Avant 1991 : base historique du FMI, dont la définition est souvent plus étroite.","s":[["Dette publique totale",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1.41762,1.62528,2.07962,2.78109,2.8323,2.4942,2.234,2.0258,2.3374,2.473,2.463,2.465,2.46051,2.42699,2.407,2.2966,2.296,2.13,2.029,2.038,1.973,1.755,1.5273,1.5873,1.5873,3.2673,7.18249,5.97072,4.49749,3.47879,3.2208,1.65835,1.59217,1.43645,7.0569],1],["Série historique du FMI",[0.00438205,0.00616512,0.0122336,0.0148709,0.0201592,0.0351453,0.04726,0.175365,0.318413,1.005,1.2008,1.20996,1.2005,1.80335,2.52584,2.78118,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],0,1,0,0]]},
+{"id":"impots","t":"Recettes publiques","u":"e","m":"line","d":"Impôts et surtout revenus du pétrole et du fonds souverain, depuis 1985. Le détail des impôts n’est pas disponible.","s":[["Recettes publiques, total",[null,null,null,null,null,null,null,null,null,null,null,5.12569,4.91438,4.20836,4.48025,5.21714,3.8507,1.98921,2.87397,3.96337,4.37114,5.14148,6.29132,6.71263,5.60048,6.62627,9.48655,9.21414,8.50798,9.27943,11.8217,15.9182,17.6931,21.9231,24.5697,22.5418,25.5098,33.2563,38.3163,38.9289,34.6173,24.6932,22.0989,24.5703,28.7372,27.047,21.439,26.1028,39.0981,38.9773,36.6721,35.3234],0]]},
+{"id":"etat","t":"Budget de l’État et dépenses publiques","u":"e","m":"line","d":"Total selon le FMI depuis 1985 ; État central, au sens du FMI, de 1974 à 1984.","s":[["Toutes les administrations",[null,null,null,null,null,null,null,null,null,null,null,3.239,2.94675,2.75751,2.89362,3.09448,6.49835,6.51293,4.5071,4.19459,4.2449,4.19386,4.00867,4.00808,4.06778,4.05944,3.43911,4.40559,4.93149,5.42258,6.16612,6.77406,9.49221,9.89613,16.1671,13.047,15.0186,16.8448,18.5629,18.9611,20.8067,19.057,17.8645,18.9871,21.3716,21.4854,21.3852,21.6327,22.2477,24.5563,23.6893,23.5344],0],["État central",[0.74,null,null,0.989,1.045,1.117,1.46,1.696,1.915,2.161,2.042,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],1]]},
+{"id":"monnaie","t":"Masse monétaire et inflation","u":"%","m":"line","h":270,"d":"Hausse annuelle. Monnaie de 1975 à 2023.","s":[["Masse monétaire (monnaie au sens large)",[null,30.1636,36.9207,28.5714,24.3322,16.0121,26.2916,41.4334,12.5866,7.64345,5.54092,-1.54174,0.406696,2.53987,6.85839,4.77704,null,null,0.694733,5.57894,5.41546,9.37134,-0.59527,3.88902,-0.78125,1.60789,6.31935,12.8053,4.75418,7.82569,12.3447,11.9895,21.6595,19.0904,15.7717,13.4195,2.96596,8.24055,6.46602,9.75942,3.69082,1.84085,3.43874,3.79595,4.05728,-1.46787,-7.34948,3.79285,6.45266,1.04187,null,null],1],["Inflation (prix à la consommation)",[12.9926,8.39237,5.23504,9.88952,8.68975,7.05,6.92823,7.37478,7.7768,4.71817,1.17746,1.49032,0.953607,0.654845,1.46813,3.34203,9.83364,9.05819,-0.545471,0.382541,2.53444,2.68673,3.55399,0.682191,0.129658,2.99081,1.81295,1.3,0.88845,0.96135,1.24856,4.14298,3.05701,5.48495,10.5827,4.6096,4.4964,4.8394,3.25515,2.6823,2.90893,3.2717,3.1984,2.17183,0.543133,1.09185,2.10173,3.42363,3.98065,3.64216,2.89855,2.36196],2]]}];
+const I=[["Dépenses publiques",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,0.827496,0.868318,1.06375,0.898952,0.631906,0.877195,0.933831,0.978667,0.999237,0.90149,1.08733,1.08679,1.49623,1.45771,1.5103,1.445,1.48146,1.50988,1.77692,2.19809,2.21178,2.02249,2.04538,2.05854,2.45261,1.9169,1.67588,2.01165,1.96936,2.05875],5],["Recettes publiques",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,1.05933,1.18621,1.19463,1.19692,1.4218,1.49649,1.31414,1.36608,1.56265,1.72795,1.65319,1.96384,1.85477,2.05434,2.09249,2.32703,2.49433,2.52857,2.41149,2.32323,2.23175,2.13483,2.2434,2.11378,2.0056,1.88669,2.40236,2.60451,2.48676,2.5205],4],["Dette publique",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,0.76238,0.716636,0.78443,0.76644,0.672828,0.726158,0.691163,0.657548,0.582369,0.47431,0.389541,0.373358,0.291889,0.335672,0.303466,0.250613,0.207394,0.180084,0.200724,0.271095,0.598981,1.13286,0.84613,0.638057,0.590769,0.422596,0.184972,0.193132,0.176823,0.914086],1],["PIB",[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,1.00605,1.03093,1.06869,1.04957,1.09884,1.10118,1.13438,1.33092,1.46721,1.62287,1.74482,1.84936,1.89522,1.76112,1.71937,1.88492,2.00981,2.03292,2.0431,2.05521,2.11535,2.01567,2.07096,2.11784,2.01582,2.04953,2.18805,2.15215,2.12042,2.17835],0]];
+const $=i=>document.getElementById(i),yr=$('yr'),un=$('un');
+const L=51,conv=(v,i,u)=>v==n?n:u!='e'||un.value=='n'?v:un.value=='g'?v/D.pib[i]*100:v*def(L)/def(i);
+const nf=(v,d=0)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const unit=u=>u=='e'?(un.value=='g'?' %':SYM):u=='%'?' %':u=='milliers'?' 000':'';
+const KM=SYM.startsWith(' 000 '),fmt=(v,u)=>v==n?'n. d.':u=='milliers'&&v<10?nf(v*1e3):KM&&u=='e'&&un.value!='g'?nf(+(v*1e3).toPrecision(v<100?3:4))+SYM.slice(4):nf(v,u=='%'||u=='e'&&(un.value=='g'||Math.abs(v)<100)?1:0)+unit(u);
+const col=c=>`var(--c${c})`,W=e=>e.clientWidth,ML=58,MR=14;
+const X=(e,y,r=MR)=>ML+(y-1974+.5)/52*(W(e)-ML-r);
+const nice=m=>{const p=10**Math.floor(Math.log10(m/4)),q=m/4/p,s=(q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10)*p;return[s,Math.ceil(m/s-1e-9)*s]};
+const seg=(a,brk)=>{const o=[];let c=[];a.forEach((v,i)=>{const y=Y[i];if(v==n){if(c.length)o.push(c);c=[];return}if(y==brk&&c.length){o.push(c);c=[]}c.push([y,v,i])});if(c.length)o.push(c);return o};
+const xax=(e,h,r)=>(W(e)<520?[1980,2000,2020]:[1975,1980,1985,1990,1995,2000,2005,2010,2015,2020,2025]).map(y=>`<text x="${X(e,y,r)}" y="${h-4}" text-anchor="middle">${y}</text>`).join('');
+$('ps').innerHTML=P.map(p=>`<section class="p"><div><h2 id="h-${p.id}">${p.t}</h2><ul class="k" id="k-${p.id}"></ul><p>${p.d}</p></div><svg id="s-${p.id}" height="${p.h||230}" role="img" aria-labelledby="h-${p.id}"></svg></section>`).join('');
+const cross=(e,h,r)=>`<line class="x" x1="${X(e,+yr.value,r)}" x2="${X(e,+yr.value,r)}" y1="8" y2="${h-22}" stroke="var(--ink)" stroke-width="1"/>`;
+const draw=p=>{const e=$('s-'+p.id),h=p.h||230,H=h-24,st=p.m=='stack'||p.m=='bars';
+ const V=p.s.map(s=>s[1].map((v,i)=>conv(v,i,p.u))),T=st?sum(...V):n;
+ const al=(st?T:V.flat()).filter(v=>v!=n),lo=Math.min(0,...al),lf=v=>Math.log10(1+v/100);let [s,mx]=nice(p.max||Math.max(...al));let mn=lo<0?-Math.ceil(-lo/s)*s:0,y=v=>H-(v-mn)/(mx-mn)*(H-14),tk=[];for(let v=mn;v<=mx+1e-9;v+=s)tk.push(v);if(p.log){tk=(m=>m>1e6?[0,1e3,1e5]:m>2e4?[0,200,3e3,5e4]:[0,50,200,1e3,3e3])(Math.max(...al));mx=Math.max(3000,...al);mn=lo;y=v=>H-(lf(v)-lf(mn))/(lf(mx)-lf(mn))*(H-14)}let g='';
+ for(const v of tk)g+=`<line x1="${ML}" x2="${W(e)-MR}" y1="${y(v)}" y2="${y(v)}" stroke="${v==0&&mn<0?'var(--mut)':'var(--grid)'}"/><text x="${ML-8}" y="${y(v)+4}" text-anchor="end">${nf(v,v%1?1:0)}${(p.log&&v<1e4||!p.log&&v+s>mx+1e-9)&&(p.u=='%'||p.u=='e'&&un.value=='g')?' %':''}</text>`;
+ const base=Y.map(()=>0),bw=Math.max(2,(W(e)-ML-MR)/52-2);
+ p.s.forEach((q,k)=>{const a=V[k],c=col(q[2]);
+  if(p.m=='bars')a.forEach((v,i)=>{if(v==n)return;g+=`<rect x="${X(e,Y[i])-bw/2}" width="${bw}" y="${y(base[i]+v)}" height="${Math.max(0,y(base[i])-y(base[i]+v)-(k?1.5:0))}" fill="${c}"/>`;base[i]+=v});
+  else if(p.m=='stack'){seg(a,p.brk).forEach(r=>{g+=`<path fill="${c}" stroke="var(--bg)" stroke-width="1.5" d="M${r.map(([t,v,i])=>X(e,t)+' '+y(base[i]+v)).join('L')}L${r.slice().reverse().map(([t,v,i])=>X(e,t)+' '+y(base[i])).join('L')}Z"/>`});a.forEach((v,i)=>base[i]+=v??0)}
+  else (q[5]?[seg(a).flat()]:seg(a,q[4])).forEach(r=>{g+=`<path fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" ${q[3]?'stroke-dasharray="4 4"':''} d="M${r.map(([t,v],j)=>(p.m=='step'&&j?X(e,t)+' '+y(r[j-1][1])+'L':'')+X(e,t)+' '+y(v)).join('L')}${r.length<2?'h.01':''}"/>`})});
+ if(p.brk)g+=`<text x="${X(e,p.brk)+(p.brk>2010?-4:4)}" text-anchor="${p.brk>2010?"end":"start"}" y="12">${p.bt||'nouvelle méthode'}</text>`;
+ e.innerHTML=g+xax(e,h)+cross(e,h);
+ const i=+yr.value-1974;$('k-'+p.id).innerHTML=p.s.map((q,k)=>`<li><i class="${st?'b':''}" style="background:${col(q[2])}"></i><span>${q[0]}</span><b>${fmt(V[k][i],p.u)}</b></li>`).join('')+(p.tot?`<li><i></i><span>${p.tot}</span><b>${fmt(T[i],p.u)}</b></li>`:'')};
+const didx=()=>{const e=$('idx'),h=400,H=h-24,sm=W(e)<560,sh=t=>t.replace("Impôts et cotisations","Impôts, cotis.").replace(/^Dépenses/,"Dép.").replace(" publiques"," publ."),ml=Math.max(...I.map(q=>(sm?sh(q[0]):q[0]).length)),r=sm?Math.max(118,ml*7+28):Math.max(200,ml*7.1+100),LV=I.flatMap(q=>q[1].filter(v=>v!=n)).map(Math.log2),lo=Math.min(...LV)-.12,hi=Math.max(Math.max(...LV)+.12,lo>-1?1.05:-9),q0=lo<-3?4:lo<-2?8:14,x=t=>ML-q0+(t-BASE)/(2025-BASE)*(W(e)-ML-r+q0),y=v=>H-14-(Math.log2(v)-lo)/(hi-lo)*(H-28);let g='';
+ [.125,.25,.5,1,2,4,8,16,32,64].filter(v=>Math.log2(v)>lo&&Math.log2(v)<hi).forEach(v=>g+=`<line x1="${ML-q0}" x2="${W(e)-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${ML-q0-8}" y="${y(v)+4}" text-anchor="end">× ${v<.5?nf(v,v<.2?3:2):nf(v,v%1?1:0)}</text>`);
+ (sm?[1990,2005,2020]:[1975,1980,1985,1990,1995,2000,2005,2010,2015,2020,2025]).filter(t=>t>=BASE).forEach(t=>g+=`<text x="${x(t)}" y="${h-4}" text-anchor="middle">${t}</text>`);
+ const E=[];I.forEach(([t,a,c])=>{const q=seg(a).flat(),z=q.at(-1);const ze=z[0]<2025?' ('+z[0]+')':'';g+=`<path fill="none" stroke="${col(c)}" stroke-width="${c==1?3.5:2.2}" stroke-linejoin="round" d="M${q.map(([d,v])=>x(d)+' '+y(v)).join('L')}"/>`;E.push({t,ze,c,v:z[1],y:y(z[1]),o:y(z[1]),x:x(z[0])})});
+ E.sort((a,b)=>a.y-b.y);const gap=sm?31:19;for(let k=1;k<E.length;k++)E[k].y=Math.max(E[k].y,E[k-1].y+gap);const ov=E.at(-1).y-(H-4);if(ov>0){E.at(-1).y-=ov;for(let k=E.length-2;k>=0;k--)E[k].y=Math.min(E[k].y,E[k+1].y-gap)}
+ const lx=W(e)-r+22;E.forEach(q=>{g+=`<path d="M${q.x+3} ${q.o}L${lx-4} ${q.y}" stroke="${col(q.c)}" fill="none"/>`+(sm?`<text x="${lx}" y="${q.y-2}" style="fill:var(--ink)">${sh(q.t)}</text><text x="${lx}" y="${q.y+13}">× ${nf(q.v,1)}${q.ze}</text>`:`<text x="${lx}" y="${q.y+4}" style="fill:var(--ink)">${q.t} <tspan font-weight="600">× ${nf(q.v,1)}${q.ze}</tspan></text>`)});
+ e.innerHTML=g};
+const all=()=>{$('yo').textContent=yr.value;P.forEach(draw)};
+yr.addEventListener('input',all);un.addEventListener('change',all);
+P.forEach(p=>{const e=$('s-'+p.id),f=v=>{const b=e.getBoundingClientRect(),t=Math.max(1974,Math.min(2025,Math.floor(1974+(v.clientX-b.left-ML)/(b.width-ML-MR)*52)));if(t!=yr.value){yr.value=t;all()}};e.addEventListener('pointermove',f);e.addEventListener('pointerdown',f)});
+const C=P.flatMap(p=>p.s.map(q=>[(p.s.length>1?p.t+' : ':'')+q[0]+(p.u=='milliers'?' (milliers)':p.u=='%'?' (%)':''),HY&&p.u=='e'?q[1].map((v,i)=>v==n?n:v/D.pib[i]*100):q[1],p.u]));C.push(HY?['Prix du PIB, hausse annuelle (%)',Y.map((_,i)=>i&&isFinite(def(i)/def(i-1))&&def(i-1)?(def(i)/def(i-1)-1)*100:n),'%']:['PIB',D.pib,'e']);
+$('t').innerHTML='<thead><tr><th>Année</th>'+C.map(c=>`<th>${c[0]}</th>`).join('')+'</tr></thead><tbody>'+Y.map((y,i)=>`<tr><th>${y}</th>`+C.map(c=>`<td>${c[1][i]==n?'–':nf(c[1][i],['e','%','milliers'].includes(c[2])?1:0)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({y:yr.value,u:un.value}));const start=d=>{if(d?.y)yr.value=d.y;if(d?.u)un.value=d.u;all();didx()};hot?.ready?hot.ready(start):start(hot?.data);
+let w=0;const ro=new ResizeObserver(()=>{if(w!=innerWidth){w=innerWidth;all();didx()}});ro.observe(document.body);
+}</script></body></html>
