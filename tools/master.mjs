@@ -13,6 +13,8 @@ import { PAGES, clocks } from './clocks.mjs';
 import { BUTTON_CSS, CODE, DAY, RATE, RATES_DAY, VERSION, flag, pdfButton, PACE_CSS, pace } from './currency.mjs';
 import { HERITAGE_EDITION } from './rules.mjs';
 import { indicators } from './panels.mjs';
+import { COLOURS, STRIP_CSS, share as reign, strip, years as reigned } from './politics.mjs';
+import { SOCIETY } from './social.mjs';
 import { CROWNED, NOT_RATED, SOURCE, YEAR as REGIME_YEAR, crown, regime } from './regimes.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,7 +28,7 @@ const SERIES = {
   depenses: { colour: '#ee7fac', name: 'Dépenses publiques', label: /^Dépenses publiques/ },
 };
 const PIB = '#7a868d';
-const NO_CLOCK = { Argentine: 'monnaie trop instable', Zimbabwe: 'monnaie trop instable', Venezuela: 'dette non publiée depuis 2015', Yemen: 'dette non publiée depuis 2015', Monaco: 'l’État n’a pas de dette', Cuba: 'dette totale non publiée' };
+const NO_CLOCK = { Argentine: 'monnaie trop instable', Zimbabwe: 'monnaie trop instable', Venezuela: 'dette non publiée depuis 2015', Yemen: 'dette non publiée depuis 2015', Erythree: 'dette non publiée depuis 2019', Monaco: 'l’État n’a pas de dette', Cuba: 'dette totale non publiée' };
 
 const num = (s) => parseFloat(s.replace(',', '.'));
 
@@ -40,9 +42,8 @@ function country(dir) {
 
   // Vertical scale: the gridlines carry "× 1", "× 2"... as labels, each doubling is the same height.
   const grid = [...svg.matchAll(/<line x1="138" [^>]*y1="([\d.]+)"[^>]*><\/line><text[^>]*text-anchor="end">× ([\d,]+)<\/text>/g)].map((m) => [num(m[2]), +m[1]]);
-  const y1 = grid.find((g) => g[0] === 1)[1];
-  const other = grid.find((g) => g[0] !== 1);
-  const perDoubling = (y1 - other[1]) / Math.log2(other[0]);
+  // × 1 itself has no line when each line stands for several doublings.
+  const [low, high] = [grid[0], grid.at(-1)], perDoubling = (low[1] - high[1]) / Math.log2(high[0] / low[0]), y1 = low[1] + Math.log2(low[0]) * perDoubling;
   // Horizontal scale: from the year labels.
   const years = [...svg.matchAll(/<text x="([\d.]+)" [^>]*text-anchor="middle">(\d{4})<\/text>/g)].map((m) => [+m[2], +m[1]]);
   const [a, b] = [years[0], years.at(-1)];
@@ -69,7 +70,10 @@ const FLOOR = 0.22;
 const below = list.filter((c) => [...c.main, ...c.pib].some((p) => p[1] < FLOOR)).map((c) => c.name);
 const lo = Math.log2(Math.max(FLOOR, Math.min(...all))), hi = Math.log2(Math.max(...all)) + 0.15;
 const W = 510, H = 150;
-const x = (year) => ((year - 1974) / 51 * W).toFixed(1);
+// Room for 2026, the current year of the line of governments.
+const x = (year) => ((year - 1974) / 52 * W).toFixed(1);
+// Line of governments, below the curves.
+const STRIP = { gap: 6, height: 9 }, TOTAL = H + STRIP.gap + STRIP.height;
 const y = (v) => (H - (Math.log2(v) - lo) / (hi - lo) * H).toFixed(1);
 const line = (pts) => 'M' + pts.map(([t, v]) => `${x(t)} ${y(v)}`).join('L');
 const ticks = [];
@@ -96,6 +100,8 @@ const usd = (c) => c.debt && [Math.round((c.debt.value + c.debt.rate * (Date.par
 const jobs = (c) => { const a = latest(c.more.jobless), b = latest(c.more.joblessOwn); return a && !(b?.[1] > a[1]) ? a : b; };
 const taxed = (c) => latest(c.more.taxes);
 const deaths = (c) => c.more.killed;
+const net = (c) => { const l = latest(SOCIETY[c.dir].solde); return l && SOCIETY[c.dir].pop?.[l[1]] && [l[0] / SOCIETY[c.dir].pop[l[1]] * 1e3, l[1]]; };
+const CRIME = 'Criminalité', POLICED = 'Faits enregistrés par la police : un taux bas peut signifier que les victimes ne portent pas plainte.';
 const RULES = 'Règles et liberté', POLICE = 'Victimes de la police';
 const CRITERIA = [
   ['d', 'Finances publiques', 'Dette', '', usd, `Dettes converties au cours du ${DAY}.`],
@@ -122,6 +128,14 @@ const CRITERIA = [
   ['h', RULES, 'Professions réglementées', 'i', (c) => c.more.rules.professions && [c.more.rules.professions, 0], 'Base de la Commission européenne, qui ne couvre que l’Europe.'],
   ['b', RULES, 'Impôt foncier, taux moyen', 't', (c) => (c.more.rules.noLandTax ? [0, 0] : c.more.rules.land?.measured && latest(c.more.rules.land.rate)), 'Impôts annuels sur les biens immobiliers, rapportés à la valeur des logements, là où elle est publiée.'],
   ['y', RULES, 'Impôt foncier / PIB', '%', (c) => (c.more.rules.noLandTax ? [0, 0] : latest(c.more.rules.land?.gdp)), 'Impôts annuels sur les biens immobiliers.'],
+  ['im', 'Immigration', 'Solde migratoire pour 1 000 habitants', 'r', net, 'Arrivées moins départs, estimations de l’ONU. Négatif quand plus de gens partent qu’il n’en arrive.'],
+  ['et', 'Immigration', 'Habitants nés à l’étranger', '%', (c) => latest(SOCIETY[c.dir].etrangers), 'Estimations de l’ONU.'],
+  ['ho', CRIME, 'Homicides pour 100 000 habitants', 'r', (c) => latest(SOCIETY[c.dir].homicides), 'Homicides volontaires, d’après l’ONU ou les chiffres nationaux.'],
+  ['co', CRIME, 'Coups et blessures pour 100 000 habitants', 'r', (c) => latest(SOCIETY[c.dir].coups), POLICED],
+  ['vo', CRIME, 'Vols pour 100 000 habitants', 'r', (c) => latest(SOCIETY[c.dir].vols), POLICED],
+  ['mp', 'Politique', 'Salaire d’un député, en nombre de fois le PIB par habitant', 'r', (c) => latest(c.more.mp), 'Indemnité de base, sans les frais. PIB par habitant : richesse produite en un an, divisée par la population.'],
+  ['ga', 'Politique', 'Années de gouvernement de gauche depuis 1974', 'i', (c) => [reigned(c.dir).G, 0], 'Parti du chef du gouvernement. Les coalitions de la gauche et de la droite ne sont pas comptées.'],
+  ['dr', 'Politique', 'Années de gouvernement de droite depuis 1974', 'i', (c) => [reigned(c.dir).D, 0], 'Parti du chef du gouvernement. Les coalitions de la gauche et de la droite ne sont pas comptées.'],
   ['r', 'Aide internationale', 'Aide reçue / PIB', '%', (c) => latest(c.more.received), 'Aide publique au développement, remboursements déduits.'],
   ['g', 'Aide internationale', 'Aide versée / PIB', '%', (c) => latest(c.more.given), 'Aide publique au développement. Le Brésil, la Chine, l’Inde et la Russie ne déclarent pas la leur à l’OCDE.'],
 ].map(([key, group, name, unit, of, about, since = 2015]) => {
@@ -160,18 +174,18 @@ const facts = (c) => ALWAYS.map((k) => by[k]).map((k, n) => {
   return `<li${n ? '' : ' class="q"'} data-f="${k.key}"><i></i><span>${k.name}${v != null && year !== k.usual ? ` (${year})` : ''}${k.key === 'i' && c.dir === 'Monaco' ? ' (France)' : ''}</span><b>${v != null ? show(v, k.unit) : c.dir === 'Monaco' && k.key === 'q' ? 'pas de dette' : k.key === 'q' ? 'non publiée' : 'non publié'}</b></li>`;
 }).join('');
 // Long names may be cut here when a tile is narrow.
-const HYPHENS = ['Bangla|desh', 'Biélo|russie', 'Herzé|govine', 'Indo|nésie', 'Kazakh|stan', 'Liechten|stein', 'Luxem|bourg', 'Mada|gascar', 'Monté|négro', 'Philip|pines', 'Thaï|lande', 'Zim|babwe'];
+const HYPHENS = ['Azer|baïdjan', 'Bangla|desh', 'Biélo|russie', 'Herzé|govine', 'Indo|nésie', 'Kazakh|stan', 'Liechten|stein', 'Luxem|bourg', 'Macé|doine', 'Mauri|tanie', 'Mozam|bique', 'Mada|gascar', 'Monté|négro', 'Philip|pines', 'Thaï|lande', 'Zim|babwe'];
 const cell = (c) => {
   const until = c.mainLabel[2]; // "(2024)" when the series stops early
   return `<li class="c"${keys(c)}><h2><a href="${c.dir}/">${flag(c.dir, 18, '')}<span>${HYPHENS.reduce((n, h) => n.replace(h.replace('|', ''), h.replace('|', '&shy;')), c.name)}</span>${regime(c.dir) ? crown(18, `Pas une démocratie : ${regime(c.dir)}`) : ''}</a></h2><span class="y">depuis ${c.since}</span>
-<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><use href="#gr"/><path class="pib" d="${line(c.pib)}"/><path class="${c.key}" d="${line(c.main)}"/></svg>
-<ul class="k"><li><i class="${c.key}"></i><span>${SERIES[c.key].name}${until ? ` ${until}` : ''}</span><b>×${NB}${c.mainLabel[1]}</b></li><li><i class="pib"></i><span>Économie (PIB)</span><b>×${NB}${c.pibLabel[1]}</b></li>${facts(c)}</ul>
+<svg viewBox="0 0 ${W} ${TOTAL}" preserveAspectRatio="none" aria-hidden="true"><use href="#gr"/><path class="pib" d="${line(c.pib)}"/><path class="${c.key}" d="${line(c.main)}"/>${strip(c.dir, (t) => +x(t), H + STRIP.gap, STRIP.height)}</svg>
+<ul class="k"><li><i class="${c.key}"></i><span>${SERIES[c.key].name}${until ? ` ${until}` : ''}</span><b>×${NB}${c.mainLabel[1]}</b></li><li><i class="pib"></i><span>Économie (PIB)</span><b>×${NB}${c.pibLabel[1]}</b></li><li class="po"><i></i><span>Au pouvoir : ${reign(c.dir)}</span></li>${facts(c)}</ul>
 ${clock(c)}</li>`;
 };
 
 // Maps. Small countries get a dot, or a larger invisible area to aim at.
-const DOTS = { world: { 'Iles-Caimans': 3.2, Liechtenstein: 1.9, Monaco: 1.9, Andorre: 1.9 }, europe: { Liechtenstein: 4.5, Monaco: 4, Andorre: 4 } };
-const AIM = { world: { 'Iles-Caimans': 9, Koweit: 8, Taiwan: 9, 'Costa-Rica': 7, Georgie: 7, 'Emirats-arabes-unis': 7, Qatar: 6, Liban: 6, Rwanda: 6 }, europe: { Luxembourg: 9, Liechtenstein: 8, Monaco: 8, Andorre: 8 } };
+const DOTS = { world: { 'Iles-Caimans': 3.2, Liechtenstein: 1.9, Monaco: 1.9, Andorre: 1.9, 'Saint-Marin': 1.9, Malte: 1.9, Comores: 2.6, Maurice: 2.6, Seychelles: 2.6, 'Sao-Tome-et-Principe': 2.6, 'Cap-Vert': 2.6 }, europe: { Liechtenstein: 4.5, Monaco: 4, Andorre: 4, 'Saint-Marin': 4, Malte: 4 } };
+const AIM = { world: { 'Iles-Caimans': 9, Koweit: 8, Taiwan: 9, 'Costa-Rica': 7, Georgie: 7, 'Emirats-arabes-unis': 7, Qatar: 6, Liban: 6, Rwanda: 6, Comores: 8, Maurice: 9, Seychelles: 9, 'Sao-Tome-et-Principe': 7, 'Cap-Vert': 9, Chypre: 5, Gambie: 5, Djibouti: 5, Eswatini: 6, Lesotho: 6, 'Guinee-Bissau': 5, 'Guinee-equatoriale': 6, Burundi: 6 }, europe: { Luxembourg: 9, Liechtenstein: 8, Monaco: 8, Andorre: 8, 'Saint-Marin': 8, Malte: 8, Kosovo: 7 } };
 function map(kind, title) {
   const m = MAP[kind], on = Object.keys(names).filter((d) => m.c[d] || DOTS[kind][d]);
   // Québec lies on top of Canada; the countries with a dot come last, on top of their neighbours.
@@ -188,9 +202,9 @@ const missing = Object.keys(names).filter((d) => !MAP.world.c[d] && !DOTS.world[
 if (missing.length) throw new Error(`Not on the world map: ${missing}`);
 
 const count = list.length - 1; // without Québec
-const WORDS = { 52: 'Cinquante-deux', 55: 'Cinquante-cinq', 96: 'Quatre-vingt-seize', 97: 'Quatre-vingt-dix-sept' };
+const WORDS = { 149: 'Cent quarante-neuf', 52: 'Cinquante-deux', 55: 'Cinquante-cinq', 96: 'Quatre-vingt-seize', 97: 'Quatre-vingt-dix-sept' };
 const some = WORDS[count] || String(count);
-const description = `Dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, armée, police, aide internationale et liberté économique de ${some.toLowerCase()} pays et du Québec, année par année, de 1974 à 2025.`;
+const description = `Dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, couleur politique, armée, police, aide internationale et liberté économique de ${some.toLowerCase()} pays et du Québec, année par année, de 1974 à 2025.`;
 // Picture shown by social networks under a link to this page, made by preview.mjs. Its address changes with it, so that they fetch the new one.
 const PICTURE = path.join(ROOT, 'apercu.png');
 const picture = !fs.existsSync(PICTURE) ? '' : `
@@ -215,7 +229,8 @@ const html = `<!DOCTYPE html>
 <style>
 /* Same colours, fonts and red block as the country pages. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#55626a,#a3b1b9);--grid:light-dark(#dfe6ea,#26343c);--red:light-dark(#e3120b,#ff5a4f);
---dette:light-dark(#257de0,#338ced);--impots:light-dark(#f2a600,#d28e05);--depenses:light-dark(#ee7fac,#e24d8b);--pib:light-dark(#7a868d,#8b9aa3)}
+--dette:light-dark(#257de0,#338ced);--impots:light-dark(#f2a600,#d28e05);--depenses:light-dark(#ee7fac,#e24d8b);--pib:light-dark(#7a868d,#8b9aa3);${COLOURS}}
+${STRIP_CSS}.po span{grid-column:2/-1;color:var(--mut)}.le{display:flex;flex-wrap:wrap;gap:4px 18px}.le b{color:var(--ink);font-weight:600}.le span{display:flex;align-items:center;gap:7px}.le i{width:22px;height:9px;flex:none}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 main{max-width:1240px;margin:auto;padding:0 20px 56px}
@@ -247,7 +262,7 @@ h2 a:after{content:"";position:absolute;inset:0}
 .fall{margin:18px 0 0;padding:12px 14px;border-left:3px solid light-dark(#0b7d3e,#4fc37f);background:light-dark(#f1f8f4,#16221b);font-size:14px;color:var(--mut)}.fall p{margin:0;max-width:88ch;text-wrap:pretty}.fall b{color:var(--ink);font-weight:600}
 .fall ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}.fall li{display:flex;align-items:center;gap:7px;white-space:nowrap;line-height:28px}.fall li a{color:var(--ink);font-weight:600}.fall li span{color:light-dark(#0b7d3e,#4fc37f);font-variant-numeric:tabular-nums}
 .y{font-size:13px;color:var(--mut)}
-.c>svg{grid-column:1/-1;display:block;width:100%;height:150px;margin:10px 0 8px}
+.c>svg{grid-column:1/-1;display:block;width:100%;height:165px;margin:10px 0 8px}
 .c>svg{overflow:hidden}.c>svg path,#gr path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .g{stroke:var(--grid)}.o{stroke:var(--mut)}
 path.pib{stroke:var(--pib);stroke-width:2.2}path.dette{stroke:var(--dette);stroke-width:3}path.impots{stroke:var(--impots);stroke-width:3}path.depenses{stroke:var(--depenses);stroke-width:3}
@@ -264,14 +279,16 @@ a:focus-visible{outline:none}.lt:focus-visible,select:focus-visible,h2 a:focus-v
 @media(max-width:1140px){.l{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.m{grid-template-columns:minmax(0,1fr);gap:22px}.europe{max-width:560px}}
 @media(max-width:860px){.l{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
-@media(max-width:600px){#pdf{margin-left:0}.l{grid-template-columns:minmax(0,1fr)}.y{grid-column:1/-1}.c{grid-template-rows:auto}.c>svg{height:130px}header p{font-size:17px}.world{stroke-width:.9}}
+@media(max-width:600px){#pdf{margin-left:0}.l{grid-template-columns:minmax(0,1fr)}.y{grid-column:1/-1}.c{grid-template-rows:auto}.c>svg{height:143px}header p{font-size:17px}.world{stroke-width:.9}}
 </style></head><body><main>
 <header><a class="lt" href="https://www.libertarien.net/">Libertarien.net</a><h1>NAUFRAGES</h1>
 <p class="s">La magie de la démocratie</p>
-<p>${some} pays et le Québec, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure.</p></header>
+<p>${some} pays et le Québec, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure.</p></header>
 <div class="m">${map('world', 'Carte du monde. Les mêmes liens sont dans la liste qui suit.')}
 ${map('europe', 'Carte de l’Europe. Les mêmes liens sont dans la liste qui suit.')}<span class="tip" aria-hidden="true"></span></div>
 <p class="n">Chaque courbe part de 1 l’année indiquée, hors inflation. L’échelle est la même pour tous : chaque ligne horizontale marque un doublement. ${below.length ? `Quelques courbes sortent du cadre par le bas : ${below.join(', ')}. ` : ''}La définition de la dette varie d’un pays à l’autre. Les compteurs sont des estimations : le dernier montant connu, prolongé au rythme de la dernière année.</p>
+<p class="n le"><b>Ligne sous chaque graphique : couleur politique du gouvernement</b>${[['pg', 'gauche'], ['pc', 'centre'], ['pd', 'droite'], ['pn', 'sans parti : armée, monarchie, techniciens, parti unique']].map(([k, n]) => `<span><i style="background:var(--${k})"></i>${n}</span>`).join('')}<span>Rouge et bleu superposés : gauche et droite ensemble.</span></p>
+<p class="n">C’est le parti du chef du gouvernement. Le classement simplifie : un même mot ne recouvre pas les mêmes politiques d’un pays ou d’une décennie à l’autre. Le détail, avec les chambres et les sources, est en haut de la page de chaque pays.</p>
 <p class="n">${crown(18)} La couronne signale les ${CROWNED.length} pays qui ne sont pas des démocraties en ${REGIME_YEAR} selon l’institut suédois V-Dem (<a href="${SOURCE}">Our World in Data</a>) : soit le pouvoir n’y est pas soumis à des élections pluralistes, soit le vote y a lieu sans concurrence libre et équitable. ${listed(NOT_RATED)} ne sont pas classés.</p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="gr"><path class="g" d="${ticks.join('')}"/><path class="o" d="M0 ${y(1)}H${W}"/></g></defs></svg>
 ${fallen}

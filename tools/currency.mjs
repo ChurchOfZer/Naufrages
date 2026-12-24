@@ -28,9 +28,17 @@ export const CODE = {
   Philippines: 'PHP', Pologne: 'PLN', Portugal: 'EUR', Qatar: 'QAR', Quebec: 'CAD', Roumanie: 'RON', 'Royaume-Uni': 'GBP', Russie: 'RUB',
   Rwanda: 'RWF', Senegal: 'XOF', Slovenie: 'EUR', Somalie: 'USD', Suede: 'SEK', Suisse: 'CHF', Taiwan: 'TWD', Tchequie: 'CZK', Thailande: 'THB',
   Togo: 'XOF', Turquie: 'TRY', Ukraine: 'UAH', Venezuela: 'VES', 'Viet-Nam': 'VND', Yemen: 'YER', Zimbabwe: 'ZWG',
+  Angola: 'AOA', Armenie: 'AMD', Azerbaidjan: 'AZN', Benin: 'XOF', Botswana: 'BWP', 'Burkina-Faso': 'XOF', Burundi: 'BIF', Cameroun: 'XOF', 'Cap-Vert': 'CVE',
+  Centrafrique: 'XOF', Chypre: 'EUR', Comores: 'KMF', Congo: 'XOF', 'Congo-RDC': 'CDF', 'Cote-d-Ivoire': 'XOF', Djibouti: 'DJF', Equateur: 'USD', Erythree: 'ERN',
+  Eswatini: 'SZL', Gabon: 'XOF', Gambie: 'GMD', Guinee: 'GNF', 'Guinee-Bissau': 'XOF', 'Guinee-equatoriale': 'XOF', Guyana: 'GYD', Kenya: 'KES',
+  Kosovo: 'EUR', Lesotho: 'LSL', Lettonie: 'EUR', Liberia: 'USD', 'Macedoine-du-Nord': 'MKD', Malawi: 'MWK', Malte: 'EUR', Maurice: 'MUR',
+  Mauritanie: 'MRU', Moldavie: 'MDL', Mozambique: 'MZN', Namibie: 'NAD', 'Saint-Marin': 'EUR', 'Sao-Tome-et-Principe': 'STN', Serbie: 'RSD',
+  Seychelles: 'SCR', 'Sierra-Leone': 'SLE', Slovaquie: 'EUR', Soudan: 'SDG', 'Soudan-du-Sud': 'SSP', Suriname: 'SRD', Tanzanie: 'TZS', Tchad: 'XOF',
+  Tunisie: 'TND', Uruguay: 'UYU', Zambie: 'ZMW',
 };
 /** Units of a currency for one US dollar, latest rate. */
-export const RATE = (code) => DATA.m[code][5];
+// Without a reliable rate of the day: the average one of 2025.
+export const RATE = (code) => DATA.m[code][5] ?? DATA.m[code][6][51];
 const NOTE = { Irak: ' De 1991 à 1999, sous embargo, le dinar n’a pas de cours utilisable : les montants courants convertis s’interrompent.',
   Cuba: ' Jusqu’en 2020, le cours officiel de 1 peso pour 1 dollar ne valait que pour l’État et ses entreprises : la population changeait à 24 pesos pour 1 dollar. Les montants convertis de ces années sont donc très surévalués. Depuis 2021, les cours sont ceux de la Commission économique des Nations unies pour l’Amérique latine (CEPAL).' };
 
@@ -78,8 +86,8 @@ export const pdfButton = (base) => `document.getElementById('pdf').onclick=e=>{c
 
 /** Note at the bottom of the page. */
 export function note(dir, hasClock, html) {
-  const own = DATA.m[CODE[dir]][1], current = html.includes('<option value="n">');
-  return `<li><b>Devises.</b> Les montants sont en ${own}, sauf si une autre devise est choisie. Ceux « de 2025 » sont alors convertis au cours moyen de 2025${current ? ', les montants courants au cours moyen de chaque année' : ''}${hasClock ? ` et le compteur au cours du ${DAY}` : ''}.${current ? ' Un montant courant converti varie donc aussi avec le cours. Avant 1999, l’écu remplace l’euro.' : ''}${current && dir !== 'Cuba' ? ' Quand le cours officiel était fictif, il est remplacé par le cours corrigé de la Banque mondiale.' : ''}${NOTE[dir] || ''}${hasClock ? fall(dir) : ''} Sources : <a href="https://data.imf.org/en/datasets/IMF.RES:WEO">FMI</a>, <a href="https://data.worldbank.org/indicator/PA.NUS.FCRF">Banque mondiale</a>, <a href="https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a/default/table">Eurostat</a>${hasClock ? ', <a href="https://github.com/fawazahmed0/exchange-api">exchange-api</a> pour le cours du jour' : ''}. Le peso argentin, le rial iranien, le riyal yéménite, la livre libanaise, le bolivar, le peso cubain et le ZiG, trop instables, ne sont proposés que sur leur propre page.</li>`;
+  const own = DATA.m[CODE[dir]][1], last = 1974 + +html.match(/\bL=(\d+),/)[1], current = html.includes('<option value="n">');
+  return `<li><b>Devises.</b> Les montants sont en ${own}, sauf si une autre devise est choisie. Ceux « de ${last} » sont alors convertis au cours moyen de ${last}${current ? ', les montants courants au cours moyen de chaque année' : ''}${hasClock ? (DATA.m[CODE[dir]][5] ? ` et le compteur au cours du ${DAY}` : ' et le compteur aussi, faute d’un cours du jour fiable') : ''}.${current ? ' Un montant courant converti varie donc aussi avec le cours. Avant 1999, l’écu remplace l’euro.' : ''}${current && dir !== 'Cuba' ? ' Quand le cours officiel était fictif, il est remplacé par le cours corrigé de la Banque mondiale.' : ''}${NOTE[dir] || ''}${hasClock ? fall(dir) : ''} Sources : <a href="https://data.imf.org/en/datasets/IMF.RES:WEO">FMI</a>, <a href="https://data.worldbank.org/indicator/PA.NUS.FCRF">Banque mondiale</a>, <a href="https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a/default/table">Eurostat</a>${hasClock ? ', <a href="https://github.com/fawazahmed0/exchange-api">exchange-api</a> pour le cours du jour' : ''}. Le peso argentin, le rial iranien, le riyal yéménite, la livre libanaise, le bolivar, le peso cubain et le ZiG, trop instables, ne sont proposés que sur leur propre page.</li>`;
 }
 
 function swap(text, from, to, where) {
@@ -94,7 +102,9 @@ function hooks(dir, html) {
   const sym = html.match(/,SYM=("[^"]*")/)?.[1] ?? JSON.stringify(`${html.match(/un\.value=='g'\?' %':'([^']+)'/)[1].replace(/ (Md|G\$)(€?)/, (m, a, b) => (b ? ' Md €' : ' G$'))}`);
   const unit = sym.startsWith('" 000 Md') ? 1e12 : sym.startsWith('" M ') ? 1e6 : 1e9;
   let t = html.replace(/((?:livres|couronnes|hryvnias|roupies)[^<()]{0,25}) courants/g, '$1 courantes');
-  t = swap(t, 'const L=51,', `const DV=window.DV={dir:'${dir}',cur:'${CODE[dir]}',sym:${sym},unit:${unit},pib:D.pib[51],on:0,k:v=>v,n:v=>v};\nconst L=51,`, where);
+  // Position of the last known year: 51 is 2025. Eritrea stops in 2019.
+  const last = +html.match(/const L=(\d+),/)?.[1];
+  t = swap(t, `const L=${last},`, `const DV=window.DV={dir:'${dir}',cur:'${CODE[dir]}',sym:${sym},unit:${unit},pib:D.pib[${last}],${last === 51 ? '' : `last:${last},`}on:0,k:v=>v,n:v=>v};\nconst L=${last},`, where);
   t = swap(t, "u!='e'||un.value=='n'?v:un.value=='g'?v/D.pib[i]*100:v*def(L)/def(i)", "u!='e'?v:un.value=='g'?v/D.pib[i]*100:un.value=='n'?DV.n(v,i):DV.k(v*def(L)/def(i))", where);
   const from = t.match(/const unit=u=>[^;]*;/)[0], format = t.match(/const (?:KM=[^;]*?,)?fmt=\(v,u\)=>[^;]*;/)[0];
   t = swap(t, from, "const unit=u=>u=='e'?(un.value=='g'?' %':DV.sym):u=='%'?' %':u=='milliers'?' 000':'';", where);

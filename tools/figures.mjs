@@ -42,7 +42,9 @@ const get = async (name, url, options) => {
     } catch (e) { if (attempt === 4) throw new Error(`${url}: ${e.message}`); await new Promise((go) => setTimeout(go, attempt * 3000)); }
   }
 };
-const put = (o, c, k, y, v) => { if (Number.isFinite(v) && y >= FIRST && y <= LAST) ((o[c] ??= {})[k] ??= {})[y] = v; };
+// Kosovo has no ISO code: each source has its own.
+const ALIAS = { KOS: 'XKX', XKV: 'XKX', OWID_KOS: 'XKX' };
+const put = (o, c, k, y, v) => { c = ALIAS[c] ?? c; if (Number.isFinite(v) && y >= FIRST && y <= LAST) ((o[c] ??= {})[k] ??= {})[y] = v; };
 const worldBank = async (code) => {
   const out = {}, [head, rows] = JSON.parse(await get(`wb_${code}.json`, `https://api.worldbank.org/v2/country/all/indicator/${code}?format=json&per_page=20000&date=${FIRST}:${LAST}`));
   if (head.pages > 1) throw new Error(`${code}: more than one page`);
@@ -62,7 +64,7 @@ const table = (csv) => {
   return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
 };
 const EU = { AUT: 'AT', BEL: 'BE', BGR: 'BG', HRV: 'HR', CZE: 'CZ', DNK: 'DK', EST: 'EE', FIN: 'FI', FRA: 'FR', DEU: 'DE', GRC: 'EL', HUN: 'HU', IRL: 'IE', ITA: 'IT', LTU: 'LT', LUX: 'LU', NLD: 'NL', POL: 'PL', PRT: 'PT', ROU: 'RO', SVN: 'SI', ESP: 'ES', SWE: 'SE',
-  ISL: 'IS', LIE: 'LI', NOR: 'NO', CHE: 'CH', MNE: 'ME', ALB: 'AL', BIH: 'BA', TUR: 'TR' };
+  ISL: 'IS', LIE: 'LI', NOR: 'NO', CHE: 'CH', MNE: 'ME', ALB: 'AL', BIH: 'BA', TUR: 'TR', SVK: 'SK', LVA: 'LV', CYP: 'CY', MLT: 'MT', SRB: 'RS', MKD: 'MK', XKX: 'XK' };
 const eurostat = (tsv) => {
   const rows = tsv.trim().split(/\r?\n/).map((l) => l.split('\t')), years = rows[0].slice(1).map(Number), out = {};
   for (const r of rows.slice(1)) out[r[0].split(',').at(-1)] = Object.fromEntries(years.map((y, i) => [y, parseFloat(r[i + 1])]).filter(([, v]) => !Number.isNaN(v)));
@@ -107,7 +109,7 @@ for (const r of table(dac2a)) put(raw, r.RECIPIENT, 'received', +r.TIME_PERIOD, 
 for (const r of table(revenue)) if (r.OBS_VALUE !== '') put(raw, r.REF_AREA, 'oecd taxes', +r.TIME_PERIOD + (r.REF_AREA === 'PAK' ? 1 : 0), +r.OBS_VALUE);
 for (const r of table(order)) if (+r.OBS_VALUE > 0) put(raw, r.REF_AREA, r.EXPENDITURE === 'GF0301' ? 'oecd police' : 'oecd order', +r.TIME_PERIOD, +r.OBS_VALUE * 10 ** r.UNIT_MULT);
 const NAMES = { 'Bolivia (Plurinational State of)': 'BOL', 'Republic of Korea': 'KOR', 'Russian Federation': 'RUS', 'Türkiye': 'TUR', 'Netherlands (Kingdom of the)': 'NLD', 'Iraq (Central Iraq)': 'IRQ', 'United States of America': 'USA', Belarus: 'BLR',
-  'Viet Nam': 'VNM', 'Venezuela (Bolivarian Republic of)': 'VEN', 'Iran (Islamic Republic of)': 'IRN', "Lao People's Democratic Republic": 'LAO', Egypt: 'EGY', Yemen: 'YEM', Somalia: 'SOM', 'Cayman Islands': 'CYM', China: 'CHN' };
+  'Viet Nam': 'VNM', 'Venezuela (Bolivarian Republic of)': 'VEN', 'Iran (Islamic Republic of)': 'IRN', "Lao People's Democratic Republic": 'LAO', Egypt: 'EGY', Yemen: 'YEM', Somalia: 'SOM', 'Cayman Islands': 'CYM', China: 'CHN', Slovakia: 'SVK', 'Republic of Moldova': 'MDA', 'Kosovo under UNSCR 1244': 'XKX', 'United Republic of Tanzania': 'TZA', 'Côte d’Ivoire': 'CIV' };
 const english = Object.fromEntries(JSON.parse(await get('wb_countries.json', 'https://api.worldbank.org/v2/country?format=json&per_page=400'))[1].map((c) => [c.name, c.id]));
 const unknown = new Set(), pieces = {};
 for (const r of table(unodc)) {

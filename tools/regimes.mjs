@@ -4,10 +4,14 @@
 export const YEAR = 2025;
 export const SOURCE = 'https://ourworldindata.org/grapher/political-regime';
 
-const ELECTORAL = ['Albanie', 'Algerie', 'Bosnie-Herzegovine', 'Egypte', 'Ethiopie', 'Georgie', 'Hongrie', 'Inde', 'Indonesie', 'Irak', 'Iran', 'Kazakhstan', 'Liban', 'Mexique', 'Ouganda',
-  'Pakistan', 'Philippines', 'Russie', 'Rwanda', 'Thailande', 'Togo', 'Turquie', 'Ukraine', 'Venezuela', 'Zimbabwe'];
-const CLOSED = ['Arabie-saoudite', 'Bangladesh', 'Bielorussie', 'Chine', 'Cuba', 'Emirats-arabes-unis', 'Koweit', 'Laos', 'Libye', 'Madagascar', 'Mali', 'Maroc', 'Niger', 'Oman', 'Qatar', 'Somalie', 'Viet-Nam', 'Yemen'];
-export const NOT_RATED = ['Andorre', 'Iles-Caimans', 'Liechtenstein', 'Monaco'];
+const ELECTORAL = ['Albanie', 'Algerie', 'Angola', 'Azerbaidjan', 'Benin', 'Bosnie-Herzegovine', 'Burundi', 'Cameroun', 'Centrafrique', 'Comores', 'Congo', 'Congo-RDC',
+  'Cote-d-Ivoire', 'Djibouti', 'Egypte', 'Ethiopie', 'Gabon', 'Georgie', 'Guinee-equatoriale', 'Hongrie', 'Inde', 'Indonesie', 'Irak', 'Iran',
+  'Kazakhstan', 'Liban', 'Mauritanie', 'Mexique', 'Mozambique', 'Ouganda', 'Pakistan', 'Philippines', 'Russie', 'Rwanda', 'Serbie', 'Sierra-Leone',
+  'Tanzanie', 'Tchad', 'Thailande', 'Togo', 'Tunisie', 'Turquie', 'Ukraine', 'Venezuela', 'Zambie', 'Zimbabwe'];
+const CLOSED = ['Arabie-saoudite', 'Bangladesh', 'Bielorussie', 'Burkina-Faso', 'Chine', 'Cuba', 'Emirats-arabes-unis', 'Erythree', 'Eswatini', 'Guinee',
+  'Guinee-Bissau', 'Koweit', 'Laos', 'Libye', 'Madagascar', 'Mali', 'Maroc', 'Niger', 'Oman', 'Qatar', 'Somalie', 'Soudan', 'Soudan-du-Sud', 'Viet-Nam',
+  'Yemen'];
+export const NOT_RATED = ['Andorre', 'Iles-Caimans', 'Liechtenstein', 'Monaco', 'Saint-Marin'];
 
 /** "autocratie électorale", "autocratie fermée", or undefined for a democracy or a country V-Dem does not rate. */
 export const regime = (dir) => (ELECTORAL.includes(dir) ? 'autocratie électorale' : CLOSED.includes(dir) ? 'autocratie fermée' : undefined);

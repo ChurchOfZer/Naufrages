@@ -1,6 +1,6 @@
 # Naufrages
 
-Public debt, taxes, spending, public employees, legislation, inflation, unemployment, army, police and foreign aid, year by year from 1974 to 2025, for 97 countries and Québec. The pages are in French.
+Public debt, taxes, spending, public employees, legislation, inflation, unemployment, immigration, crime, pay of office holders, political colour, army, police and foreign aid, year by year from 1974 to 2025, for 149 countries and Québec. The pages are in French.
 
 Live at **https://www.libertarien.net/Naufrages/**
 
@@ -8,7 +8,7 @@ Live at **https://www.libertarien.net/Naufrages/**
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The master page, NAUFRAGES: a world map and a map of Europe with a link to each country, the list of the debts that are falling, then one tile per country with its flag, a small chart, the debt/GDP ratio, inflation, unemployment, tax freedom day and a live debt clock. One menu sorts the tiles by any of 26 figures, in either direction, another converts all the clocks, and one button downloads every page as PDF in a ZIP file. Written by `tools/master.mjs`. |
+| `index.html` | The master page, NAUFRAGES: a world map and a map of Europe with a link to each country, the list of the debts that are falling, then one tile per country with its flag, a small chart with the line of governments below it, the debt/GDP ratio, inflation, unemployment, tax freedom day and a live debt clock. One menu sorts the tiles by any of 34 figures, in either direction, another converts all the clocks, and one button downloads every page as PDF in a ZIP file. Written by `tools/master.mjs`. |
 | `<Country>/index.html` | The country page: interactive charts, a currency menu, a PDF button, the full data table, definitions and sources. Apart from the flag, the currency menu and the PDF button it is one self-contained file, with no build step. |
 | `<Country>/export/` | The same charts as images (`site-1600x900`, `site-svg`, `reseaux-1080x1350`, `apercu-lien-1200x630`), the data as CSV, a standalone copy of the page and texts for social media. The charts added by `tools/panels.mjs` are in the CSV and the standalone copy, not in the images. |
 | `apercu.png` | The picture social networks show under a link to the main page: a snapshot of its top. |
@@ -19,7 +19,7 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `tools/rates.mjs` | Downloads the exchange rates into `devises.js`. |
 | `tools/update.mjs` | Finds newer debt and inflation figures (IMF, AMECO, World Bank) and lists the ones to look up by hand. |
 | `tools/latest.json` | Figures newer than the charts, for the clocks and the tiles only. Absent until there are some. |
-| `tools/clocks.mjs` | Writes the preview for social networks (headline and `comparaison-lien.png` of the page), the flag, the crown, the PDF button, the debt clock, the debt/GDP ratio, the law clock, the currency menu and the link to the master page into every country page. |
+| `tools/clocks.mjs` | Writes the preview for social networks (headline and `comparaison-lien.png` of the page), the flag, the crown, the PDF button, the debt clock, the debt/GDP ratio, the law clock, the immigration counter, the line of governments and chambers, the currency menu and the link to the master page into every country page. |
 | `tools/currency.mjs` | The flag and currency part of `clocks.mjs`, with the currency of each page. |
 | `tools/preview.mjs` | Takes `apercu.png` with Edge or Chrome. Run it, then `master.mjs`, after a change to the title, the introduction or the maps of the main page. |
 | `tools/regimes.mjs` | Which countries get a crown. |
@@ -27,7 +27,12 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `tools/figures.mjs` | Downloads unemployment, taxes, army, police and aid into `tools/figures.json`. |
 | `tools/rules.mjs` | Gathers economic freedom, rules on products (WTO), labour texts (ILO), property tax and professional orders into `tools/rules.json`. The header says which files to fetch by hand. |
 | `tools/police.mjs` | People and animals killed or injured by the police, typed by hand, with the source of each country. |
-| `tools/panels.mjs` | Adds the charts made from `figures.json`, `rules.json` and `police.mjs`, their notes and their CSV columns to every country page. |
+| `tools/politics.txt` | Party and left/right colour of each government and chamber since 1974. Edited by hand. |
+| `tools/politics.mjs` | Reads `politics.txt` and draws the lines. |
+| `tools/pay.txt` | Yearly pay of heads of state, ministers, members of parliament, regional presidents and senior officials, typed by hand with its source. |
+| `tools/society.mjs` | Gathers immigration, crime and pay into `tools/society.json`. The header says which files to download. |
+| `tools/social.mjs` | The charts and notes made from `society.json`, used by `panels.mjs`. |
+| `tools/panels.mjs` | Adds the charts made from `figures.json`, `rules.json`, `society.json` and `police.mjs`, their notes and their CSV columns to every country page. |
 | `tools/master.mjs` | Writes the master page from the country pages. |
 | `tools/map.json` | Outlines of the two maps, drawn from [Natural Earth](https://www.naturalearthdata.com/) (public domain). Crimea is drawn as part of Ukraine and Somaliland as part of Somalia; Kashmir is divided along the line of control. |
 | `.htaccess` | HTTPS, caching, and keeps libertarien.net's single-page fallback away from `/Naufrages/`. |
@@ -36,7 +41,7 @@ The figures come from official and international sources (national statistics of
 
 ## The two clocks
 
-The counters at the top of each country page, and in the tiles of the master page, are estimates that run in the browser; no live source exists. Debt is the last known amount plus last year’s increase, spread over each second. Laws are the average of the last three known years, spread over the current year. Some countries lack usable data: Argentina, Cuba, Venezuela, Yemen and Zimbabwe have no debt clock, Monaco has no debt, and 55 pages have no law clock. The notes of each page say why. Counters that go up are red, those that go down green.
+The counters at the top of each country page, and in the tiles of the master page, are estimates that run in the browser; no live source exists. Debt is the last known amount plus last year’s increase, spread over each second. Laws are the average of the last three known years, spread over the current year. Some countries lack usable data: Argentina, Cuba, Eritrea, Venezuela, Yemen and Zimbabwe have no debt clock, Monaco has no debt, and 107 pages have no law clock. The immigration counter spreads the last known year over the current one: arrivals where the OECD, Eurostat or Statistics Canada count them, net migration (UN) elsewhere. The notes of each page say why. Counters that go up are red, those that go down green.
 
 Below the debt clock, the debt is given as a share of GDP: the last known year, and the year before. The master page sorts by the same figures. For debt it converts them to dollars at the latest rate; countries without a recent figure come last, in either direction. Inflation is that of the last full year.
 
@@ -64,6 +69,7 @@ Then, and after regenerating a page:
 ```
 node tools/figures.mjs     # newer unemployment, army, police and aid figures
 node tools/rules.mjs --cache <dir>   # newer economic freedom, product rules and property tax
+node tools/society.mjs <dir>         # newer immigration, crime and pay
 node tools/clocks.mjs      # before panels.mjs: it prepares a regenerated page
 node tools/panels.mjs
 node tools/master.mjs
@@ -90,11 +96,31 @@ Things to know:
 - SIPRI’s shares for Belarus, as republished by the World Bank and Our World in Data, are those of Georgia four years off. They are recomputed here from the amounts in roubles. `figures.mjs` reports any other series that two countries share.
 - About 40 countries publish no recent figure on police spending, and as many no recent number of police officers. Countries do not all count the same forces.
 
+## Immigration, crime, pay and politics
+
+| Figure | Source |
+| --- | --- |
+| Arrivals | OECD, Eurostat, Statistics Canada: 47 pages |
+| Net migration, people born abroad | UN, through the World Bank and Our World in Data |
+| Homicides, violence, thefts | UNODC, Eurostat, World Bank, Statistics Canada, for 100,000 inhabitants |
+| Pay of members of parliament | Inter-Parliamentary Union, since 2013 |
+| Average pay of public employees | ILO, Eurostat |
+| Pay of ministers, regional presidents, senior officials | National sources in `tools/pay.txt`, for a few countries only |
+| Left and right | ParlGov, V-Party (V-Dem), and common usage by hand elsewhere |
+
+Things to know:
+
+- A government takes the colour of the party of its head, or of the head of state where he or she leads it. Red over blue: left and right together. Grey: army, monarchy, technicians or a single party without orientation. The thresholds are at the top of `tools/politics.txt`.
+- To record a change of government, add `; <date> <code> <name>` to the line of the country in `tools/politics.txt`, then run `clocks.mjs`, `panels.mjs` and `master.mjs`.
+- Recorded crime depends on what victims report and on the definitions of each country. Homicides compare best.
+- The pay of a country is left out when the source gives an amount that cannot be right against GDP per head.
+- Liberia’s page is in US dollars, as its budget and the IMF figures are. Eritrea’s figures stop in 2019, and its constant amounts are in nakfas of 2019. The Vatican publishes too little for a page.
+
 ## Currencies
 
-Each page opens in its national currency and can be converted into 65 or 66 others. Somalia’s national figures are kept in US dollars, so that page opens in dollars. The Argentine peso, the Cuban peso, the Iranian rial, the Lebanese pound, the Yemeni rial, the bolivar and the ZiG are too unstable to compare other countries with, and are only offered on their own page.
+Each page opens in its national currency and can be converted into 95 others. Somalia’s national figures are kept in US dollars, so that page opens in dollars. The Argentine and Cuban pesos, the Iranian and Yemeni rials, the Lebanese, Sudanese and South Sudanese pounds, the bolivar, the ZiG, the kwanza, the Congolese franc and the Surinamese dollar are too unstable to compare other countries with, and are only offered on their own page.
 
-- Amounts "of 2025" use the average rate of 2025; current amounts use the average rate of each year; the debt clocks use the latest rate, whose date is shown.
+- Amounts "of 2025" use the average rate of 2025; current amounts use the average rate of each year; the debt clocks use the latest rate, whose date is shown. The published rate of the Sudanese pound is a fiction: its clock uses the average rate of 2025.
 - Yearly rates come from the IMF (GDP in national currency divided by GDP in dollars), the World Bank and Eurostat. Where the official rate was a fiction, the World Bank’s corrected rate replaces it. Iraq has no usable rate from 1991 to 1999. Cuba is typed in by hand: 1 peso = 1 dollar until 2020, the official rate, then the rates behind the GDP in dollars of the CEPAL.
 - The latest rates come from [exchange-api](https://github.com/fawazahmed0/exchange-api) (public domain). They are a snapshot: to refresh them, run
 
@@ -117,11 +143,11 @@ and publish `devises.js` with the pages.
 
 ## Crowns
 
-A crown marks the countries that are not democracies: the "electoral autocracies" and "closed autocracies" of [Regimes of the World](https://ourworldindata.org/grapher/political-regime) (V-Dem Institute, year 2025). Andorra, the Cayman Islands, Liechtenstein and Monaco are not rated there and have no crown.
+A crown marks the countries that are not democracies: the "electoral autocracies" and "closed autocracies" of [Regimes of the World](https://ourworldindata.org/grapher/political-regime) (V-Dem Institute, year 2025). Andorra, the Cayman Islands, Liechtenstein, Monaco and San Marino are not rated there and have no crown.
 
 ## PDF files
 
-Nothing is stored on the server: `pdf.js` loads the page in a hidden frame, stops its counters at the moment of the click, and turns text and charts into a vector PDF in the currency, unit and year shown on screen. The ZIP file holds one PDF per page and three summary tables, in the order and currency chosen on the master page. This needs a web server: it does not work on pages opened from the disk.
+Nothing is stored on the server: `pdf.js` loads the page in a hidden frame, stops its counters at the moment of the click, and turns text and charts into a vector PDF in the currency, unit and year shown on screen. The ZIP file holds one PDF per page and four summary tables, in the order and currency chosen on the master page. This needs a web server: it does not work on pages opened from the disk.
 
 ## Publishing
 

@@ -1,5 +1,5 @@
 // Adds to every country page the charts on tax freedom day, unemployment, army, police, aid, economic freedom, rules on products,
-// property tax and victims of the police, with their notes and CSV columns.
+// property tax, victims of the police, immigration, crime and pay, with their notes and CSV columns.
 //
 //   node tools/figures.mjs && node tools/clocks.mjs && node tools/panels.mjs && node tools/master.mjs
 //
@@ -13,12 +13,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SOURCE } from './countries.mjs';
 import { COMPARED, POLICE, WORLD, killedRate } from './police.mjs';
 import { MEMBER, rules } from './rules.mjs';
+import { HELPERS as PAY, SOCIETY, TITLES as SOCIAL, charts as social, notes as socialNotes } from './social.mjs';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(TOOLS, '..');
 const FIGURES = JSON.parse(fs.readFileSync(path.join(TOOLS, 'figures.json'), 'utf8')).c;
 const FIRST = 1974, LAST = 2025, NB = '\u00A0'; // years of the pages
 const TITLES = { jour: 'Jour de libération fiscale', chomage: 'Chômage', armee: 'Dépenses militaires et de police', effectifs: 'Militaires et policiers', aide: 'Aide internationale',
-  liberte: 'Liberté économique', omc: 'Normes imposées aux produits', foncier: 'Impôt foncier', tues: 'Personnes tuées par la police', blesses: 'Personnes blessées par la police', animaux: 'Animaux visés par la police', compare: 'Tués par la police\u00a0: comparaison' };
+  liberte: 'Liberté économique', omc: 'Normes imposées aux produits', foncier: 'Impôt foncier', tues: 'Personnes tuées par la police', blesses: 'Personnes blessées par la police', animaux: 'Animaux visés par la police', compare: 'Tués par la police\u00a0: comparaison', ...SOCIAL };
 export const NEW_PANELS = Object.keys(TITLES);
 
 /** Without what an earlier run added. */
@@ -29,7 +30,7 @@ const parse = (html) => {
   return new Function(`${html.slice(start, end)};return { P, D, HY: typeof HY === 'undefined' ? 0 : HY }`)();
 };
 const known = {};
-export const read = (dir) => (known[dir] ??= ((html) => ({ ...parse(html), unit: +html.match(/window\.DV=\{[^}]*?unit:(\d+)/)[1] }))(strip(fs.readFileSync(path.join(ROOT, dir, 'index.html'), 'utf8'))));
+export const read = (dir) => (known[dir] ??= ((html) => ({ ...parse(html), unit: +html.match(/window\.DV=\{[^}]*?unit:(\d+)/)[1], sym: html.match(/window\.DV=\{[^}]*?sym:("[^"]*")/)[1] }))(strip(fs.readFileSync(path.join(ROOT, dir, 'index.html'), 'utf8'))));
 
 const share = (values, gdp) => Object.fromEntries(values.map((v, i) => [FIRST + i, v == null || !gdp[i] ? null : v / gdp[i] * 100]).filter(([, v]) => v != null));
 /** Amounts in units of `size`, as shares of the GDP of the page, in units of `unit`. */
@@ -41,6 +42,13 @@ const PARTIAL = ['Costa-Rica', 'Taiwan'];
 const RECEIPTS = ['Iles-Caimans', 'Monaco']; // no figure for the taxes alone: all public receipts
 
 /** Every figure of a page by year: shares of GDP and rates in %, staff and people in thousands. */
+/** Yearly pay of a member of parliament, as a multiple of GDP per head. */
+function deputies(dir, pib, unit) {
+  const { paie, pop } = SOCIETY[dir], own = paie?.find(([n]) => /^Députés/.test(n))?.[2], out = {};
+  for (const [y, v] of Object.entries(own ?? {})) if (pib[y - 1974] && pop?.[y]) out[y] = v / (pib[y - 1974] * unit / pop[y]);
+  return out;
+}
+
 export function indicators(dir) {
   const f = FIGURES[dir], { P, D, unit } = read(dir), of = (id) => P.find((p) => p.id === id).s;
   const total = of('impots')[0], own = /^Impôts(, taxes)? et cotisations/.test(total[0]);
@@ -59,6 +67,7 @@ export function indicators(dir) {
     spending, jobless: f.jobless, joblessOwn: f.joblessOwn, joblessSame: f.joblessSame, joblessOwnFrom: f.joblessOwnFrom,
     army: some({ ...amount(f.armyAmount, 1e9, D.pib, unit), ...f.army }), police: some(police), policeFrom: f.policeFrom, policeCentral: f.policeCentral, policeMore: !!f.policeMore,
     order: f.order, orderFrom: f.orderFrom, orderCentral: f.orderCentral, forces: f.forces, officers: f.officers, received: f.received, given: f.given, people: f.people,
+    mp: deputies(dir, D.pib, unit),
     iso: SOURCE[dir][0], rules: rules(dir), killed: killedRate(dir),
   };
 }
@@ -141,6 +150,7 @@ function charts(dir) {
     out.compare = { t: TITLES.compare, u: 'barres', d: `Personnes tuées par la police pour un million d’habitants, dernière année connue.${mine ? ` ${NAMES[dir]()} : ${fr(mine.killed, 0)}${mine.killed > 1 ? ' morts' : ' mort'} en ${mine.year}${mine.world ? ', d’après un décompte mondial' : ''}.` : ' Aucun chiffre fiable n’a été trouvé pour ce pays : ce silence ne veut pas dire qu’il n’y a pas de morts.'}`, h: rows.length * 30 + 4,
       b: rows.map(([name, k, own]) => [name, k ? +k.rate.toPrecision(3) : null, own ? 1 : 0]), s: [] };
   }
+  Object.assign(out, social(dir));
   return { out, v };
 }
 const fr = (x, d = x < 0.095 ? 2 : 1) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -173,12 +183,12 @@ function notes(dir, { out, v }) {
   if (out.armee?.s.some((s) => s[0] === 'Armée')) how.push(`Armée : ${LINK('https://www.sipri.org/databases/milex', 'SIPRI')}, repris par ${LINK('https://ourworldindata.org/grapher/military-spending-as-a-share-of-gdp-sipri', 'Our World in Data')}, en part du PIB.${dir === 'Bielorussie' ? ' Pour la Biélorussie, ces parts sont celles de la Géorgie, par erreur : elles sont recalculées ici d’après les montants en roubles.' : ''}${dir === 'Cuba' ? ' Avant 2009 : montants en pesos, rapportés au PIB.' : ''}`);
   if (has(v.police)) how.push(`Police : ${POLICE_SOURCE[v.policeFrom]}${v.policeMore ? ` et ${LINK('https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp', 'Eurostat')}` : ''}.`);
   if (has(v.order)) how.push(`Police, justice, prisons et pompiers : ${POLICE_SOURCE[v.orderFrom]}.`);
-  if (out.armee) li.push(`<b>${out.armee.t}.</b> ${how.join(' ')}`); else li.push(`<b>Dépenses militaires et de police : pas de graphique.</b> ${NO_ARMY[dir]} Les dépenses de police n’ont pas été trouvées.`);
+  if (out.armee) li.push(`<b>${out.armee.t}.</b> ${how.join(' ')}`); else li.push(`<b>Dépenses militaires et de police : pas de graphique.</b> ${NO_ARMY[dir] ?? 'Aucune série n’a été trouvée pour l’armée.'} Les dépenses de police n’ont pas été trouvées.`);
   if (out.effectifs) li.push(`<b>${out.effectifs.t}.</b> ${has(v.forces) ? `Militaires : International Institute for Strategic Studies, repris par la ${BANK('MS.MIL.TOTL.P1', '', 'Banque mondiale')}. ` : ''}${has(v.officers) ? `Policiers : ${dir === 'Quebec' || dir === 'Canada' ? POLICE_SOURCE.statcan : dir === 'Royaume-Uni' ? `${LINK('https://www.gov.uk/government/statistics/police-workforce-england-and-wales-31-march-2025', 'ministère britannique de l’Intérieur')} pour l’Angleterre et le pays de Galles, ${LINK('https://data.unodc.org/datareport/cjs-personnel', 'ONU')} pour l’Écosse et l’Irlande du Nord` : `${LINK('https://data.unodc.org/datareport/cjs-personnel', 'Office des Nations unies contre la drogue et le crime')}`}. Les pays ne comptent pas tous les mêmes corps, et une gendarmerie peut figurer dans les deux séries.` : ''}`.trim());
   else li.push(`<b>Militaires et policiers : pas de graphique.</b> ${NO_ARMY[dir] ?? ''} Le nombre de policiers n’a pas été trouvé.`.replace('  ', ' '));
   if (out.aide) li.push(`<b>Aide internationale.</b> ${LINK('https://www.oecd.org/en/topics/official-development-assistance-oda.html', 'OCDE, Comité d’aide au développement')}. Montants en dollars, rapportés au PIB en dollars de la même année. Les annulations de dettes y sont comptées comme une aide.${dir === 'Cuba' ? ' Jusqu’en 2020, le PIB est converti au cours officiel, qui le gonflait : l’aide pesait donc davantage que la courbe ne le montre.' : ''}`);
   else li.push(`<b>Aide internationale : pas de graphique.</b> ${{ Quebec: 'Elle relève du gouvernement fédéral : voir la page Canada.', 'Iles-Caimans': 'Le territoire ne figure ni parmi les pays aidés, ni parmi ceux qui versent une aide.', Russie: 'La Russie ne déclare pas à l’OCDE l’aide qu’elle verse. Celle qu’elle a reçue dans les années 1990 était classée à part.' }[dir] ?? 'Aucune série n’a été trouvée.'}`);
-  li.push(...moreNotes(dir, { out, v }));
+  li.push(...moreNotes(dir, { out, v }), ...socialNotes(dir));
   return li.map((s) => `<li>${s}</li>`).join('\n');
 }
 function moreNotes(dir, { out, v }) {
@@ -207,9 +217,10 @@ const has = (o) => o && Object.keys(o).some((y) => y >= FIRST && y <= LAST);
 const SMALL = `let PID='';const digits=s=>{let d=0;while(d<6&&Math.abs(s*10**d-Math.round(s*10**d))>1e-6)d++;return d},small=v=>{if(un.value=='g')return nf(v,Math.abs(v)<.005?3:2)+' %';const q=unit('e'),a=Math.abs(v),[k,w]=q.startsWith(' 000 Md')?[1e3,q.slice(4)]:q.startsWith(' Md')?[1e3,' M'+q.slice(3)]:[1,q];return nf(v*k,k>1&&a*k>=10?0:a*k<.1?3:1)+w};`;
 // Horizontal bars, for comparisons that have no years.
 const BARS = "const bars=p=>{const e=$('s-'+p.id),w=W(e),z=w<520,l=z?0:Math.min(240,w*.42),H=z?48:30,k=(w-l-56)/(Math.max(...p.b.map(r=>r[1]||0))||1),B=o=>o?' style=\"fill:var(--ink);font-weight:600\"':'';e.setAttribute('height',p.b.length*H+4);e.innerHTML=p.b.map(([t,v,o],i)=>{const y=i*H+(z?20:4),q=v?Math.max(1.5,v*k):0;return`<text x=\"${z?0:l-10}\" y=\"${z?y-5:y+15}\"${z?'':' text-anchor=\"end\"'}${B(o)}>${t}</text>${q?`<rect x=\"${l}\" y=\"${y}\" width=\"${q}\" height=\"21\" fill=\"${col(o?1:0)}\"/>`:''}<text x=\"${l+q+(q?8:0)}\" y=\"${y+15}\"${B(o)}>${v==n?'pas de chiffre fiable':nf(v,v%1?v<.095?2:v<9.95?1:0:0)}</text>`}).join('')};";
-const HELPERS = `${SMALL}${BARS}const PCT=a=>a.map((v,i)=>v==n||D.pib[i]==n?n:+(v*D.pib[i]/100).toPrecision(6)),MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],MO=['janv.','févr.','mars','avr.','mai','juin','juill.','août','sept.','oct.','nov.','déc.','fin déc.'],jour=v=>{if(v>=100)return'jamais';const d=new Date(Date.UTC(2025,0,1+Math.floor(v*3.65+1e-9))),q=d.getUTCDate();return(q==1?'1er':q)+' '+MOIS[d.getUTCMonth()]};`;
+const HELPERS = `${PAY}${SMALL}${BARS}const PCT=a=>a.map((v,i)=>v==n||D.pib[i]==n?n:+(v*D.pib[i]/100).toPrecision(6)),MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],MO=['janv.','févr.','mars','avr.','mai','juin','juill.','août','sept.','oct.','nov.','déc.','fin déc.'],jour=v=>{if(v>=100)return'jamais';const d=new Date(Date.UTC(2025,0,1+Math.floor(v*3.65+1e-9))),q=d.getUTCDate();return(q==1?'1er':q)+' '+MOIS[d.getUTCMonth()]};`;
 // Scale of the freedom day: a line every month or every other month (all months equal: less than two days off).
-const AXIS = "(PID=p.id,p.u=='jour')?(m=>{const q=m>33?50/3:25/3;return[q,Math.max(2,Math.ceil(m/q))*q]})(Math.max(...V.flat().filter(v=>v!=n))):";
+// More departures than arrivals: the steps follow the whole height, not the highest value.
+const AXIS = "(PID=p.id,p.u=='jour')?(m=>{const q=m>33?50/3:25/3;return[q,Math.max(2,Math.ceil(m/q))*q]})(Math.max(...V.flat().filter(v=>v!=n))):p.id=='immigration'?(a=>{const l=Math.min(0,...a),h=Math.max(0,...a),q=nice(h-l)[0];return[q,Math.ceil(h/q-1e-9)*q]})(V.flat().filter(v=>v!=n)):";
 const once = (text, from, to, what) => { if (text.split(from).length !== 2) throw new Error(`${what}: "${from.slice(0, 50)}" found ${text.split(from).length - 1} times`); return text.replace(from, () => to); };
 const wrap = (s) => `/*plus*/${s}/*fin plus*/`;
 
@@ -223,18 +234,19 @@ export function render(dir, html, { out, v }) {
   if (at < 0) throw new Error(`${dir}: no chart on taxes`);
   // The chart of the freedom day follows the one on taxes; the others come last. Removing them gives the original file back.
   const body = lines.slice(0, at + 1).join('\n'), tail = lines.slice(at + 1).join('\n');
-  html = `${html.slice(0, start - 10)}${wrap(HELPERS)}\n${html.slice(start - 10, start)}${body}\n${wrap(js(['jour', jour]))}\n${tail}${alone ? '\n' : ''}${wrap(`${tail.endsWith(',') ? '' : ',\n'}${more}`)}${alone ? '\n' : ''}${html.slice(end)}`;
-  html = once(html, "v==n?'n. d.':", `v==n?'n. d.':${wrap("u=='jour'?jour(v)+' ('+(v<100?nf(v,1)+' %':'plus de 100 %')+')':u=='note'?nf(v,2):u=='taux'?nf(v,2)+' %':u=='e'&&v&&/armee|aide|foncier/.test(PID)&&Math.abs(v)<(un.value=='g'?.095:.95)?small(v):")}`, dir);
+  html = `${html.slice(0, start - 10)}${wrap((html.includes('window.DV={') ? '' : `const DV={on:0,unit:${read(dir).unit},sym:${read(dir).sym},k:v=>v,n:v=>v};`) + HELPERS)}\n${html.slice(start - 10, start)}${body}\n${wrap(js(['jour', jour]))}\n${tail}${alone ? '\n' : ''}${wrap(`${tail.endsWith(',') ? '' : ',\n'}${more}`)}${alone ? '\n' : ''}${html.slice(end)}`;
+  html = once(html, "v==n?'n. d.':", `v==n?'n. d.':${wrap("u=='sal'?salf(v):u=='pm'?nf(v,v<10?2:v<100?1:0):u=='jour'?jour(v)+' ('+(v<100?nf(v,1)+' %':'plus de 100 %')+')':u=='note'?nf(v,2):u=='taux'?nf(v,2)+' %':u=='e'&&v&&/armee|aide|foncier/.test(PID)&&Math.abs(v)<(un.value=='g'?.095:.95)?small(v):")}`, dir);
   html = once(html, '[s,mx]=nice(', `[s,mx]=${wrap(AXIS)}nice(`, dir);
-  html = once(html, 'text-anchor="end">${nf(v,v%1?', `text-anchor="end">\${${wrap("p.u=='jour'?MO[Math.round(v*.12)]:p.u=='taux'||p.u=='e'&&s<.5&&/armee|aide|foncier/.test(p.id)?nf(v,v?digits(s):0):")}nf(v,v%1?`, dir);
+  html = once(html, 'text-anchor="end">${nf(v,v%1?', `text-anchor="end">\${${wrap("p.u=='sal'?(v>=1e6?nf(v/1e6,s<1e5?2:s<1e6?1:0)+' M':v>=1e4?nf(v/1e3)+' k':nf(v,v%1?1:0)):p.u=='jour'?MO[Math.round(v*.12)]:p.u=='taux'||p.u=='e'&&s<.5&&/armee|aide|foncier/.test(p.id)?nf(v,v?digits(s):0):")}nf(v,v%1?`, dir);
   html = once(html, 'const draw=p=>{', `const draw=p=>{${wrap('if(p.b)return bars(p);')}`, dir);
   html = once(html, "(p.u=='%'||p.u=='e'&&un.value=='g')", `(${wrap("p.u=='taux'||")}p.u=='%'||p.u=='e'&&un.value=='g')`, dir);
   // The oldest page cannot draw a line across missing years.
   if (html.includes('else seg(a).forEach(')) html = once(html, 'else seg(a).forEach(', `else ${wrap('(q[5]?{forEach:f=>f(seg(a).flat())}:')}seg(a)${wrap(')')}.forEach(`, dir);
+  html = once(html, "conv=(v,i,u)=>v==n?n:", `conv=(v,i,u)=>v==n?n:${wrap("u=='sal'?sal(v,i):")}`, dir);
   const cell = html.includes("nf(v,['e'") ? 'v' : 'c[1][i]';
-  html = once(html, `nf(${cell},['e'`, `${wrap(`c[2]=='jour'?jour(${cell}):c[2]=='note'||c[2]=='taux'?${cell}==n?'–':nf(${cell},2):c[2]=='e'&&/^(Aide |Dépenses (militaires|de police)|Armée|Police|Impôt foncier)/.test(c[0])&&${cell}&&Math.abs(${cell})<1?nf(${cell},Math.abs(${cell})<.01?5:Math.abs(${cell})<.1?4:3):`)}nf(${cell},['e'`, dir);
+  html = once(html, `nf(${cell},['e'`, `${wrap(`c[2]=='sal'?(c[1][i]==n?'–':nf(DV.n(c[1][i],i)*(DV.on?DV.unit/U0:1))):c[2]=='pm'?(${cell}==n?'–':nf(${cell},${cell}<10?2:1)):c[2]=='jour'?jour(${cell}):c[2]=='note'||c[2]=='taux'?${cell}==n?'–':nf(${cell},2):c[2]=='e'&&/^(Aide |Dépenses (militaires|de police)|Armée|Police|Impôt foncier)/.test(c[0])&&${cell}&&Math.abs(${cell})<1?nf(${cell},Math.abs(${cell})<.01?5:Math.abs(${cell})<.1?4:3):`)}nf(${cell},['e'`, dir);
   // "Rien n’est estimé" is about what we do with the figures, not about what international bodies publish.
-  const guess = [has(v.jobless) && 'le chômage', out.armee?.s.some((s) => s[0] === 'Armée') && 'les dépenses militaires', out.foncier?.u === 'taux' && 'la valeur des logements'].filter(Boolean);
+  const guess = [has(v.jobless) && 'le chômage', out.armee?.s.some((s) => s[0] === 'Armée') && 'les dépenses militaires', out.immigration && 'le solde migratoire', out.foncier?.u === 'taux' && 'la valeur des logements'].filter(Boolean);
   if (guess.length) html = html.replace(/rien n’est estimé( dans les courbes ni dans le tableau)?/, (m) => `${m}<!--plus-->, à part ${guess.join(', ').replace(/, ([^,]+)$/, ' et $1')}, qui ${guess.length + (guess[0] === 'les dépenses militaires') > 1 ? 'sont des estimations' : 'est une estimation'} d’organismes internationaux<!--/plus-->`);
   const foot = html.lastIndexOf('</ul></div></footer>');
   if (foot < 0) throw new Error(`${dir}: footer not found`);
@@ -245,9 +257,9 @@ export function render(dir, html, { out, v }) {
 function csv(dir, { out, v }) {
   const folder = path.join(ROOT, dir, 'export'), file = path.join(folder, fs.readdirSync(folder).find((f) => f.endsWith('.csv')));
   const text = fs.readFileSync(file, 'utf8'), end = text.includes('\r\n') ? '\r\n' : '\n', rows = text.replace(/^\uFEFF/, '').trimEnd().split(/\r?\n/).map((l) => [...l.matchAll(/("(?:[^"]|"")*"|[^;]*)(;|$)/g)].map((m) => m[1]).slice(0, l.split(/;(?=(?:[^"]*"[^"]*")*[^"]*$)/).length));
-  const mine = /^"?(Jour de libération fiscale|Chômage|Dépenses militaires|Dépenses de police|Militaires|Policiers|Forces paramilitaires|Aide internationale|Liberté économique|Normes imposées aux produits|Impôt foncier|Personnes (tuées|blessées) par la police|Animaux visés par la police)/;
+  const mine = /^"?(Jour de libération fiscale|Chômage|Dépenses militaires|Dépenses de police|Militaires|Policiers|Forces paramilitaires|Aide internationale|Liberté économique|Normes imposées aux produits|Impôt foncier|Personnes (tuées|blessées) par la police|Animaux visés par la police|Immigration|Habitants nés à l’étranger|Homicides|Violences|Vols et cambriolages|Crimes et délits enregistrés|Salaire des dirigeants)/;
   const keep = rows[0].map((h, i) => (mine.test(h) ? -1 : i)).filter((i) => i >= 0);
-  const added = Object.values(out).flatMap((p) => p.s.map((s, i) => p.u === 'jour' ? [`${p.t} : ${i || v.partial ? (v.taxesFrom === 'receipts' ? 'recettes publiques' : v.taxesOnly ? 'impôts' : 'impôts et cotisations') : 'dépenses publiques'} (% du PIB)`, i ? s[1] : s[1].map((x, n) => (x === 100 ? +v.freedom[FIRST + n].toPrecision(4) : x))] : [ `${p.t}${p.s.length > 1 || p.u === 'e' ? ` : ${s[0]}` : ''} (${{ e: '% du PIB', note: 'note sur 10', taux: '% de la valeur des logements', '': 'nombre' }[p.u] ?? p.u})`, s[1]]));
+  const added = Object.values(out).flatMap((p) => p.s.map((s, i) => p.u === 'jour' ? [`${p.t} : ${i || v.partial ? (v.taxesFrom === 'receipts' ? 'recettes publiques' : v.taxesOnly ? 'impôts' : 'impôts et cotisations') : 'dépenses publiques'} (% du PIB)`, i ? s[1] : s[1].map((x, n) => (x === 100 ? +v.freedom[FIRST + n].toPrecision(4) : x))] : [ `${p.t}${p.s.length > 1 || p.u === 'e' ? ` : ${s[0]}` : ''} (${{ e: '% du PIB', note: 'note sur 10', taux: '% de la valeur des logements', '': 'nombre', pm: 'pour 100 000 habitants', sal: 'par an, monnaie de la page' }[p.u] ?? p.u})`, s[1]]));
   const next = rows.map((r, n) => [...keep.map((i) => r[i]), ...added.map(([h, values]) => (n ? (values[+r[0] - FIRST] == null ? '' : String(values[+r[0] - FIRST]).replace('.', ',')) : `"${h}"`))].join(';'));
   fs.writeFileSync(file, `\uFEFF${next.join(end)}${end}`);
 }

@@ -1,0 +1,71 @@
+# Textes de publication : Soudan du Sud
+
+## LinkedIn, Facebook (carrousel des 5 images `reseaux-1080x1350`)
+
+50 ans de finances publiques sud-soudanaises, sur le même axe du temps.
+
+Depuis 2012, hors inflation :
+• dette publique : × 7,5
+• recettes publiques : × 1,3
+• PIB : × 1,0
+• dépenses publiques : × 0,6
+
+Au Soudan du Sud, la dette publique est passée de 9 % du PIB en 2012 à 64 % en 2025.
+
+Au Soudan du Sud, l’inflation a culminé à 380 % en 2016 ; elle est de 97,6 % en 2025.
+
+À lire avec prudence : le pays a connu l’hyperinflation. Les séries viennent de plusieurs sources et comportent des années vides.
+
+Sources : FMI, Banque mondiale.
+
+#FinancesPubliques #SoudanduSud #DataViz
+
+## X, Bluesky (image `comparaison-lien.png`)
+
+Depuis 2012, hors inflation, au Soudan du Sud :
+dette publique : × 7,5
+recettes publiques : × 1,3
+PIB : × 1,0
+dépenses publiques : × 0,6
+
+Source : FMI, Banque mondiale
+
+## Instagram (carrousel)
+
+Depuis 2012, la dette publique sud-soudanaise a été multipliée par 7,5, l’économie par 1,0, hors inflation.
+
+Faites défiler : dette, impôts, dépenses publiques, monnaie et inflation.
+
+Sources : FMI, Banque mondiale.
+
+#financespubliques #dette #inflation #dataviz
+
+Ordre conseillé : comparaison, dette, impots, etat, monnaie.
+
+## Textes alternatifs
+
+- **comparaison** : Courbes hors inflation, 2012 = 1. Dette publique × 7,5, Recettes publiques × 1,3, PIB × 1,0, Dépenses publiques × 0,6.
+- **dette** : Au Soudan du Sud, la dette publique est passée de 9 % du PIB en 2012 à 64 % en 2025.
+- **impots** : Au Soudan du Sud, les recettes publiques représentent 21 % du PIB en 2025, contre 25 % en 2011.
+- **etat** : Au Soudan du Sud, les dépenses publiques représentent 18 % du PIB en 2025, contre 21 % en 2011.
+- **monnaie** : Deux courbes de hausse annuelle en %, masse monétaire et inflation. Au Soudan du Sud, l’inflation a culminé à 380 % en 2016 ; elle est de 97,6 % en 2025.
+
+## Intégrer la page interactive à un site
+
+Déposez `page-interactive.html` sur votre site, puis collez ce code en adaptant l'adresse :
+
+```html
+<iframe src="/graphiques/page-interactive.html" title="Soudan du Sud 1974-2025 : finances publiques en parallèle"
+        width="100%" height="900" style="border:0" loading="lazy"></iframe>
+```
+
+## Aperçu lors d'un partage de lien
+
+À placer dans l'en-tête de la page de votre site, avec vos adresses complètes :
+
+```html
+<meta property="og:title" content="Depuis 2012, la dette publique sud-soudanaise a été multipliée par 7,5, l’économie par 1,0">
+<meta property="og:description" content="Dette, impôts, dépenses, subventions, monnaie et inflation au Soudan du Sud, de 1974 à 2025.">
+<meta property="og:image" content="https://VOTRE-SITE/images/comparaison-lien.png">
+<meta name="twitter:card" content="summary_large_image">
+```

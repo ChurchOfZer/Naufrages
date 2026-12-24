@@ -75,6 +75,40 @@ const CURRENCIES = {
   IDR: ['IDN', 'Roupie indonésienne', 'roupies indonésiennes', 'Rp', 1],
   NPR: ['NPL', 'Roupie népalaise', 'roupies népalaises', 'NRs', 1],
   PKR: ['PAK', 'Roupie pakistanaise', 'roupies pakistanaises', 'Rs', 1],
+  AMD: ['ARM', 'Dram arménien', 'drams arméniens', 'AMD', 0],
+  AZN: ['AZE', 'Manat azerbaïdjanais', 'manats azerbaïdjanais', 'AZN', 0],
+  RSD: ['SRB', 'Dinar serbe', 'dinars serbes', 'RSD', 0],
+  MKD: ['MKD', 'Denar', 'denars', 'MKD', 0],
+  MDL: ['MDA', 'Leu moldave', 'lei moldaves', 'MDL', 0],
+  TND: ['TUN', 'Dinar tunisien', 'dinars tunisiens', 'DT', 0],
+  UYU: ['URY', 'Peso uruguayen', 'pesos uruguayens', '$ ur.', 0],
+  GYD: ['GUY', 'Dollar du Guyana', 'dollars du Guyana', 'G$', 0],
+  SRD: ['SUR', 'Dollar du Suriname', 'dollars du Suriname', 'Sr$', 0, -1],
+  AOA: ['AGO', 'Kwanza', 'kwanzas', 'Kz', 0, -1],
+  BWP: ['BWA', 'Pula', 'pulas', 'P', 0],
+  BIF: ['BDI', 'Franc burundais', 'francs burundais', 'FBu', 0],
+  CVE: ['CPV', 'Escudo cap-verdien', 'escudos cap-verdiens', 'Esc', 0],
+  KMF: ['COM', 'Franc comorien', 'francs comoriens', 'FC', 0],
+  CDF: ['COD', 'Franc congolais', 'francs congolais', 'FC', 0, -1],
+  DJF: ['DJI', 'Franc de Djibouti', 'francs de Djibouti', 'Fdj', 0],
+  ERN: ['ERI', 'Nakfa', 'nakfas', 'Nfk', 0],
+  SZL: ['SWZ', 'Lilangeni', 'emalangeni', 'E', 0],
+  GMD: ['GMB', 'Dalasi', 'dalasis', 'D', 0],
+  GNF: ['GIN', 'Franc guinéen', 'francs guinéens', 'FG', 0],
+  KES: ['KEN', 'Shilling kényan', 'shillings kényans', 'KSh', 0],
+  LSL: ['LSO', 'Loti', 'maloti', 'M', 0],
+  MWK: ['MWI', 'Kwacha malawite', 'kwachas malawites', 'MK', 0],
+  MRU: ['MRT', 'Ouguiya', 'ouguiyas', 'UM', 0],
+  MUR: ['MUS', 'Roupie mauricienne', 'roupies mauriciennes', 'Rs', 1],
+  MZN: ['MOZ', 'Metical', 'meticals', 'MT', 0],
+  NAD: ['NAM', 'Dollar namibien', 'dollars namibiens', 'N$', 0],
+  STN: ['STP', 'Dobra', 'dobras', 'Db', 0],
+  SCR: ['SYC', 'Roupie seychelloise', 'roupies seychelloises', 'SR', 1],
+  SLE: ['SLE', 'Leone', 'leones', 'Le', 0],
+  SSP: ['SSD', 'Livre sud-soudanaise', 'livres sud-soudanaises', 'SSP', 1, -1],
+  SDG: ['SDN', 'Livre soudanaise', 'livres soudanaises', 'SDG', 1, -1],
+  TZS: ['TZA', 'Shilling tanzanien', 'shillings tanzaniens', 'TSh', 0],
+  ZMW: ['ZMB', 'Kwacha zambien', 'kwachas zambiens', 'K', 0],
   UGX: ['UGA', 'Shilling ougandais', 'shillings ougandais', 'USh', 0],
   PEN: ['PER', 'Sol péruvien', 'sols péruviens', 'S/', 0],
   BDT: ['BGD', 'Taka', 'takas', 'Tk', 0],
@@ -94,7 +128,10 @@ const CURRENCIES = {
 const PEGGED = { USD: 1, PAB: 1, KYD: 1 / 1.2, AED: 3.6725, SAR: 3.75, QAR: 3.64, OMR: 0.3845 };
 // Yemen has two rates; the one published daily, set in Sanaa, is ten times lower than the one behind its GDP.
 // Cuba has several, and none is published daily.
-const NO_LATEST = ['YER', 'CUP'];
+// Sudan: the published rate is the official one, five times below the one behind its GDP.
+const NO_LATEST = ['YER', 'CUP', 'SDG'];
+// Three zeros removed in 2022; the sources still count in old leones.
+const OLD = { SLE: [1980, 1000] };
 // Cuba is not in the IMF figures. 1 peso = 1 dollar for the State until 2020, then the rates behind the GDP in dollars of the CEPAL.
 const BY_HAND = { CUP: (y) => ({ 2021: 27.6, 2022: 32, 2023: 43.5, 2024: 57, 2025: 58.4 }[y] ?? (y < 2021 ? 1 : null)) };
 // Last year in which the official rate was far from the one really applied.
@@ -124,6 +161,12 @@ const EURO = {
   'Pays-Bas': ['NLD', 1999],
   Portugal: ['PRT', 1999],
   Slovenie: ['SVN', 2007],
+  Slovaquie: ['SVK', 2009],
+  Lettonie: ['LVA', 2014],
+  Chypre: ['CYP', 2008],
+  Malte: ['MLT', 2008],
+  Kosovo: ['XKX', 1999],
+  'Saint-Marin': ['SMR', 1999],
 };
 
 const get = async (url, kind) => {
@@ -165,6 +208,7 @@ for (const [code, [iso, name, plural, sign, feminine, main = 0]] of Object.entri
   YEARS.forEach((t, i) => {
     if (t <= FICTION[code]) y[i] = short(atlas[iso]?.[t]);
     if (t >= UNKNOWN[code]?.[0] && t <= UNKNOWN[code][1]) y[i] = null;
+    if (OLD[code] && t >= OLD[code][0] && y[i]) y[i] = short(y[i] / OLD[code][1]);
   });
   if (!y[51]) throw new Error(`${code}: no rate for 2025`);
   const now = NO_LATEST.includes(code) ? null : PEGGED[code] ?? latest.usd[code.toLowerCase()];

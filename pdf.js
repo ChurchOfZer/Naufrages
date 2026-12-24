@@ -353,6 +353,28 @@
       // Headline
       let lines = doc.wrap([{ s: plain($('h1')), f: 's', color: INK }], WIDE, 21);
       doc.y = doc.put(lines, L, 84, 21, 23.500) - 8;
+      // Political colour of the government and the chambers
+      const po = $('.po');
+      if (po) {
+        doc.y += 6;
+        const bx = L + 74, bw = R - bx;
+        for (const row of [...po.querySelectorAll('.r')].filter((e) => e.querySelector('button'))) {
+          doc.text(L, doc.y + 7.500, plain(row.children[0]), 'r', 8, MUT);
+          for (const b of row.querySelectorAll('button')) {
+            const at = bx + parseFloat(b.style.left) / 100 * bw, wide = Math.max(0.4, parseFloat(b.style.width) / 100 * bw - 0.8), both = /gauche et droite/.test(b.getAttribute('aria-label')), tone = (v) => { const e = d.createElement('i'); e.style.color = `var(${v})`; po.append(e); const c = rgb(w.getComputedStyle(e).color); e.remove(); return c; };
+            if (both) { doc.rect(at, doc.y, wide, 5, tone('--pg')); doc.rect(at, doc.y + 5, wide, 5, tone('--pd')); }
+            else if (!/pas de chambre/.test(b.getAttribute('aria-label'))) doc.rect(at, doc.y, wide, 10, rgb(w.getComputedStyle(b).backgroundColor));
+          }
+          doc.y += 13;
+        }
+        for (const y of [1980, 1990, 2000, 2010, 2020]) doc.text(bx + (y - 1974) / 53 * bw, doc.y + 6, String(y), 'r', 7, MUT);
+        doc.y += 12;
+        const legend = [['--pg', 'gauche'], ['--pc', 'centre'], ['--pd', 'droite'], ['--pn', 'sans parti'], ['--pp', 'aucune majorité']];
+        doc.y = doc.put(doc.wrap(rich($('#po-t')), WIDE, 8), L, doc.y + 6, 8, 11);
+        let lx = L;
+        for (const [v, n] of legend) { const e = d.createElement('i'); e.style.color = `var(${v})`; po.append(e); doc.rect(lx, doc.y - 5.500, 9, 6, rgb(w.getComputedStyle(e).color)); e.remove(); lx += 13; lx += doc.text(lx, doc.y, n, 'r', 7.5, MUT) + 12; }
+        doc.y += 14;
+      }
       // Counters
       const blocks = [...d.querySelectorAll('.ck > div')];
       if (blocks.length) {
@@ -392,7 +414,7 @@
         doc.y = low;
       }
       // Introduction and main chart
-      const lede = [...d.querySelectorAll('header p')].find((p) => !p.closest('.ck, .fx') && !p.classList.contains('pays'));
+      const lede = [...d.querySelectorAll('header p')].find((p) => !p.closest('.ck, .fx, .po') && !p.classList.contains('pays'));
       if (lede) doc.y = doc.put(doc.wrap(rich(lede), WIDE, 9), L, doc.y + 10, 9, 12.500);
       const idx = $('#idx'), s0 = 0.92 * WIDE / idx.clientWidth, h0 = +idx.getAttribute('height');
       doc.y += 4;
@@ -456,6 +478,7 @@
   const TABLES = [
     ['Impôts, emploi, armée, police et aide', 'La libération fiscale compte toutes les dépenses publiques, déficit compris. Sauf indication, elle est de la même année qu’elles. ', [['t', 'Impôts', '/ PIB', 48], ['j', 'Libération', 'fiscale', 46], ['s', 'Dépenses', '/ PIB', 48], ['c', 'Chômage', '', 45], ['a', 'Armée', '/ PIB', 41], ['m', 'Militaires', '', 38], ['p', 'Police', '/ PIB', 42], ['o', 'Policiers', '', 48], ['r', 'Aide reçue', '/ PIB', 42], ['g', 'Aide versée', '/ PIB', 43]]],
     ['Règles, liberté économique et victimes de la police', 'Liberté économique : indice Fraser sur 10, indice Heritage sur 100 (édition 2026). Normes : règles sur les produits notifiées à l’OMC depuis 1995. Textes sur le travail : registre de l’OIT. Impôt foncier : taux moyen sur la valeur des logements, puis part du PIB. Tués par la police : pour un million d’habitants, puis en un an. ', [['x', 'Fraser', '', 34], ['hf', 'Heritage', '', 38], ['w', 'Normes', '', 34], ['l', 'Textes', 'travail', 52], ['e', 'Ordres', 'prof.', 38], ['h', 'Professions', 'réglem.', 46], ['b', 'Foncier', 'taux', 50], ['y', 'Foncier', '/ PIB', 50], ['k', 'Tués', '/ million', 52], ['z', 'Tués', '', 46]]],
+    ['Immigration, criminalité et politique', 'Solde migratoire : arrivées moins départs, pour 1 000 habitants. Homicides, coups et vols : pour 100 000 habitants, faits enregistrés. Député : salaire annuel, en nombre de fois le PIB par habitant. Gauche, droite : années de gouvernement depuis 1974. ', [['im', 'Solde', 'migr.', 54], ['et', 'Nés à', 'l’étranger', 62], ['ho', 'Homicides', '', 54], ['co', 'Coups', '', 58], ['vo', 'Vols', '', 60], ['mp', 'Député', '', 52], ['ga', 'Gauche', 'années', 44], ['dr', 'Droite', 'années', 44]]],
   ];
   function more(doc, tiles, { K, show, val, year, sorted }, [title, about, cols]) {
     const at = (i) => R - cols.slice(i + 1).reduce((t, c) => t + c[3], 0);
@@ -494,7 +517,7 @@
     top(doc, SITE);
     doc.text(L, 76, 'Naufrages', 's', 30);
     doc.text(L, 96, document.querySelector('header .s').textContent, 's', 14, RED);
-    doc.y = doc.put(doc.wrap([{ s: `Compteurs relevés le ${when.full}. ` , f: 'b', color: INK }, { s: `Ce sont des estimations : le dernier montant connu, prolongé au rythme de la dernière année.${` ${document.getElementById('so').textContent}`.trimEnd()} Les courbes montrent la dette (ou, à défaut, les impôts ou les dépenses) et, en gris, le PIB, hors inflation. La couronne signale les pays qui ne sont pas des démocraties selon l’institut V-Dem.` }], WIDE, 8.5), L, 116, 8.5, 12) + 10;
+    doc.y = doc.put(doc.wrap([{ s: `Compteurs relevés le ${when.full}. ` , f: 'b', color: INK }, { s: `Ce sont des estimations : le dernier montant connu, prolongé au rythme de la dernière année.${` ${document.getElementById('so').textContent}`.trimEnd()} Les courbes montrent la dette (ou, à défaut, les impôts ou les dépenses) et, en gris, le PIB, hors inflation. Au-dessous, la couleur du gouvernement depuis 1974 : rouge à gauche, jaune au centre, bleu à droite, gris sans parti. La couronne signale les pays qui ne sont pas des démocraties selon l’institut V-Dem.` }], WIDE, 8.5), L, 116, 8.5, 12) + 10;
     // The year of most countries goes into the heading; the others show theirs.
     const cols = [L, L + 190, L + 372, L + 446, R];
     const head = () => {
@@ -522,6 +545,8 @@
         doc.path(p.getAttribute('d'), L + 146, doc.y - 9.500, 50 / 510, 11.5 / 150);
         doc.op('S Q');
       }
+      // Line of governments
+      for (const q of c.e.querySelectorAll('svg:not(.cr) rect')) { const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((k) => +q.getAttribute(k)); doc.rect(L + 146 + x * 50 / 510, doc.y + 2.200 + (y - 156) / 9 * 1.600, w * 50 / 510, h / 9 * 1.600, rgb(getComputedStyle(q).fill)); }
       doc.text(cols[2], doc.y, c.debt, c.none ? 'r' : 'b', 8.5, c.none ? MUT : c.tint, 1);
       doc.text(cols[3], doc.y, `${c.old ? `${c.old} ` : ''}${c.ratio}`, 'r', 8.5, INK, 1);
       doc.text(cols[4], doc.y, `${c.year ? `${c.year} ` : ''}${c.inflation}`, 'r', 8.5, INK, 1);
@@ -564,7 +589,7 @@
   // Also used by the tests: the files, without saving them.
   const value = (id) => document.getElementById(id)?.value;
   window.PDF = async (button, t, only) => {
-    const label = button.dataset.l ??= button.textContent, all = document.querySelector('.l');
+    const label = button.dataset.l ??= button.textContent, all = document.querySelector('ul.l');
     button.disabled = true;
     try {
       if (location.protocol === 'file:') throw new Error('online only');

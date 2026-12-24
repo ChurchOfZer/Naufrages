@@ -16,6 +16,8 @@ import { fileURLToPath } from 'node:url';
 import { CSS as CURRENCY_CSS, PACE_CSS, currency, menu, note as currencyNote, pace as colour } from './currency.mjs';
 import { killedRate } from './police.mjs';
 import { MEANING, SOURCE, YEAR as REGIME_YEAR, regime } from './regimes.mjs';
+import { CSS as POLITICS_CSS, NOTE as POLITICS_NOTE, SCRIPT as POLITICS_SCRIPT, timeline } from './politics.mjs';
+import { pace } from './social.mjs';
 import { QUEBEC_FREEDOM, rules } from './rules.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -153,8 +155,24 @@ export const PAGES = {
   Tchequie: { debt: TOTAL, cur: ['Kč', 'de couronnes'], laws: [/^Textes du recueil des lois/], what: 'Textes du recueil des lois' },
   Togo: { debt: TOTAL, cur: CFA, note: NO_LAWS },
   'Viet-Nam': { debt: TOTAL, cur: ['₫', 'de dongs'], note: NO_LAWS },
+  Erythree: { note: `Pas de compteur pour la dette : la série du FMI s’arrête en 2019. ` },
+  Moldavie: { share: [323.932493e9, 353.520877e9], cur: ['MDL', 'de lei'], note: `${SHARE('lei')} ${NO_LAWS}` },
+  Armenie: { share: [10249.7699e9, 11342.6927e9], cur: ['AMD', 'de drams'], note: `${SHARE('drams')} ${NO_LAWS}` },
+  Azerbaidjan: { share: [126.5242e9, 129.094e9], cur: ['AZN', 'de manats'], note: `${SHARE('manats')} ${NO_LAWS}` },
+  Angola: { share: [104011.08781e9, 128302.022e9], cur: ['Kz', 'de kwanzas'], note: `${SHARE('kwanzas')} ${NO_LAWS}` },
+  'Congo-RDC': { share: [216564.852795e9, 248368.979122e9], cur: ['FC', 'de francs'], note: `${SHARE('francs')} ${NO_LAWS}` },
+  'Soudan-du-Sud': { share: [10397.902504e9, 24450.339667e9], cur: ['SSP', 'de livres'], note: `${SHARE('livres')} ${NO_LAWS}` },
+  Soudan: { share: [53487.232884e9, 108846.902215e9], cur: ['SDG', 'de livres'], note: `${SHARE('livres')} ${NO_LAWS}` },
   Yemen: { note: `Pas de compteur pour la dette : la série du FMI s’arrête en 2015. ${NO_LAWS}` },
 };
+
+const NEW = {};
+// Budgets from April to March, or from July to June.
+const OFFSET = ['Botswana', 'Eswatini', 'Lesotho', 'Namibie', 'Kenya', 'Maurice', 'Tanzanie'];
+for (const [note, list] of [[NO_LAWS, 'Angola:Kz:de kwanzas, Armenie:AMD:de drams, Azerbaidjan:AZN:de manats, Benin:CFA, Botswana:P:de pulas, Burkina-Faso:CFA, Burundi:FBu:de francs, Cameroun:CFA, Cap-Vert:Esc:d’escudos, Centrafrique:CFA, Chypre:EUR, Comores:FC:de francs, Congo:CFA, Congo-RDC:FC:de francs, Cote-d-Ivoire:CFA, Djibouti:Fdj:de francs, Equateur:$ US:de dollars, Eswatini:E:d’emalangeni, Gabon:CFA, Gambie:D:de dalasis, Guinee:FG:de francs, Guinee-Bissau:CFA, Guinee-equatoriale:CFA, Guyana:G$:de dollars, Kenya:KSh:de shillings, Kosovo:EUR, Lesotho:M:de maloti, Lettonie:EUR, Liberia:$ US:de dollars, Macedoine-du-Nord:MKD:de denars, Malawi:MK:de kwachas, Malte:EUR, Maurice:Rs:de roupies, Mauritanie:UM:d’ouguiyas, Moldavie:MDL:de lei, Mozambique:MT:de meticals, Namibie:N$:de dollars, Saint-Marin:EUR, Sao-Tome-et-Principe:Db:de dobras, Serbie:RSD:de dinars, Seychelles:SR:de roupies, Sierra-Leone:Le:de leones, Slovaquie:EUR, Soudan:SDG:de livres, Soudan-du-Sud:SSP:de livres, Suriname:Sr$:de dollars, Tanzanie:TSh:de shillings, Tchad:CFA, Tunisie:DT:de dinars, Uruguay:$ ur.:de pesos, Zambie:K:de kwachas']])
+  for (const s of list.split(', ')) { const [dir, sign, words] = s.split(':'); NEW[dir] = { debt: TOTAL, cur: sign === 'CFA' ? CFA : sign === 'EUR' ? EUR : [sign, words], note: OFFSET.includes(dir) ? `L’exercice budgétaire ne suit pas l’année civile : la date du dernier chiffre est approximative. ` : note }; }
+// Written once their page exists.
+for (const dir in NEW) if (!PAGES[dir] && fs.existsSync(path.join(ROOT, dir, 'index.html'))) PAGES[dir] = NEW[dir];
 
 const NB = '\u00A0';
 const fr = (v, d = 0) => v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -226,7 +244,7 @@ w=s=>{const j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;
 const tick=()=>{const t=Date.now();if(d)d.firstChild.data=f((+d.dataset.v+d.dataset.r*(t-Date.parse(d.dataset.t))/1e3)*(d.dataset.k||1));
 if(l){const y=new Date(t).getUTCFullYear(),a=Date.UTC(y,0),b=Date.UTC(y+1,0),x=l.dataset.y*(t-a)/(b-a),s=Math.ceil((1-x%1)*(b-a)/l.dataset.y/1e3);
 l.textContent=f(x)+'\\u00a0'+l.dataset.u+(x<2?'':'s');c.textContent=w(s)}
-for(const[p,q,o]of A){const x=+o.v+o.y*(t-Date.parse(o.t))/${YEAR * 1e3};p.textContent=f(x)+'\\u00a0'+o.u+'s';q.textContent=w(Math.ceil((1-x%1)/o.y*${YEAR}))}};
+for(const[p,q,o]of A){const x=+o.v+o.y*(t-(o.t=='an'?Date.UTC(new Date(t).getUTCFullYear(),0):Date.parse(o.t)))/${YEAR * 1e3};p.textContent=f(x)+'\\u00a0'+o.u+(x<2?'':'s');q.textContent=w(Math.ceil((1-x%1)/o.y*${YEAR}))}};
 tick();window.tick=tick;setInterval(tick,matchMedia('(prefers-reduced-motion:reduce)').matches?1e3:100)}`;
 
 function block(dir) {
@@ -250,10 +268,23 @@ function block(dir) {
 <p class="n up" id="ck-l" role="timer" data-y="${laws.perYear.toFixed(3)}" data-u="${one}">${fr(laws.perYear)}${NB}${one}s par an</p>
 <p>${p.next || 'Prochain texte'} dans <b id="ck-c">…</b>, au rythme moyen de ${laws.span[0]}.</p></div>`);
   }
+  const come = immigration(dir);
+  if (come) parts.push(come);
   parts.push(...ruleClocks(dir));
   const strip = facts(dir);
   if (!parts.length) return strip && `<!--clocks-->${strip}<!--/clocks-->`;
   return `<!--clocks--><div class="ck">\n${parts.join('\n')}\n</div>${strip}<script>${SCRIPT}</script><!--/clocks-->`;
+}
+
+/** People arrived since 1 January, at the pace of the last known year. */
+function immigration(dir) {
+  const m = pace(dir);
+  if (!m) return '';
+  const n = Math.abs(m.value), word = m.entries ? 'arrivée' : 'personne', title = m.entries ? 'Immigration' : m.value < 0 ? 'Départs nets' : 'Solde migratoire';
+  const what = m.entries ? { OCDE: 'Étrangers venus s’installer, d’après l’OCDE.', Eurostat: 'Personnes venues s’installer, citoyens de retour compris, d’après Eurostat.' }[m.from] ?? 'Immigrants admis, d’après Statistique Canada.' : `${m.value < 0 ? 'Départs moins arrivées' : 'Arrivées moins départs'}, estimation de l’ONU.`;
+  return `<div><p class="h">${title} depuis le 1<sup>er</sup> janvier <span>(estimation)</span></p>
+<p class="n nm" role="timer" data-v="0" data-y="${n}" data-t="an" data-u="${word}">${fr(n)}${NB}${word}s par an</p>
+<p>${what} Prochaine dans <b class="nx">…</b>, au rythme de ${m.year} : ${fr(n)} par an.</p></div>`;
 }
 
 /** Rules on products and texts on labour: a counter where they increase steadily, the last known number elsewhere. */
@@ -296,7 +327,8 @@ function note(dir) {
     const other = laws.span.length > 1 ? ` (arrêtés : ${laws.spans.at(-1)})` : '';
     s.push(`${p.one === 'page' ? 'Pages' : 'Textes'} : moyenne annuelle de ${laws.span[0]}${other}, répartie également sur l’année en cours, selon les mêmes comptages que les graphiques.`);
   }
-  const { norms, labour } = rules(dir), more = [];
+  const { norms, labour } = rules(dir), more = [], come = pace(dir);
+  if (come) more.push(`Immigration : chiffre de ${come.year}, réparti également sur l’année en cours.`);
   if (norms?.total && norms.pace >= 1) more.push(`Normes sur les produits : total des notifications depuis 1995, prolongé au rythme moyen des trois dernières années.`);
   if (labour?.pace >= 1) more.push(`Textes sur le travail : dernier relevé, de ${labour.year}, prolongé au rythme de ${labour.from} à ${labour.year}.`);
   if (!debt && !laws) return `<!--clocks--><li><b>Compteurs.</b> ${[...(more.length ? s : []), own, ...more].join(' ')}</li><!--/clocks-->`;
@@ -344,15 +376,15 @@ export function render(dir, html) {
     t = once(t, 'align-items:center;font-size:14px;font-weight:600}', 'align-items:center;gap:18px;font-size:14px;font-weight:600}.lt a{line-height:38px}', dir);
   }
   t = once(t, '</title>', `</title>\n${preview(dir, t)}`, dir);
-  t = once(t, '</style>', `/*clocks*/${CSS}\n${CURRENCY_CSS}/*/clocks*/\n</style>`, dir);
-  t = once(t, '</h1>', `</h1>${block(dir) && '\n'}${block(dir)}`, dir);
+  t = once(t, '</style>', `/*clocks*/${CSS}\n${CURRENCY_CSS}\n${POLITICS_CSS}/*/clocks*/\n</style>`, dir);
+  t = once(t, '</h1>', `</h1>\n<!--clocks-->${timeline(dir)}<script>${POLITICS_SCRIPT}</script><!--/clocks-->${block(dir) && '\n'}${block(dir)}`, dir);
   t = currency(dir, t);
   // The page says that nothing is estimated: that stays true for the charts and the table only.
   t = t.replace(/rien n’est estimé(?! dans)/, 'rien n’est estimé dans les courbes ni dans le tableau');
   const first = t.match(/<li><b>Aucune série officielle homogène[^\n]*<\/li>/);
   if (!first) throw new Error(`${dir}: first note not found`);
   const notes = note(dir).replace('<!--/clocks-->', () => `\n${currencyNote(dir, !!(p.debt || p.values || p.share), t)}<!--/clocks-->`);
-  return once(t, first[0], `${first[0]}\n${notes}${crownNote(dir)}`, dir);
+  return once(t, first[0], `${first[0]}\n<!--clocks--><li>${POLITICS_NOTE}</li><!--/clocks-->\n${notes}${crownNote(dir)}`, dir);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

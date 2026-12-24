@@ -4,7 +4,12 @@ BIH Bosnie-Herzegovine, BRA Bresil, CHL Chili, CHN Chine, COL Colombie, CRI Cost
 GHA Ghana, IND Inde, IDN Indonesie, IRQ Irak, IRN Iran, ISL Islande, KAZ Kazakhstan, KWT Koweit, LAO Laos, LBN Liban, LBY Libye, LIE Liechtenstein,
 LUX Luxembourg, MDG Madagascar, MYS Malaisie, MLI Mali, MAR Maroc, MEX Mexique, MNG Mongolie, MNE Montenegro, NPL Nepal, NER Niger, NGA Nigeria,
 NZL Nouvelle-Zelande, OMN Oman, UGA Ouganda, PAK Pakistan, PAN Panama, PRY Paraguay, PER Perou, PHL Philippines, QAT Qatar, ROU Roumanie, RUS Russie,
-RWA Rwanda, SEN Senegal, TWN Taiwan, THA Thailande, TGO Togo, TUR Turquie, UKR Ukraine, VEN Venezuela, VNM Viet-Nam, YEM Yemen, ZWE Zimbabwe`;
+RWA Rwanda, SEN Senegal, TWN Taiwan, THA Thailande, TGO Togo, TUR Turquie, UKR Ukraine, VEN Venezuela, VNM Viet-Nam, YEM Yemen, ZWE Zimbabwe,
+SVK Slovaquie, SRB Serbie, LVA Lettonie, CYP Chypre, MLT Malte, MDA Moldavie, MKD Macedoine-du-Nord, XKX Kosovo, SMR Saint-Marin, ARM Armenie, AZE Azerbaidjan,
+ECU Equateur, URY Uruguay, GUY Guyana, SUR Suriname, AGO Angola, BEN Benin, BWA Botswana, BFA Burkina-Faso, BDI Burundi, CPV Cap-Vert, CMR Cameroun,
+CAF Centrafrique, TCD Tchad, COM Comores, COG Congo, COD Congo-RDC, CIV Cote-d-Ivoire, DJI Djibouti, GNQ Guinee-equatoriale, ERI Erythree, SWZ Eswatini,
+GAB Gabon, GMB Gambie, GIN Guinee, GNB Guinee-Bissau, KEN Kenya, LSO Lesotho, LBR Liberia, MWI Malawi, MRT Mauritanie, MUS Maurice, MOZ Mozambique,
+NAM Namibie, STP Sao-Tome-et-Principe, SYC Seychelles, SLE Sierra-Leone, SSD Soudan-du-Sud, SDN Soudan, TZA Tanzanie, TUN Tunisie, ZMB Zambie`;
 const AMECO = `AUT Autriche, BEL Belgique, BGR Bulgarie, HRV Croatie, ESP Espagne, EST Estonie, USA Etats-Unis, FIN Finlande, FRA France, GRC Grece,
 HUN Hongrie, IRL Irlande, ITA Italie, JPN Japon, LTU Lituanie, NLD Pays-Bas, POL Pologne, PRT Portugal, GBR Royaume-Uni, SVN Slovenie, SWE Suede,
 CZE Tchequie`;
