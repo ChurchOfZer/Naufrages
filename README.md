@@ -166,6 +166,22 @@ node tools/local/portails.mjs
 - Governors and premiers are in `tools/local/polloc.mjs`, mayors and their pay in `tools/local/villes.mjs`.
 - Nothing is estimated. Missing for lack of a usable public series: Montréal, Calgary, Edmonton, the cities of Germany, Italy, Belgium, Switzerland and Australia, and the other European capitals. French cities stop in 2017.
 
+## English version
+
+`en/` holds the English copy of every page. It is entirely generated: never edit it. The French pages are the source, and one command, run last after any other tool, rewrites the English pages and the Fr/En switch of the French ones:
+
+```
+node tools/en/build.mjs            # add --check to write nothing
+```
+
+The switch is a plain link between the two copies of the same page. All links stay in the language being read, so the choice made on the main page follows the reader.
+
+- `tools/en/phrases.txt`: pairs of sentences, French then English. `#` stands for a number and `<a*>` for a link. If the command lists an untranslated sentence, add its pair there.
+- `tools/en/names.mjs`: countries, places, currencies, parties and people. `tools/en/scripts.mjs`: replacements in `devises.js` and `pdf.js`; the command stops if one is no longer found.
+- Figures are never translated by hand: they come from the French page, with English separators and the currency sign first.
+- The picture for social networks: `node tools/preview.mjs en`, then the command above.
+- The top bar of the site (`barre.js`) is shared with libertarien.net and stays in French.
+
 ## Publishing
 
 The files go as they are to `public_html/Naufrages/` on the server, without `.git`, `.gitattributes`, `tools/` and this README.

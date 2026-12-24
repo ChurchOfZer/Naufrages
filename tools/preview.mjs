@@ -1,6 +1,7 @@
 // Takes the picture that social networks show under a link to the main page: apercu.png, the top of index.html, 1200 x 630.
 //
 //   node tools/preview.mjs && node tools/master.mjs
+//   node tools/preview.mjs en && node tools/en/build.mjs     the English one, en/apercu.png
 //
 // Run it after a change to the title, the introduction or the maps. master.mjs then puts a new address in the page (?v=…),
 // so that networks fetch the new picture instead of their stored copy.
@@ -11,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(ROOT, 'apercu.png');
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', process.argv[2] === 'en' ? 'en' : ''), OUT = path.join(ROOT, 'apercu.png');
 const WIDTH = 1200, HEIGHT = 630;
 const browser = [process.env.BROWSER, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && fs.existsSync(p));
 if (!browser) throw new Error('No Edge or Chrome found: give its path in the BROWSER variable');
