@@ -1,0 +1,3 @@
+import {xls} from './biff.mjs';import fs from 'node:fs';const O=JSON.parse(fs.readFileSync('es.json')),W={'28079':'Madrid','08019':'Barcelone','46250':'Valence'};
+for(const y of[2010,2011,2012,2013,2014,2015,2017,2018,2019,2020])try{for(const c of xls(`es/${y}.xls`))for(let i=0;i<c.length-2;i++){const a=String(c[i]??'').padStart(2,'0'),m=String(c[i+2]??'').padStart(3,'0');const n=W[a+m];if(n&&/^\d+$/.test(a)&&new RegExp(n=='Barcelone'?'^Barcelona$':n=='Valence'?'^Val[eèé]ncia':'^Madrid$','i').test(String(c[i+3]??''))){const v=c.filter(v=>typeof v=='number').at(-1);O[n][y]??=v}}}catch(e){console.log(y,String(e).slice(0,80))}
+fs.writeFileSync('es.json',JSON.stringify(O));for(const n in O)console.log(n,Object.entries(O[n]).map(([y,v])=>y+':'+(v/1e3).toFixed(0)).join(' '));

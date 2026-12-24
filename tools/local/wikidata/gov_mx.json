@@ -1,0 +1,3256 @@
+{
+  "head" : {
+    "vars" : [ "st", "stLabel", "p", "pLabel", "partyLabel", "s", "e" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80914"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5707383"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-12-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tabasco"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Arturo Núñez Jiménez"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80914"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5993210"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-01-28T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-12-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tabasco"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Manuel Gurría Ordóñez"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80914"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q87098259"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-09-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tabasco"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Javier May Rodríguez"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Morena"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1047419"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-10-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "José Guadalupe Osuna Millán"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1961491"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-12-08T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-12-07T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Pablo Salazar Mendiguchía"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "político independiente"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46422"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2355497"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-10-22T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-09-12T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sonora"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Manlio Fabio Beltrones"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79918"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2476512"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Durango"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ismael Hernández Deras"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2536470"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-10-04T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Héctor Terán Terán"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3131104"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-12-08T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-12-07T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Juan Sabines Guerrero"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ratero"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79918"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3183835"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-09-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-09-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Durango"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Jorge Herrera Caldera"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3295300"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1989-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-10-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ernesto Ruffo Appel"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79918"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3577019"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Durango"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ángel Sergio Guerrero Mier"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4714555"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-10-07T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-10-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Alejandro González Alcocer"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5408273"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-10-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eugenio Elorduy Walther"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5645306"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1989-01-05T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Xicoténcatl Leyva Mortera"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80908"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5665275"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-09-16T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-06-13T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Campeche"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Alejandro Moreno Cárdenas"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5819636"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-12-08T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-01-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eduardo Robledo Rincón"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5867703"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-10-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Francisco Vega de Lamadrid"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5927909"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-01-18T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-12-07T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Javier López Moreno"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5942901"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-01-07T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-12-07T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Roberto Albores Guillén"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79918"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5945231"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-09-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-09-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Durango"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "José Rosas Aispuro"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79918"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5945231"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-09-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-09-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Durango"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "José Rosas Aispuro"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5994523"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-04T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-12-07T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Manuel Velasco Coello"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Verde Ecologista de México"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5994523"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-12-08T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-08-29T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Manuel Velasco Coello"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Verde Ecologista de México"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6066916"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-12-08T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-01-04T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Patrocinio González Garrido"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6114542"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-12-08T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rutilio Escandón Cadenas"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido de la Revolución Democrática"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6114542"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-12-08T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rutilio Escandón Cadenas"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Morena"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46508"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6165612"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-09-10T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2027-09-09T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California Sur"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Víctor Manuel Castro Cosío"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Morena"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7105878"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1989-01-06T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1989-10-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Óscar Baylón Chacón"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16144704"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-11-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Jaime Bonilla Valdez"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Republicano"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16144704"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-11-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Jaime Bonilla Valdez"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido del Trabajo"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16144704"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-11-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Jaime Bonilla Valdez"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16217519"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-08-29T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-04T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Willy Ochoa"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60123"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19825895"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-01-04T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-01-18T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiapas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Elmar Setzer Marseille"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79918"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23641607"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-09-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Durango"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Esteban Villegas Villarreal"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido de la Revolución Democrática"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58731"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62717140"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-11-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baja California"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Marina del Pilar"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Morena"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46475"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q190572"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-09-25T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-09-25T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guanajuato"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q190572"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60158"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q597425"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1987-04-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-03-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guerrero"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "José Francisco Ruiz Massieu"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46475"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q920365"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-08-09T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-09-25T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guanajuato"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ramón Martín Huerta"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46475"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2780183"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-09-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-03-29T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guanajuato"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Juan Manuel Oliva Ramírez"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80903"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3064644"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-04-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-03-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Hidalgo"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Miguel Ángel Osorio Chong y Xinping"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80903"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3186285"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-04-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-09-05T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Hidalgo"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Francisco Olvera Ruiz"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80903"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5861486"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-04-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-03-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Hidalgo"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Manuel Ángel Núñez Soto"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46475"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5906263"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-03-29T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-09-25T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guanajuato"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Héctor López Santillana"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46475"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6014819"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-09-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-25T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guanajuato"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Miguel Márquez Márquez"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80903"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7089690"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-09-05T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-09-04T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Hidalgo"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Omar Fayad"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46475"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11686406"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-09-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-09-25T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guanajuato"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Juan Carlos Romero Hicks"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46475"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16221142"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-26T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guanajuato"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Diego Sinhue Rodríguez Vallejo"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80903"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q91133261"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-09-05T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Hidalgo"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Julio Menchaca Salazar"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79861"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106645142"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-10-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2027-09-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Michoacán"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Alfredo Ramírez Bedolla"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46475"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122211915"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guanajuato"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Libia García Muñoz Ledo"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q296741"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-09-16T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-09-16T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estado de México"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q296741"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q525126"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-08-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-07-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Yucatán"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Patricio Patrón Laviada"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1959611"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-09-16T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-09-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estado de México"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eruviel Ávila Villegas"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Verde Ecologista de México"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1959611"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-09-16T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-09-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estado de México"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eruviel Ávila Villegas"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82112"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2029883"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-09-16T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-09-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estado de México"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Arturo Montiel Rojas"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2218688"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-08-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-07-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Yucatán"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Víctor Cervera Pacheco"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60130"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2231856"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-12-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-11-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estado de Veracruz"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Fidel Herrera Beltrán"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2665337"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-08-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-09-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Yucatán"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ivonne Ortega Pacheco"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q655"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3081815"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-10-04T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-10-03T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chihuahua"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Francisco Barrio Terrazas"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4351902"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-12-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-08-25T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aguascalientes"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Felipe González González"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q655"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5927621"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-10-04T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-09-07T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chihuahua"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Javier Corral Jurado"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6002810"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-12-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-09-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aguascalientes"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Martín Orozco Sandoval"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6111256"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-10-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-09-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Yucatán"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rolando Zapata Bello"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6300137"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-08-25T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-11-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aguascalientes"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Juan José León Rubio"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16223183"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-12-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aguascalientes"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "María Teresa Jiménez Esquivel"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q655"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16298068"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-09-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chihuahua"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Maru Campos"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19548254"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-10-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-05-07T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Yucatán"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mauricio Vila Dosal"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82681"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23907068"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-08-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tlaxcala"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Marco Antonio Mena Rodríguez"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2300806"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-02-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-01-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mario Marín Torres"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80252"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2401866"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-12-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sinaloa"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Jesús Aguilar Padilla"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80007"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3049191"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-09-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tamaulipas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Egidio Torre Cantú"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80252"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3293490"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-12-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sinaloa"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mario López Valdez"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3417250"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-02-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-01-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rafael Moreno Valle Rosas"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80007"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3917572"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-12-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tamaulipas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eugenio Hernández Flores"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q66117"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5591665"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-10-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-10-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Morelos"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Graco Luis Ramírez Garrido Abreu"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q66117"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5591665"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-10-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-10-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Morelos"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Graco Luis Ramírez Garrido Abreu"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido de la Revolución Democrática"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5930603"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-12-24T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-01-21T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Jesús Rodríguez Almeida"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5937822"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-02-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-12-13T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "José Antonio Gali Fayad"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6013951"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-08-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-12-13T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Miguel Barbosa Huerta"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido de la Revolución Democrática"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6013951"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-08-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-12-13T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Miguel Barbosa Huerta"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Morena"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80252"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6113350"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-05-02T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sinaloa"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rubén Rocha Moya"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido de la Revolución Democrática"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6813607"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-02-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-01-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Melquiades Morales Flores"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80007"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7820531"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-02-04T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-12-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tamaulipas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tomás Yarrington"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79861"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9095324"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-02-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-02-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Michoacán"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Víctor Manuel Tinoco Rubí"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80007"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16300539"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-10-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-09-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tamaulipas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Francisco Javier García Cabeza de Vaca"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34110"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18217780"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-12-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-11-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estado de Oaxaca"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Alejandro Murat Hinojosa"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79754"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48120279"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-10-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Querétaro"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mauricio Kuri González"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55357013"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-12-14T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-12-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Martha Érika Alonso"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Acción Nacional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60777570"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-01-21T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-07-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guillermo Pacheco Pulido"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80007"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63005450"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tamaulipas"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Américo Villarreal Anaya"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Morena"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115691001"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-12-13T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-12-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ana Lucía Hill Mayoral"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115705512"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-12-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sergio Salomón Céspedes"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido Revolucionario Institucional"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115705512"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-12-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sergio Salomón Céspedes"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Movimiento Ciudadano"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79923"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115705512"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-12-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puebla"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sergio Salomón Céspedes"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Morena"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79754"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q117187933"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1873-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Querétaro"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Francisco Villaseñor"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79754"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q117189853"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1853-11-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Querétaro"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Pánfilo Barasorda"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q79754"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q117189853"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1855-02-28T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Querétaro"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Pánfilo Barasorda"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80252"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135113569"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-08-23T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sinaloa"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Graciela Domínguez Nava"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Partido de la Revolución Democrática"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80252"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135113569"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-08-23T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sinaloa"
+      },
+      "pLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Graciela Domínguez Nava"
+      },
+      "partyLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Morena"
+      }
+    } ]
+  }
+}

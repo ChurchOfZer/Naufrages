@@ -1,0 +1,5565 @@
+{
+  "head" : {
+    "vars" : [ "st", "stLabel", "p", "pLabel", "partyLabel", "s", "e" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48966"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-04-29T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-09-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jean Charest"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48966"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-04-29T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-09-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jean Charest"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q178944"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-10-19T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-05-03T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Greg Selinger"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Democratic Party of Manitoba"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q256249"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2012-09-19T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-04-23T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pauline Marois"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Parti Québécois"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q262682"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-30T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-05-09T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Howard Pawley"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Co-operative Commonwealth Federation (Manitoba Section)"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q364303"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-09-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-05-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jim Prentice"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q364303"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-09-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-05-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jim Prentice"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q364303"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-09-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-05-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jim Prentice"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Alberta"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q364646"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-12-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Don Getty"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Alberta"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q381007"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-11-25T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-10-03T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "René Lévesque"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Parti Québécois"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q381007"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-11-25T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-10-03T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "René Lévesque"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q459603"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-10-07T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-03-23T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alison Redford"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Alberta"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q463038"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-02-08T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-06-26T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Frank Miller"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Ontario"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q568204"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-10-23T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-02-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dalton McGuinty"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q574359"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-03-08T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-04-29T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bernard Landry"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Parti Québécois"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q598964"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-06-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-04-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mike Harris"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Ontario"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q599306"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-04-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-10-22T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ernie Eves"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Ontario"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q650980"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-05-12T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-11-25T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Robert Bourassa"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q650980"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-12-12T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-01-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Robert Bourassa"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q862052"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-03-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-02-08T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bill Davis"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Ontario"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q888208"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-10-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-06-26T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bob Rae"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q888208"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-10-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-06-26T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bob Rae"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q888208"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-10-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-06-26T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bob Rae"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q964801"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-10-03T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-12-12T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pierre-Marc Johnson"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Parti Québécois"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1176105"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-06-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-10-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "David Peterson"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1207881"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1969-07-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1977-11-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Edward Schreyer"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282534"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-12-14T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-10-07T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ed Stelmach"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Alberta"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1378274"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-09-10T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-11-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Peter Lougheed"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Alberta"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1393455"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-09-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-01-29T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jacques Parizeau"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Parti Québécois"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1395297"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-12-14T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-12-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ralph Klein"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Alberta"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1494847"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-05-09T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-10-05T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gary Filmon"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1873388"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-01-29T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-03-08T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lucien Bouchard"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bloc Québécois"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1873388"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-01-29T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-03-08T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lucien Bouchard"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Parti Québécois"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1873388"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-01-29T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-03-08T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lucien Bouchard"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2924976"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-05-03T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-09-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brian Pallister"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2924976"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-05-03T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-09-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brian Pallister"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Manitoba"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3014237"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-01-11T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-09-26T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Daniel Johnson"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3085147"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-10-18T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-04-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "François Legault"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Parti Québécois"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3085147"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-10-18T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-04-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "François Legault"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Coalition Avenir Québec"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3162959"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-30T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jason Kenney"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3162959"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-30T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jason Kenney"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Canadian Alliance"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3162959"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-30T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jason Kenney"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Alberta"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3162959"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-30T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jason Kenney"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "United Conservative Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3372147"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-10-21T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paul St-Pierre Plamondon"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Parti Québécois"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3379654"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-04-23T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-10-18T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Philippe Couillard"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3786221"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-02-11T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-06-06T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kathleen Wynne"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5219439"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Danielle Smith"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Alberta"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5219439"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Danielle Smith"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wildrose Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5219439"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Danielle Smith"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "United Conservative Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5228907"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-03-23T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-09-15T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dave Hancock"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Alberta"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5300478"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-06-29T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Doug Ford"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Ontario"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7279347"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-05-24T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rachel Notley"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114410527"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-04-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-10-21T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Christine Fréchette"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q247524"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-10-28T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-10-05T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gerald Regan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q247524"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-10-28T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-10-05T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gerald Regan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q348742"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-11-27T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-06-12T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pat Binns"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Prince Edward Island"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q348742"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-11-27T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-06-12T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pat Binns"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q365772"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-11-06T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-12-03T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Danny Williams"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q378058"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-02-24T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-06-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rodney MacDonald"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Nova Scotia"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q510174"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1972-01-18T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-03-26T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Frank Moores"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q668542"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-01-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-10-16T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brian Tobin"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q766147"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-06-19T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-10-22T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Darrell Dexter"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2157288"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-06-12T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-02-23T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Robert Ghiz"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2426822"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1989-03-22T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1989-05-05T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tom Rideout"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2832907"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-07-28T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-09-18T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alex Campbell"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2849817"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-05-03T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-17T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Angus MacLean"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Prince Edward Island"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2849817"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-05-03T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-17T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Angus MacLean"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2892989"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-10-16T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-02-13T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Beaton Tulk"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2941844"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-01-25T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-10-09T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Catherine Callbeck"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2941844"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-01-25T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-10-09T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Catherine Callbeck"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Senate Liberal Caucus"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3036107"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-02-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-06-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Donald William Cameron"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Nova Scotia"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3161260"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-17T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1986-05-02T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "James Lee"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Prince Edward Island"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3181141"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-10-05T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-09-12T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "John Buchanan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Nova Scotia"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3181686"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-08-16T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-02-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "John Hamm"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Nova Scotia"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3182436"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-06-11T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-07-18T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "John Savage"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3194750"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-10-09T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-11-27T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Keith Milligan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3194750"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-10-09T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-11-27T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Keith Milligan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3439049"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-02-13T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-11-06T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Roger Grimes"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3439473"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-09-12T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-02-26T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Roger Stuart Bacon"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Nova Scotia"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3453480"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-07-18T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-08-16T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Russell MacLellan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3453480"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-07-18T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-08-16T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Russell MacLellan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3498613"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-10-22T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-02-23T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stephen McNeil"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5318112"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-12-14T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-08-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dwight Ball"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7816723"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-01-24T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-09-26T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tom Marshall"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15280719"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-08-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tim Houston"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Association of Nova Scotia"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15285291"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-02-23T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-08-31T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Iain Rankin"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19561148"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-02-21T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-12-11T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rob Lantz"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Prince Edward Island"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19825046"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-02-23T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-05-09T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wade MacLauchlan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61819600"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-05-09T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-02-21T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dennis King"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Prince Edward Island"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98098468"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-08-19T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-05-09T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Andrew Furey"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49631"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-10-12T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-10-07T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "David Alward"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of New Brunswick"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2007"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q328974"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-12-10T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-10-16T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Northwest Territories"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Joe Handley"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q345859"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-11-30T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-06-10T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dennis Fentie"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q345859"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-11-30T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-06-10T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dennis Fentie"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q368427"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-10-03T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-10-12T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Shawn Graham"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick Liberal Association"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q817845"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-09-18T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-05-03T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bennett Campbell"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q817845"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-09-18T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-05-03T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bennett Campbell"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q935239"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-03-23T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-05-28T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Willard Phelps"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon Progressive Conservative Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1531264"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-11-11T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1987-10-26T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Richard Hatfield"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of New Brunswick"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1841565"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-12-03T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-01-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sandy Silver"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2898254"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-06-21T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-10-03T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bernard Lord"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of New Brunswick"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2905723"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-11-09T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-11-02T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Blaine Higgs"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of New Brunswick"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2007"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2907758"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-10-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-10-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Northwest Territories"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bob McLeod"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "independent politician"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2924893"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-10-07T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-11-09T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brian Gallant"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick Liberal Association"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2935085"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Camille Thériault"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick Liberal Association"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2964833"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-12-14T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-03-23T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chris Pearson"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon Progressive Conservative Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2964833"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-11-20T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-03-22T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chris Pearson"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon Progressive Conservative Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3016474"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-06-11T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2016-12-03T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Darrell Pasloski"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3082718"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1987-10-27T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-10-13T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Frank McKenna"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick Liberal Association"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3182225"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-11-07T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-10-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "John Ostashek"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3185548"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-10-14T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-05-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ray Frenette"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3185548"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1997-10-14T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-05-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ray Frenette"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick Liberal Association"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3368534"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-05-06T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-11-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pat Duncan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3387961"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-10-19T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-05-06T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Piers McDonald"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3531858"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-05-29T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-11-06T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tony Penikett"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2007"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13522654"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-01-17T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-12-10T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Northwest Territories"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stephen Kakfwi"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18607336"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mike Pemberton"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2007"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22277389"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-10-24T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-12-08T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Northwest Territories"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Caroline Cochrane"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "independent politician"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2007"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23761322"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-12-08T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Northwest Territories"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "R. J. Simpson"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27805365"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-01-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ranj Pillai"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63286118"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-12-12T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bloyce Thompson"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Prince Edward Island"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113509940"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-11-02T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Susan Holt"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick Liberal Association"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124524"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-03-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1989-03-22T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brian Peckford"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360860"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-12-22T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1986-08-06T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bill Bennett"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia Social Credit Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q365213"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-10-05T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-10-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gary Doer"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Democratic Party of Manitoba"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1989"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q436942"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-05-08T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-11-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grant Devine"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Saskatchewan"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1989"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q437816"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-11-21T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-02-02T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brad Wall"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q460064"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-03-14T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-18T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Christy Clark"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2023"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q466891"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-11-19T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-11-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nunavut"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eva Aariak"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q603676"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q505480"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-06-30T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-08-04T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "District of Keewatin"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "John Harvard"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q603676"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q522725"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1987-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "District of Keewatin"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pearl McGonigal"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q529221"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-04-02T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-11-05T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rita Johnston"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia Social Credit Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q603676"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q576345"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "District of Keewatin"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "W. Yvon Dumont"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q627888"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-06-05T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-03-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gordon Campbell"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1989"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q646963"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-02-08T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2007-11-21T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lorne Calvert"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q703963"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1977-11-24T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-17T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sterling Lyon"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q603676"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q717926"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-08-04T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-06-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "District of Keewatin"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Philip S. Lee"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q730975"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1986-08-06T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-04-02T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bill Vander Zalm"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia Social Credit Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q732693"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1972-09-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-12-22T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dave Barrett"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q732693"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1972-09-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-12-22T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dave Barrett"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1989"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q796202"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-06-30T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-05-08T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Allan Blakeney"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1989"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q938987"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-11-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-02-08T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Roy Romanow"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1159124"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-08-25T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-02-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dan Miller"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1396012"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-12-03T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-01-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kathy Dunderdale"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2023"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1396220"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-04-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-11-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nunavut"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paul Okalik"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q603676"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1441625"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1977-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "District of Keewatin"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Francis Lawrence Jobin"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba Liberal Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q603676"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1507667"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1987-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "District of Keewatin"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "George Johnson"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1530725"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-02-22T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-08-25T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Glen Clark"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q603676"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1753292"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1977-01-01T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "District of Keewatin"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "William John McKeag"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1927699"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-11-05T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-02-22T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mike Harcourt"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1927699"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-11-05T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-02-22T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mike Harcourt"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Electors' Action Movement"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q603676"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2076660"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-03-02T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-06-30T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "District of Keewatin"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Peter M. Liba"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2474314"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-02-24T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2001-06-05T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ujjal Dosanjh"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q603676"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2850184"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "District of Keewatin"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Anita Neville"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5233252"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-11-18T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "David Eby"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5694126"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-11-02T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-10-18T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Heather Stefanson"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Manitoba"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6239861"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-07-18T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-11-18T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "John Horgan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia New Democratic Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6386656"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-09-01T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-11-02T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kelvin Goertzen"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Manitoba"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2023"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7177253"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-11-15T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-11-21T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nunavut"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Peter Taptuna"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "consensus government in Canada"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1989"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7436891"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-02-02T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Scott Moe"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan Party"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7958591"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-10-18T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wab Kinew"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Democratic Party of Manitoba"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2023"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16151930"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2017-11-21T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-06-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nunavut"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paul Quassa"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "independent politician"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2023"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16211583"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-06-14T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-11-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nunavut"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Joe Savikataaq"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "independent politician"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17004109"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2014-09-26T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-12-14T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paul Davis"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Progressive Conservative Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q603676"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20090703"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2015-06-19T00:00:00Z"
+      },
+      "e" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-10-24T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "District of Keewatin"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Janice Filmon"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q100871151"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-11-20T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lorne Doerkson"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106462743"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-05-09T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "John Hogan"
+      },
+      "partyLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberal Party of Newfoundland and Labrador"
+      }
+    }, {
+      "st" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2023"
+      },
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109265500"
+      },
+      "s" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-11-19T00:00:00Z"
+      },
+      "stLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nunavut"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "P.J. Akeeagok"
+      }
+    } ]
+  }
+}

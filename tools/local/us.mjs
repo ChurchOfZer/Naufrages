@@ -1,0 +1,11 @@
+import fs from 'node:fs';import {execFileSync as X} from 'node:child_process';
+const rd=(z,f)=>X('unzip',['-p',z,f],{maxBuffer:1<<30}).toString('latin1');const names=z=>X('unzip',['-Z1',z]).toString().split(/\r?\n/);
+const CIT={'33 NEW YORK CITY':'New-York','05 LOS ANGELES CITY':'Los-Angeles','14 CHICAGO CITY':'Chicago','44 HOUSTON CITY':'Houston','03 PHOENIX CITY':'Phoenix','39 PHILADELPHIA CITY':'Philadelphie','44 SAN ANTONIO CITY':'San-Antonio','05 SAN DIEGO CITY':'San-Diego','44 DALLAS CITY':'Dallas','44 FORT WORTH CITY':'Fort-Worth','44 FT WORTH CITY':'Fort-Worth','09 WASHINGTON CITY':'DC','09 DISTRICT OF COLUMBIA':'DC','09 WASHINGTON DC':'DC'};
+const csv=l=>{const o=[];let c='',q=0;for(const ch of l){if(ch=='"')q^=1;else if(ch==','&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o};
+const out={};const put=(k,y,o)=>{((out[k]??={})[y]=o)};const seen={};
+for(let y=1974;y<=2012;y++){const t=String(y).slice(2);const a=rd('us/indfin.zip',`IndFin${t}a.Txt`).split(/\r?\n/),c=rd('us/indfin.zip',`IndFin${t}c.Txt`).split(/\r?\n/);const h=csv(a[0]),hc=csv(c[0]);const dbt={};const want={};
+ for(const l of a.slice(1)){const m=l.match(/^\d+,[^,]*,\d+,"?(\d{9})"?,/);if(!m)continue;const id=m[1];if(id[2]!='0'&&id[2]!='2')continue;let key;if(id[2]=='0')key='S'+id.slice(0,2);else{const nm=csv(l)[h.indexOf('Name')].trim();key=CIT[id.slice(0,2)+' '+nm];if(!key&&id.startsWith('09'))key='DC';if(!key)continue}want[id]=[key,csv(l)]}
+ for(const l of c.slice(1)){const m=l.match(/^\d+,\d+,"?(\d{9})"?,/);if(m&&want[m[1]])dbt[m[1]]=csv(l)}
+ for(const id in want){const [k,r]=want[id];const g=n=>{const i=h.indexOf(n);if(i<0)throw n;return +r[i]};if(!+r[h.indexOf('Total Expenditure')])continue;const d=dbt[id];put(k,y,{tax:g('Total Taxes'),prop:g('Property Tax'),sales:g('Tot Sales & Gr Rec Tax'),inc:g('Total Income Taxes'),exp:g('Total Expenditure'),wage:g('Total Salaries & Wages'),pop:g('Population'),debt:d?+d[hc.indexOf('Total Debt Outstanding')]:null,int:g('Total Interest on Debt'),igr:g('Total IG Revenue')});seen[k]=id}}
+fs.writeFileSync('us_a.json',JSON.stringify({out,seen}));
+console.log(Object.keys(out).length);for(const k of ['S05','S14','S44','New-York','Chicago','Fort-Worth','DC'])console.log(k,seen[k],Object.keys(out[k]||{}).length,[1974,1985,2000,2012].map(y=>y+':'+JSON.stringify(out[k]?.[y])).join('\n   '));

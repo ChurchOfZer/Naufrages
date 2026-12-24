@@ -1,0 +1,4 @@
+// Commutateur Monde / Amérique du Nord / Villes, commun aux trois pages d'entrée.
+export const SWITCH_CSS = `.sw{display:inline-flex;flex-wrap:wrap;margin:22px 0 0;border:1px solid var(--mut);border-radius:4px;overflow:hidden}.sw a{display:flex;align-items:center;min-height:44px;padding:0 18px;font-size:16px;font-weight:600;text-decoration:none}.sw a+a{border-left:1px solid var(--mut)}.sw a:hover{color:var(--red)}.sw a[aria-current]{background:var(--ink);color:var(--bg)}.sw a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}@media(max-width:420px){.sw{display:flex}.sw a{padding:0 11px;font-size:15px;flex:auto;justify-content:center;white-space:nowrap}}`;
+const L = [['', 'Monde'], ['Amerique-du-Nord/', 'Amérique du Nord'], ['Villes/', 'Villes']];
+export const switcher = (cur, up) => `<nav class="sw" aria-label="Choisir la page">${L.map(([d, n]) => `<a href="${up + d || './'}"${d === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;

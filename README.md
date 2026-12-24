@@ -151,6 +151,21 @@ A crown marks the countries that are not democracies: the "electoral autocracies
 
 Nothing is stored on the server: `pdf.js` loads the page in a hidden frame, stops its counters at the moment of the click, and turns text and charts into a vector PDF in the currency, unit and year shown on screen. The ZIP file holds one PDF per page and four summary tables, in the order and currency chosen on the master page. This needs a web server: it does not work on pages opened from the disk.
 
+## North America and Cities
+
+Two separate sets of simpler pages, reached by the switch at the top of the master page: `Amerique-du-Nord/` (US states, Canadian provinces and territories, Mexican states) and `Villes/` (34 cities, by country). They are never mixed with the countries.
+
+```
+node tools/local/gen.mjs
+node tools/local/villes.mjs
+node tools/master.mjs
+node tools/local/portails.mjs
+```
+
+- The data are in `tools/local/*.json`. The scripts that fetched them are kept beside, for reference: they expect a working folder with the raw files.
+- Governors and premiers are in `tools/local/polloc.mjs`, mayors and their pay in `tools/local/villes.mjs`.
+- Nothing is estimated. Missing for lack of a usable public series: Montréal, Calgary, Edmonton, the cities of Germany, Italy, Belgium, Switzerland and Australia, and the other European capitals. French cities stop in 2017.
+
 ## Publishing
 
 The files go as they are to `public_html/Naufrages/` on the server, without `.git`, `.gitattributes`, `tools/` and this README.

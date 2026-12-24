@@ -347,7 +347,7 @@
       top(doc, link);
       // Flag, name, crown
       const flag = $('.pays img'), kind = $('.pays .re');
-      let x = L + doc.image(...await picture(flag), L, 42, 16) + 8;
+      let x = flag ? L + doc.image(...await picture(flag), L, 42, 16) + 8 : L;
       x += doc.text(x, 54, name, 'b', 11) + 12;
       if (kind) { doc.crown(x, 44.500, 13); doc.text(x + 18, 54, plain(kind), 'r', 8.5, MUT); }
       // Headline
@@ -401,12 +401,13 @@
       // Figures below the counters
       const cells = [...d.querySelectorAll('.fx > div')];
       if (cells.length) {
-        const gap = 14, cw = (WIDE - gap * (cells.length - 1)) / cells.length;
+        // Up to five side by side; more go on a second row.
+        const across = cells.length > 5 ? 4 : cells.length, gap = 14, cw = (WIDE - gap * (across - 1)) / across;
         doc.line(L, doc.y, R, doc.y, GRID, 0.6);
-        const start = doc.y + 13;
-        let low = start;
+        let start = doc.y + 13, low = start;
         cells.forEach((c, i) => {
-          const [h, v, t] = c.children, x = L + i * (cw + gap);
+          if (i && i % across === 0) start = low + 6;
+          const [h, v, t] = c.children, x = L + (i % across) * (cw + gap);
           let y = doc.put(doc.wrap([{ s: plain(h), f: 'b', color: INK }], cw, 7.5), x, start, 7.5, 10);
           doc.text(x, y + 6, plain(v), 's', 13);
           low = Math.max(low, doc.put(doc.wrap(rich(t), cw, 7), x, y + 17, 7, 9.5));
@@ -470,7 +471,7 @@
         y += 4;
       }
       footers(doc, `Naufrages : ${name}. Page et compteurs du ${when.full}.`, link);
-      return { name: `naufrages-${w.DV.dir.toLowerCase()}-${when.file}.pdf`, data: await doc.bytes(`Naufrages : ${name}, 1974–2025`, `Compteurs relevés le ${when.full}`, new Date(t)) };
+      return { name: `naufrages-${w.DV.dir.split("/").pop().toLowerCase()}-${when.file}.pdf`, data: await doc.bytes(`Naufrages : ${name}, 1974–2025`, `Compteurs relevés le ${when.full}`, new Date(t)) };
     } finally { f.remove(); }
   }
 

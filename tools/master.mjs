@@ -15,6 +15,7 @@ import { HERITAGE_EDITION } from './rules.mjs';
 import { indicators } from './panels.mjs';
 import { COLOURS, STRIP_CSS, TONE_CSS, share as reign, strip, years as reigned } from './politics.mjs';
 import { SOCIETY } from './social.mjs';
+import { SWITCH_CSS, switcher } from './local/commutateur.mjs';
 import { CROWNED, NOT_RATED, SOURCE, YEAR as REGIME_YEAR, crown, regime } from './regimes.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -251,6 +252,7 @@ header p{max-width:62ch;margin:18px 0 0;font-size:18px;text-wrap:pretty}
 .n{font-size:14px;color:var(--mut);max-width:88ch;margin:26px 0 0;text-wrap:pretty}
 .v{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--mut)}.v label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--ink);font-weight:600}
 ${BUTTON_CSS}
+${SWITCH_CSS}
 .t{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:14px;font-weight:600}.t label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}#pdf{margin-left:auto}
 .e{margin:8px 0 0;font-size:14px;color:var(--mut);max-width:88ch;text-wrap:pretty}.e:empty{display:none}
 select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;max-width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:4px}
@@ -283,6 +285,7 @@ a:focus-visible{outline:none}.lt:focus-visible,select:focus-visible,h2 a:focus-v
 </style></head><body>${topBar('')}<main>
 <header><a class="lt" href="https://www.libertarien.net/">Libertarien.net</a><h1>NAUFRAGES</h1>
 <p class="s">La magie de la démocratie</p>
+${switcher('', '')}
 <p>${some} pays et le Québec, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure.</p></header>
 <div class="m">${map('world', 'Carte du monde. Les mêmes liens sont dans la liste qui suit.')}
 ${map('europe', 'Carte de l’Europe. Les mêmes liens sont dans la liste qui suit.')}<span class="tip" aria-hidden="true"></span></div>

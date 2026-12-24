@@ -1,0 +1,5 @@
+import fs from 'node:fs';import {execFileSync as X} from 'node:child_process';
+const rd=(z,f)=>X('unzip',['-p',z,f],{maxBuffer:1<<30}).toString('utf8');const csv=l=>{const o=[];let c='',q=0;for(const ch of l){if(ch=='"')q^=1;else if(ch==','&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o};
+const R={};const keep=/^(Total de egresos|Total de ingresos|Impuestos|Servicios personales|Deuda p|Participaciones federales|Aportaciones federales|Financiamiento|Disponibilidad|Transferencias|Predial|Derechos|Inversi)/;const seen={};
+for(let y=1989;y<=2023;y++)for(const l of rd('mx/est.zip',`conjunto_de_datos/efipem_estatal_anual_tr_cifra_${y}.csv`).split(/\r?\n/).slice(1)){const r=csv(l);if(!/Tema|Cap/.test(r[5])||!keep.test(r[6]))continue;(((R[r[3]]??={})[y]??={})[r[4][0]+':'+r[6].slice(0,40)]=+r[7]);seen[r[4]+':'+r[6]]=(seen[r[4]+':'+r[6]]||0)+1}
+fs.writeFileSync('mx.json',JSON.stringify(R));console.log(seen);console.log(Object.keys(R).length,JSON.stringify(R['14'][1989]),JSON.stringify(R['14'][2023]));

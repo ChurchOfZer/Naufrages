@@ -1,0 +1,4 @@
+import fs from 'node:fs';
+const N='Aguascalientes|Baja California|Baja California Sur|Campeche|Coahuila|Colima|Chiapas|Chihuahua|Ciudad de|Durango|Guanajuato|Guerrero|Hidalgo|Jalisco|M.xico|Michoac|Morelos|Nayarit|Nuevo|Oaxaca|Puebla|Quer|Quintana|San Luis|Sinaloa|Sonora|Tabasco|Tamaulipas|Tlaxcala|Veracruz|Yucat|Zacatecas'.split('|');
+for(const [f,y0,n] of [['17',2008,10],['24',2012,13]]){const L=fs.readFileSync(`crime/mxt${f}.txt`,'latin1').split(/\r?\n/);let bad=0,seen={};
+ L.forEach((l,i)=>{const m=l.match(/^\s*((?:Estado de )?[A-ZÁ][^\d]*?)\s{2,}(\d[\d \t.,p\/]*)$/);if(!m)return;const k=N.filter(q=>new RegExp('^'+q).test(m[1])).sort((a,b)=>b.length-a.length)[0];if(!k)return;const v=m[2].trim().split(/\s{2,}/);if(seen[k])return;seen[k]=1;if(v.length!=n){bad++;console.log(f,i+1,m[1],v.length,JSON.stringify(v))}});console.log(f,'lus',Object.keys(seen).length,'incomplets',bad)}

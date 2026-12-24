@@ -1,0 +1,6 @@
+import fs from 'node:fs';import {spawn} from 'node:child_process';import rl from 'node:readline';
+const csv=l=>l.replace(/^\uFEFF/,'').slice(1).replace(/"\r?$/,'').split('","');const R={};
+async function T(z,t,pre,f){const p=spawn('unzip',['-p',z,t]);let h;for await(const l of rl.createInterface({input:p.stdout})){if(h&&!pre(l))continue;const r=csv(l);if(!h){h=r;continue}const o={};h.forEach((k,i)=>o[k]=r[i]);f(o)}}
+await Promise.all([T('crime/ca177.zip','35100177.csv',l=>/Rate per 100,000/.test(l)&&/Total violent Criminal|Total property crime|Total, all violations|"Homicide \[110\]|Total theft|Total robbery/i.test(l),o=>{const v=o.Violations;const k=/^Total violent/.test(v)?'viol':/^Total property crime/.test(v)?'prop':/^Homicide \[110\]/.test(v)?'hom':null;if(k&&o.VALUE!=='')((R[o.GEO]??={})[k]??={})[o.REF_DATE]=+o.VALUE}),
+T('crime/ca068.zip','35100068.csv',()=>1,o=>{if(/Homicide rate|rate per/i.test(o.Homicides)&&!/change/i.test(o.Homicides)&&o.VALUE!=='')((R['H:'+o.GEO]??={}).hom??={})[o.REF_DATE]=+o.VALUE})]);
+fs.writeFileSync('ca_crime.json',JSON.stringify(R));for(const g of Object.keys(R).filter(g=>/^(Ontario|H:Ontario|Toronto|Montr|Vancouver|Calgary|Ottawa|Edmonton|Nunavut)/.test(g)))console.log(g,Object.entries(R[g]).map(([k,v])=>{const y=Object.keys(v);return k+' '+y[0]+'-'+y.at(-1)+' '+v[y.at(-1)]}).join(' | '));

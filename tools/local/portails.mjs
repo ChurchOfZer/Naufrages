@@ -1,0 +1,74 @@
+// Écrit Amerique-du-Nord/index.html et Villes/index.html, à partir de resume.json et resume-villes.json.
+//   node tools/local/gen.mjs && node tools/local/villes.mjs && node tools/master.mjs && node tools/local/portails.mjs
+import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';
+import{POLITICS,strip,share}from'../politics.mjs';import{topBar,flag}from'../currency.mjs';import{switcher}from'./commutateur.mjs';
+const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.join(HERE,'../..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),NB='\u00a0';
+const home=rd('index.html'),STYLE=home.match(/<style>([\s\S]*?)<\/style>/)[1],OG=home.match(/<meta property="og:image"[\s\S]*?summary_large_image">/)?.[0]??'';
+const num=s=>{const m=s.replace(/[\s\u00a0\u202f]/g,'').match(/-?\d+(,\d+)?/);return m?+m[0].replace(',','.'):null};
+const norm=t=>t.replace(/ (de l’État|du District|de la province|du territoire|de la ville|du Québec)$/,'').replace(/^Dette de l’État et.*/,'Dette').replace(/^Avec les collectivités$/,'Dette avec les collectivités');
+const x1=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:v>=9.95?0:1,maximumFractionDigits:v>=9.95?0:1});
+const pts=a=>a.map((v,i)=>v==null?null:[1974.5+i,v]).filter(Boolean),last=a=>a.at(-1);
+function build({dir,title,h,lede,note,groups,items,verb}){
+ for(const c of items)if(c.pol)POLITICS[c.gov]={gouvernement:c.pol};
+ const curves=items.flatMap(c=>[c.main,c.gdp].filter(Boolean).flatMap(q=>pts(q[1]).map(p=>p[1]))),FLOOR=.22,lo=Math.log2(Math.max(FLOOR,Math.min(...curves))),hi=Math.log2(Math.max(...curves))+.15,W=510,H=150;
+ const x=t=>((t-1974)/52*W).toFixed(1),y=v=>(H-(Math.log2(v)-lo)/(hi-lo)*H).toFixed(1);
+ const line=a=>{let o='',p=null;a.forEach((v,i)=>{if(v==null)return;o+=(p!=null&&i-p<=1?'L':'M')+x(1974.5+i)+' '+y(v);p=i});return o};
+ const ticks=[];for(let e=Math.ceil(lo);e<=hi;e++)if(e)ticks.push(`M0 ${y(2**e)}H${W}`);
+ const CL=q=>/^PIB/.test(q[0])?'pib':/^Dette/.test(q[0])?'dette':/^Dépenses/.test(q[0])?'depenses':'impots',NAME=q=>q[0]=='PIB'?'Économie (PIB)':q[0];
+ const sorts=new Map;
+ const cell=c=>{const cu=[c.main,c.gdp].filter(Boolean),d={m:last(pts(c.main[1]))[1]};sorts.set('m','Hausse depuis la première année');
+  for(const[t,v,w]of c.cards){const n=norm(t),k='c'+n.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase();if(/par (jour|mois)/.test(w)||/brut par mois/.test(w))continue;const q=num(v);if(q!=null){d[k]=q;sorts.set(k,n)}}
+  return`<li class="c" data-g="${c.g}"${Object.entries(d).map(([k,v])=>` data-${k}="${v}"`).join('')}><h2><a href="${c.href}"><span>${c.name}</span></a></h2><span class="y">depuis ${c.base}</span>
+<svg viewBox="0 0 ${W} ${H+15}" preserveAspectRatio="none" aria-hidden="true"><use href="#gr"/>${[...cu].reverse().map(q=>`<path class="${CL(q)}" d="${line(q[1])}"/>`).join('')}${c.gov?strip(c.gov,t=>+x(t),H+6,9):''}</svg>
+<ul class="k">${cu.map(q=>{const l=last(pts(q[1]));return`<li><i class="${CL(q)}"></i><span>${NAME(q)}${l[0]<2023?` (${Math.floor(l[0])})`:''}</span><b>×${NB}${l[1]<.95?l[1].toLocaleString('fr-FR',{maximumFractionDigits:2}):x1(l[1])}</b></li>`}).join('')}${c.gov?`<li class="po"><i></i><span>Au pouvoir : ${share(c.gov)}</span></li>`:''}${c.cards.map(([t,v,w],i)=>`<li${i?'':' class="q"'}><i></i><span>${t=='Avec les collectivités'?'Dette avec les collectivités':t}${/par (jour|mois)/.test(w)?', '+w.match(/par (jour|mois)/)[0]:''}${w.match(/personnes tuées/)?', nombre':/^du PIB/.test(w)?', % du PIB':''}</span><b>${v}</b></li>`).join('')}</ul></li>`};
+ const body=groups.map(g=>{const L=items.filter(c=>c.g==g.k).sort((a,b)=>a.name.localeCompare(b.name,'fr'));return`<section><h2 class="pg" id="${g.k}">${flag(g.flag,22,'../')}<span>${g.name}</span><small>${g.count(L.length)}</small></h2>\n<ul class="l">\n${L.map(cell).join('\n')}\n</ul></section>`}).join('\n');
+ const html=`<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${lede}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NAUFRAGES : ${h}">
+<meta property="og:description" content="${lede}">
+<meta property="og:url" content="https://www.libertarien.net/Naufrages/${dir}/">
+${OG}
+<link rel="canonical" href="https://www.libertarien.net/Naufrages/${dir}/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+<style>${STYLE}
+.c{grid-row:span 3}.fpp,.fpq{fill:var(--grid)}.pg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:44px 0 0;font-size:30px}.pg img{margin:0}.pg small{font:14px Inter,sans-serif;color:var(--mut)}.pg+.l{margin-top:16px}.j{display:flex;flex-wrap:wrap;gap:4px 18px;margin:18px 0 0;font-weight:600}.j a{min-height:32px;display:flex;align-items:center}
+</style></head><body>${topBar('../')}<main>
+<header><a class="lt" href="https://www.libertarien.net/">Libertarien.net</a><h1>NAUFRAGES</h1>
+<p class="s">${h}</p>
+${switcher(dir+'/','../')}
+<p>${lede}</p></header>
+<p class="n">Chaque courbe part de 1 l’année indiquée, hors inflation. L’échelle est la même pour toute la page : chaque ligne horizontale marque un doublement. ${note}</p>
+<p class="n le"><b>Ligne sous chaque graphique : couleur politique ${verb}</b>${[['pg','gauche'],['pc','centre'],['pd','droite'],['pn','sans parti'],['grid','sans majorité, ou non trouvé']].map(([k,n])=>`<span><i style="background:var(--${k})"></i>${n}</span>`).join('')}</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="gr"><path class="g" d="${ticks.join('')}"/><path class="o" d="M0 ${y(1)}H${W}"/></g></defs></svg>
+<nav class="j" aria-label="Aller à un pays">${groups.map(g=>`<a href="#${g.k}">${g.name}</a>`).join('')}</nav>
+<div class="t"><label for="ks">Trier par <select id="ks"><option value="">Nom</option>@@SORTS</select></label><button class="b" id="di" type="button" title="Inverser l’ordre">↓ De A à Z</button></div>
+${body}
+</main><script>
+{const s=document.getElementById('ks'),b=document.getElementById('di'),U=[...document.querySelectorAll('.l')].map(u=>[u,[...u.children]]);let up=false;
+const apply=()=>{const k=s.value;b.textContent=(up?'↑ ':'↓ ')+(k?(up?'Du plus petit au plus grand':'Du plus grand au plus petit'):up?'De Z à A':'De A à Z');
+for(const[u,li]of U){u.className=k?'l s':'l';const v=e=>e.dataset[k]==null?null:+e.dataset[k];for(const e of li)e.classList.toggle('x',!!k&&v(e)==null);const a=li.filter(e=>!e.classList.contains('x'));if(k)a.sort((p,q)=>(v(q)-v(p))*(up?-1:1));else if(up)a.reverse();u.append(...a,...li.filter(e=>e.classList.contains('x')))}};
+s.onchange=apply;b.onclick=()=>{up=!up;apply()};if(s.value)apply()}
+</script></body></html>
+`.replace('@@SORTS',[...sorts].map(([k,n])=>`<option value="${k}">${n}</option>`).join(''));
+ if(/NaN|undefined|@@/.test(html))throw Error(dir+' : '+html.match(/.{60}(NaN|undefined|@@).{40}/)?.[0]);
+ fs.writeFileSync(path.join(ROOT,dir,'index.html'),html);console.log(dir,items.length,'pages',html.length,'signes ; tris :',[...sorts.values()].join(', '))}
+
+const R=JSON.parse(fs.readFileSync(path.join(HERE,'resume.json'),'utf8')).map(c=>({...c,g:c.k,href:c.dir+'/'}));
+// Le Québec a déjà sa page complète
+{const h=rd('Quebec/index.html'),a=h.lastIndexOf('<script>',h.indexOf('const Y='))+9,z=h.indexOf('const $=',a),{I,P,D}=new Function('window','document',h.slice(a,z)+';return{I,P,D}')({},{getElementById:()=>({})}),nul=v=>v==null||!Number.isFinite(v)?null:v,find=re=>I.find(q=>re.test(q[0])).map((v,i)=>i==1?v.map(nul):v);
+ const s=P.find(p=>p.id=='dette').s[0][1],i=s.findLastIndex(v=>v!=null);const m=find(/^Dette du Qu/),b=1974+m[1].findIndex(v=>v!=null);
+ R.push({name:'Québec',g:'CA',href:'../Quebec/',base:b,main:m,gdp:find(/^PIB/),gov:'Quebec',cards:[['Dette',`${(s[i]/D.pib[i]*100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} %`,`du PIB, ${1974+i}`]]})}
+build({dir:'Amerique-du-Nord',title:'NAUFRAGES : États, provinces et territoires d’Amérique du Nord',h:'Amérique du Nord',verb:'du gouverneur ou du premier ministre',items:R,
+ lede:'Les États des États-Unis et du Mexique, les provinces et territoires du Canada : dette, impôts, dépenses, taxes locales, agents publics, obligations écrites dans les lois et règlements, criminalité et salaire des élus.',
+ note:'Les chiffres viennent des instituts officiels de chaque pays et ne se comparent pas d’un pays à l’autre. Ce qui manque n’a pas été trouvé dans une source publique ; rien n’est estimé. Le Québec a une page complète, avec les autres pays.',
+ groups:[{k:'US',name:'États-Unis',flag:'Etats-Unis',count:n=>'50 États et le district de Columbia'},{k:'CA',name:'Canada',flag:'Canada',count:n=>'10 provinces et 3 territoires'},{k:'MX',name:'Mexique',flag:'Mexique',count:n=>'31 États et la ville de Mexico'}]});
+const V=JSON.parse(fs.readFileSync(path.join(HERE,'resume-villes.json'),'utf8')).map(c=>({...c,g:c.k,href:c.dir+'/'}));
+const F={US:'Etats-Unis',CA:'Canada',BR:'Bresil',FR:'France',UK:'Royaume-Uni',ES:'Espagne',SE:'Suede',NO:'Norvege',CZ:'Tchequie',NL:'Pays-Bas'};
+build({dir:'Villes',title:'NAUFRAGES : grandes villes et capitales',h:'Villes',verb:'du maire ou du conseil',items:V,
+ lede:`${({34:'Trente-quatre'})[V.length]??V.length} grandes villes et capitales, regroupées par pays : dette municipale, impôts et taxes de la ville, dépenses, criminalité et salaire du maire, année par année.`,
+ note:'La période varie avec ce que chaque pays publie. Rien n’est estimé. Manquent encore, faute de série publique trouvée : Montréal, Calgary, Edmonton et les villes d’Allemagne, d’Italie, de Belgique, de Suisse et d’Australie, ainsi que les autres capitales européennes.',
+ groups:Object.keys(F).map(k=>({k,name:V.find(c=>c.k==k).pays,flag:F[k],count:n=>`${n} ville${n>1?'s':''}`}))});

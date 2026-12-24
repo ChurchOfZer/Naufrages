@@ -330,8 +330,8 @@ chambre: 1974 D droite 54 %; 1975.72 D droite 53 %; 1979.22 D droite 56 %; 1983.
 senat: 1974 -
 
 [France]
-gouvernement: 1974 D Messmer (G); 1974.41 D Chirac (G); 1976.63 D Barre (sans parti); 1981.39 G Mauroy (PS); 1984.54 G Fabius (PS); 1986.22 D Chirac (RPR); 1988.36 G Rocard (PS); 1991.37 G Cresson (PS); 1992.25 G Bérégovoy (PS); 1993.24 D Balladur (RPR); 1995.38 D Juppé (RPR); 1997.42 G Jospin (PS); 2002.35 D Raffarin (RPR); 2002.46 D Raffarin (UMP); 2005.42 D Villepin (UMP); 2007.38 D Fillon (UMP); 2012.37 G Ayrault (PS); 2014.25 G Valls (PS); 2016.93 G Cazeneuve (PS); 2017.45 D Philippe (UMP); 2020.51 D Castex (REM); 2022.39 D Borne (REM); 2024.05 D Attal (Renaissance); 2024.7 D Barnier (LR); 2024.95 D Bayrou (MoDem); 2025.7 D Lecornu (Renaissance)
-chambre: 1974 D droite 63 %; 1978.22 D droite 58 %; 1981.47 G gauche 69 %; 1986.21 D droite 56 %; 1988.45 G gauche 53 %; 1993.24 D droite 84 %; 1997.42 G gauche 55 %; 2002.46 D droite 69 %; 2007.46 D droite 61 %; 2012.46 G gauche 60 %; 2017.46 D droite 87 %; 2022.47 D droite 73 %; 2024.55 D aucune majorité seule, gauche 1er groupe
+gouvernement: 1974 D Messmer (G); 1974.41 D Chirac (G); 1976.63 D Barre (sans parti); 1981.39 G Mauroy (PS); 1984.54 G Fabius (PS); 1986.22 D Chirac (RPR); 1988.36 G Rocard (PS); 1991.37 G Cresson (PS); 1992.25 G Bérégovoy (PS); 1993.24 D Balladur (RPR); 1995.38 D Juppé (RPR); 1997.42 G Jospin (PS); 2002.35 D Raffarin (RPR); 2002.46 D Raffarin (UMP); 2005.42 D Villepin (UMP); 2007.38 D Fillon (UMP); 2012.37 G Ayrault (PS); 2014.25 G Valls (PS); 2016.93 G Cazeneuve (PS); 2017.45 C Philippe (UMP, puis majorité de Macron); 2020.51 C Castex (REM); 2022.39 C Borne (REM); 2024.05 C Attal (Renaissance); 2024.7 D Barnier (LR); 2024.95 C Bayrou (MoDem); 2025.7 C Lecornu (Renaissance)
+chambre: 1974 D droite 63 %; 1978.22 D droite 58 %; 1981.47 G gauche 69 %; 1986.21 D droite 56 %; 1988.45 G gauche 53 %; 1993.24 D droite 84 %; 1997.42 G gauche 55 %; 2002.46 D droite 69 %; 2007.46 D droite 61 %; 2012.46 G gauche 60 %; 2017.46 C LREM et MoDem 61 %; 2022.47 C majorité relative, 43 %; 2024.55 P gauche 1er bloc
 senat: 1974 D; 2011.75 G PS; 2014.75 D LR
 
 [Gabon]
