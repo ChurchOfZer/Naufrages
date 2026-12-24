@@ -7088,6 +7088,15 @@ everything therefore stops in that year, and constant amounts are in # nakfas
 <a*>Toute l’Amérique du Nord</a>
 <a*>All of North America</a>
 
+<a*>← Toute l’Amérique du Nord</a>
+<a*>← All of North America</a>
+
+<a*>← Toutes les villes</a>
+<a*>← All cities</a>
+
+<a*>← Tous les pays</a>
+<a*>← All countries</a>
+
 toutes les administrations
 general government
 
@@ -8251,3 +8260,474 @@ Prime minister, including MP salary: British government, amount received, since 
 
 premier ministre, député compris
 Prime minister, including MP salary
+
+En #, Annecy a fusionné avec cinq communes voisines : les montants augmentent d’un coup
+In #, Annecy merged with five neighbouring municipalities: the amounts jump
+
+<a*>Administration des finances de Berlin</a>, depuis #
+<a*>Berlin finance department</a>, since #
+
+aucune série d’impôts ou de dépenses trouvée sous une forme exploitable
+no usable series of taxes or spending was found
+
+<a*>Öffentlicher Dienst News</a>
+<a*>Öffentlicher Dienst News</a>
+
+dette du budget de la ville, qui est aussi un État fédéré, au # MM
+debt of the budget of the city, which is also a federal state, on # MM
+
+les crédits de trésorerie n’y sont pas
+short-term cash loans are not included
+
+la définition a changé en #
+the definition changed in #
+
+<a*>Office fédéral de la statistique</a>, Statistique des villes suisses, # à #
+<a*>Federal Statistical Office</a>, Statistics on Swiss Cities, # to #
+
+les autres années n’y sont pas sous une forme comparable
+the other years are not available there in a comparable form
+
+dettes financières à court et à long terme, en fin d’année
+short-term and long-term financial debt, at year end
+
+impôts communaux, surtout sur le revenu, la fortune et les bénéfices
+city taxes, mainly on income, wealth and profits
+
+<a*>Secrétariat des finances de Bogota</a>, # à #, montants arrondis à # milliards de pesos
+<a*>Bogotá finance department</a>, # to #, amounts rounded to # billion pesos
+
+<a*>Bloomberg Línea</a>
+<a*>Bloomberg Línea</a>
+
+dette de l’administration de la ville, en fin d’année
+debt of the city administration, at year end
+
+<a*>Fondation Praja</a>, d’après les budgets de la ville, exercices d’MM à MM, # à #
+<a*>Praja Foundation</a>, from the city budgets, financial years from MM to MM, # to #
+
+dont investissements
+of which investment
+
+dépenses réelles, investissements compris
+actual spending, investment included
+
+les impôts et la dette ne sont pas dans cette source
+taxes and debt are not in this source
+
+<a*>L’Essentiel de l’éco</a>
+<a*>L’Essentiel de l’éco</a>
+
+<a*>Gouvernement du Queensland</a>, exercices de MM à MM, # à #
+<a*>Queensland Government</a>, financial years from MM to MM, # to #
+
+les années suivantes ne sont pas dans ce fichier
+later years are not in this file
+
+emprunts en cours, au # MM
+outstanding loans, on # MM
+
+impôt foncier et redevances, eau et déchets compris
+property rates and charges, including water and waste
+
+dépenses de fonctionnement, intérêts et amortissement compris
+operating spending, including interest and depreciation
+
+<a*>Ministère argentin de l’Économie</a>, depuis #
+<a*>Argentine Ministry of Economy</a>, since #
+
+avant, la monnaie a changé trois fois en dix ans
+before that, the currency changed three times in ten years
+
+la dette n’est pas dans cette source
+debt is not in this source
+
+impôts perçus par la ville, sans la part des impôts nationaux que l’État lui reverse
+taxes collected by the city, without the share of national taxes passed on by the State
+
+en #, la ville a pris en charge une partie de la police fédérale
+in #, the city took over part of the federal police
+
+<a*>Rapport financier de la ville</a>, # à #
+<a*>City financial report</a>, # to #
+
+les rapports plus anciens ne sont plus en ligne
+older reports are no longer online
+
+dette à long terme, en fin d’année, services de la ville compris
+long-term debt at year end, city utilities included
+
+impôt foncier facturé
+property tax billed
+
+il comprend la part des écoles, reversée à la province : environ un cinquième
+it includes the school share, passed on to the province: about one fifth
+
+dépenses de fonctionnement, amortissement compris
+operating spending, including depreciation
+
+<a*>SonntagsZeitung</a>, enquête de #
+<a*>SonntagsZeitung</a>, # survey
+
+<a*>États financiers de la ville</a>, exercices d’MM à MM
+<a*>City financial statements</a>, financial years from MM to MM
+
+dette à long terme, au # MM
+long-term debt, on # MM
+
+il comprend la part des écoles, reversée à la province
+it includes the school share, passed on to the province
+
+<a*>Wegweiser Kommune</a>, d’après les instituts statistiques allemands, # à #
+<a*>Wegweiser Kommune</a>, from the German statistical offices, # to #
+
+montants par habitant multipliés par la population
+amounts per inhabitant multiplied by the population
+
+les impôts n’y sont donnés qu’en moyenne sur quatre ans : ils manquent donc
+taxes are only given there as four-year averages, so they are missing
+
+dette du budget de la ville, au # MM
+debt of the city budget, on # MM
+
+celle des sociétés municipales n’y est pas
+that of city-owned companies is not included
+
+dépenses courantes, sans les investissements
+current spending, without investment
+
+brut par mois, depuis #
+gross per month, since #
+
+<a*>OpenBilanci</a>, comptes des communes italiennes, # à #
+<a*>OpenBilanci</a>, accounts of Italian municipalities, # to #
+
+l’année # et les années suivantes n’y sont pas
+the year # and later years are not included
+
+<a*>Il Giorno</a> : même montant pour les maires de toutes les métropoles italiennes
+<a*>Il Giorno</a>: same amount for the mayors of all Italian metropolitan cities
+
+dette en fin d’année
+debt at year end
+
+la série s’arrête en #
+the series ends in #
+
+depuis #, une partie des versements de l’État y est comptée comme un impôt
+since #, part of the State transfers has been counted as a tax
+
+l’année # manque
+the year # is missing
+
+dépenses courantes
+current spending
+
+jusqu’en #, dépenses courantes
+until #, current spending
+
+depuis #, un autre classement : toutes les dépenses, investissements compris
+since #, another classification: all spending, investment included
+
+les deux courbes ne se comparent pas
+the two curves cannot be compared
+
+indemnités comprises, #
+allowances included, #
+
+<a*>Ministère des Affaires municipales du PP</a>, profil financier, # à #
+<a*>Ministry of Municipal Affairs of PP</a>, financial profile, # to #
+
+le format du fichier a changé en #
+the file format changed in #
+
+<a*>Narcity</a>, d’après la Ville
+<a*>Narcity</a>, from City figures
+
+dette à long terme de la ville et des organismes qu’elle contrôle, transports compris
+long-term debt of the city and the bodies it controls, public transport included
+
+charges de l’année, organismes contrôlés et amortissement compris
+expenses for the year, including controlled bodies and depreciation
+
+dette et impôts : <a*>Ville de Munich</a>
+debt and taxes: <a*>City of Munich</a>
+
+dépenses : <a*>Wegweiser Kommune</a>, montants par habitant multipliés par la population
+spending: <a*>Wegweiser Kommune</a>, amounts per inhabitant multiplied by the population
+
+surtout l’impôt sur les entreprises et une part de l’impôt sur le revenu
+mainly the business tax and a share of income tax
+
+<a*>Rapport annuel de la ville</a>, # à #
+<a*>City annual report</a>, # to #
+
+dette à long terme, en fin d’année
+long-term debt, at year end
+
+surtout l’impôt foncier
+mainly property tax
+
+la part des écoles n’y est pas
+the school share is not included
+
+en #, les dettes anciennes de la ville, près de # milliards d’euros, ont été confiées à une gestion séparée : elles ne sont plus comptées ici
+in #, the city’s old debts, nearly # billion euros, were placed under separate management: they are no longer counted here
+
+de # à #, Stuttgart a remboursé toute la dette de son budget
+from # to #, Stuttgart paid off all the debt of its budget
+
+zéro : le budget n’a plus de dette
+zero: the budget has no debt left
+
+<a*>Gouvernement de Nouvelle-Galles du Sud</a>, exercices de MM à MM
+<a*>New South Wales Government</a>, financial years from MM to MM
+
+seulement la commune du centre, environ # habitants
+only the central municipality, about # inhabitants
+
+impôt foncier des logements et des entreprises
+property rates on homes and businesses
+
+la ville ne perçoit aucun autre grand impôt
+the city collects no other major tax
+
+<a*>Gouvernement de la Colombie-Britannique</a>, statistiques municipales, depuis #
+<a*>Government of British Columbia</a>, municipal statistics, since #
+
+<a*>Business in Vancouver</a>
+<a*>Business in Vancouver</a>
+
+avant #, la source donne des montants deux fois plus faibles, sans explication : ils ne sont pas repris
+before #, the source gives amounts half as large, without explanation: they are not used
+
+la part des écoles et de la région n’y est pas
+the school and regional shares are not included
+
+<a*>Rapports financiers de la ville</a>, # à #
+<a*>City financial reports</a>, # to #
+
+dette brute en fin d’année, transports et services de la ville compris
+gross debt at year end, public transport and city utilities included
+
+toutes les dépenses
+all spending
+
+quatre-vingt-quatorze grandes villes et capitales, regroupées par pays : dette municipale, impôts et taxes de la ville, dépenses, criminalité et salaire du maire, année par année
+ninety-four large cities and capitals, grouped by country: municipal debt, city taxes, spending, crime and mayor’s pay, year by year
+
+<a*>← Tous les pays</a><a*>Libertarien.net</a>
+<a*>← All countries</a><a*>Libertarien.net</a>
+
+manquent encore, faute de série publique trouvée
+still missing, for want of a public series
+
+Canada : Calgary, Fredericton, Charlottetown, Saint-Jean de Terre-Neuve
+Canada: Calgary, Fredericton, Charlottetown, St. John’s
+
+Europe : Hambourg, Varsovie, Cracovie, Wrocław, Anvers, Copenhague, Aarhus, Athènes, Thessalonique, Budapest, Bucarest, Sofia, Kiev, Zagreb, Dublin, Vilnius et les capitales plus petites
+Europe: Hamburg, Warsaw, Kraków, Wrocław, Antwerp, Copenhagen, Aarhus, Athens, Thessaloniki, Budapest, Bucharest, Sofia, Kyiv, Zagreb, Dublin, Vilnius and the smaller capitals
+
+Asie et Océanie : Séoul, Busan, Incheon, Istanbul, Ankara, Novossibirsk, Delhi, Bangalore, Melbourne
+Asia and Oceania: Seoul, Busan, Incheon, Istanbul, Ankara, Novosibirsk, Delhi, Bangalore, Melbourne
+
+Amérique du Sud : les capitales autres que Buenos Aires, Bogota et Brasilia
+South America: the capitals other than Buenos Aires, Bogotá and Brasília
+
+<a*>SSB</a>, institut norvégien de statistique, # à #
+<a*>SSB</a>, the Norwegian statistics office, # to #
+
+les années précédentes ne sont pas dans cette source
+earlier years are not in this source
+
+<a*>INEKO</a>, d’après le ministère slovaque des Finances, # à #
+<a*>INEKO</a>, from the Slovak Ministry of Finance, # to #
+
+dette de la ville, au sens de la loi slovaque, en fin d’année
+city debt, as defined by Slovak law, at year end
+
+surtout la part de l’impôt sur le revenu que l’État reverse à la ville, plus l’impôt foncier
+mostly the share of income tax that the State passes on to the city, plus property tax
+
+<a*>IBSA</a>, institut bruxellois de statistique, # à #
+<a*>IBSA</a>, the Brussels statistics office, # to #
+
+seulement la commune du centre, environ # habitants, pas les dix-huit autres ni la Région
+only the central municipality, about # inhabitants, not the eighteen others or the Region
+
+dette financière de la commune, en fin d’année
+financial debt of the municipality, at year end
+
+surtout des centimes additionnels sur le foncier et sur l’impôt des habitants, plus les taxes locales
+mostly surcharges on property tax and residents’ income tax, plus local taxes
+
+dépenses totales, investissements compris
+total spending, investment included
+
+<a*>Sotkanet</a>, d’après l’institut finlandais de statistique, # à #
+<a*>Sotkanet</a>, from the Finnish statistics office, # to #
+
+aucune série de dépenses trouvée sous une forme exploitable
+no spending series found in a usable form
+
+emprunts de la ville, en fin d’année, sans ceux de ses sociétés
+city loans, at year end, without those of its companies
+
+surtout l’impôt communal sur le revenu, plus l’impôt sur les sociétés et l’impôt foncier
+mostly municipal income tax, plus corporate tax and property tax
+
+en #, la santé est passée à la région : l’année # n’est pas comparable
+in #, health care moved to the region: the year # is not comparable
+
+<a*>Annuaire financier des communes portugaises</a>, ordre des comptables, # à #
+<a*>Financial Yearbook of Portuguese Municipalities</a>, Order of Certified Accountants, # to #
+
+dette exigible de la ville, en fin d’année
+debt owed by the city, at year end
+
+impôts perçus par la ville : foncier, ventes de logements, véhicules, entreprises
+taxes collected by the city: property, home sales, vehicles, businesses
+
+dépenses payées dans l’année, investissements compris
+spending paid during the year, investment included
+
+<a*>Ministère slovène des Finances</a>, depuis #
+<a*>Slovenian Ministry of Finance</a>, since #
+
+dette de la ville seule, en fin d’année
+debt of the city alone, at year end
+
+celle de ses sociétés n’y est pas : # millions d’euros en #
+that of its companies is not included: # million euros in #
+
+<a*>Budget de Moscou</a> (Wikipédia en russe), d’après les lois de la ville sur l’exécution du budget, # à #
+<a*>Budget of Moscow</a> (Russian Wikipedia), from the city’s laws on budget execution, # to #
+
+les sites officiels n’ont pas répondu : les chiffres n’ont pas été vérifiés à la source
+the official websites did not respond: the figures were not checked at the source
+
+ni la dette ni les impôts n’ont été trouvés
+neither debt nor taxes were found
+
+Moscou est à la fois une ville et une région : la santé et l’enseignement y sont compris
+Moscow is both a city and a region: health care and education are included
+
+<a*>Ministère japonais des Affaires intérieures</a>, exercices de MM à MM, # à #
+<a*>Japanese Ministry of Internal Affairs</a>, fiscal years from MM to MM, # to #
+
+obligations de la ville encore à rembourser, budget ordinaire, au 31 mars
+city bonds still to be repaid, ordinary budget, on 31 March
+
+obligations de la ville encore à rembourser, budget ordinaire, au # MM
+city bonds still to be repaid, ordinary budget, on # MM
+
+impôts perçus par la ville : habitants, entreprises, foncier
+taxes collected by the city: residents, businesses, property
+
+toutes les dépenses du budget ordinaire, investissements compris
+all spending of the ordinary budget, investment included
+
+l’eau et les transports sont à part
+water and public transport are separate
+
+<a*>Comptes annuels de la ville</a>, # à #
+<a*>Annual accounts of the city</a>, # to #
+
+quelques années manquent : les comptes ne sont plus en ligne à la même adresse
+a few years are missing: the accounts are no longer online at the same address
+
+dettes à long terme de la ville seule, sans ses sociétés, en fin d’année
+long-term debt of the city alone, without its companies, at year end
+
+surtout l’impôt communal sur le revenu, plus l’impôt foncier
+mostly municipal income tax, plus property tax
+
+charges de fonctionnement de la ville seule, amortissement compris
+operating expenses of the city alone, depreciation included
+
+<a*>Trésor public de Lettonie</a>, # à #
+<a*>Latvian Treasury</a>, # to #
+
+les montants d’avant # sont convertis en euros au taux officiel
+amounts before # are converted to euros at the official rate
+
+dette de la ville, en fin d’année
+city debt, at year end
+
+en #, elle a presque doublé d’un coup
+in #, it almost doubled at once
+
+impôts perçus par la ville, dont sa part de l’impôt sur le revenu
+taxes received by the city, including its share of income tax
+
+dépenses du budget de base, investissements compris
+spending of the basic budget, investment included
+
+<a*>Saint-Pétersbourg</a> (Wikipédia en russe), d’après le comité des finances de la ville, # à #
+<a*>Saint Petersburg</a> (Russian Wikipedia), from the city’s finance committee, # to #
+
+Saint-Pétersbourg est à la fois une ville et une région : la santé et l’enseignement y sont compris
+Saint Petersburg is both a city and a region: health care and education are included
+
+<a*>Statistique Estonie</a>, # à #
+<a*>Statistics Estonia</a>, # to #
+
+la dette de la ville n’est pas dans cette source
+the city’s debt is not in this source
+
+presque uniquement la part de l’impôt sur le revenu que l’État reverse à la ville, plus l’impôt foncier
+almost only the share of income tax that the State passes on to the city, plus property tax
+
+fonctionnement et investissements
+operations and investment
+
+Tokyo n’a pas de budget de ville : ces montants sont ceux de la préfecture, environ # millions d’habitants
+Tokyo has no city budget: these amounts are those of the prefecture, about # million inhabitants
+
+obligations encore à rembourser, budget ordinaire, au # MM
+bonds still to be repaid, ordinary budget, on # MM
+
+impôts perçus par la préfecture
+taxes collected by the prefecture
+
+dans les # arrondissements du centre, elle perçoit aussi des impôts qui reviennent ailleurs aux villes
+in the # central wards, it also collects taxes that elsewhere go to the cities
+
+l’eau et le métro sont à part
+water and the subway are separate
+
+<a*>Comptes annuels de la ville de Vienne</a>, # à #
+<a*>Annual accounts of the City of Vienna</a>, # to #
+
+Vienne est à la fois une ville et un État fédéré
+Vienna is both a city and a federal state
+
+dette de la ville, au # MM
+city debt, on # MM
+
+en #, elle a baissé de près de moitié, surtout parce que la société municipale de logement est sortie du budget
+in #, it fell by almost half, mainly because the municipal housing company left the budget
+
+impôts fixés ou perçus par la ville
+taxes set or collected by the city
+
+la part des impôts nationaux que l’État lui reverse n’y est pas
+the share of national taxes that the State passes on to it is not included
+
+dépenses courantes et d’investissement
+current and investment spending
+
+la série s’arrête en # : les règles comptables ont changé ensuite
+the series stops in #: the accounting rules changed afterwards
+
+PP : Calgary, Fredericton, Charlottetown, Saint-Jean de Terre-Neuve
+PP: Calgary, Fredericton, Charlottetown, St. John’s
+
+<a*>Trésor public de PP</a>, # à #
+<a*>Treasury of PP</a>, # to #
+
+<a*>Statistique PP</a>, # à #
+<a*>Statistics PP</a>, # to #
+
+<a*>Ministère japonais des Affaires intérieures</a>, exercices d’MM à MM, # à #
+<a*>Japanese Ministry of Internal Affairs</a>, fiscal years from MM to MM, # to #

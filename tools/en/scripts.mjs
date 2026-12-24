@@ -22,7 +22,7 @@ export const PDF = [
   ["const BASE = new URL('.', document.currentScript.src), SITE = 'https://www.libertarien.net/Naufrages/';", "const BASE = new URL('.', document.currentScript.src), SITE = 'https://www.libertarien.net/Naufrages/en/';"],
   ["`polices/${file}.ttf`", "`../polices/${file}.ttf`"], ['/Lang(fr-FR)', '/Lang(en-GB)'], [".replace(/ (?=[%:;?!»])/g, '\\u00a0').replace(/« /g, '«\\u00a0')", ''],
   ["d.toLocaleDateString('fr-FR'", "d.toLocaleDateString('en-GB'"], [".replace(/^1 /, '1er ')", ''], ["d.toLocaleTimeString('fr-FR')", "d.toLocaleTimeString('en-GB')"], ['`${day} à ${time}`', '`${day} at ${time}`'],
-  ["/gauche et droite/", "/left and right together/"], ['/pas de chambre/', '/no house/'],
+  ["/gauche et droite/", "/left and right together/"], ['/pas de chambre/', '/no house/'], ["'non trouvé', 'r', 7.5", "'not found', 'r', 7.5"],
   ["['--pg', 'gauche'], ['--pc', 'centre'], ['--pd', 'droite'], ['--pn', 'sans parti'], ['--pp', 'aucune majorité']", "['--pg', 'left'], ['--pc', 'centre'], ['--pd', 'right'], ['--pn', 'non-party'], ['--pp', 'no majority']"],
   ['`Compteurs relevés le ${when.full}`, \'b\'', '`Counters read on ${when.full}`, \'b\''], ["`Valeurs de ${$('#yr').value}, montants ${$('#un').selectedOptions[0].text}`", "`Values for ${$('#yr').value}, amounts ${$('#un').selectedOptions[0].text}`"],
   ["'Toutes les données, année par année, sont dans le tableau de la page '", "'All the data, year by year, are in the table of the page '"],

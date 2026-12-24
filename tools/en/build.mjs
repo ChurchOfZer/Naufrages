@@ -268,12 +268,12 @@ const button = (dir, en) => {
   return `<!--lang--><span class="lg" role="group" aria-label="${en ? 'Language' : 'Langue'}">${en ? a + b : b + a}</span><!--/lang-->`;
 };
 // The style goes inside the page’s own <style>: clocks.mjs expects a single one.
-const strip = (h) => h.replace(/<!--lang-->[\s\S]*?<!--\/lang-->/g, '').replace(/\/\*lang\*\/[\s\S]*?\/\*fin lang\*\//g, '').replace(/<span class="lb">(<a class="lt"[\s\S]*?<\/a>)<\/span>/, '$1');
+const strip = (h) => h.replace(/<!--lang-->[\s\S]*?<!--\/lang-->/g, '').replace(/\/\*lang\*\/[\s\S]*?\/\*fin lang\*\//g, '').replace(/<span class="lb">(<a class="lt(?: up)?"[\s\S]*?<\/a>)<\/span>/, '$1');
 const addSwitch = (h, dir, en) => {
   let s = strip(h).replace(/<\/style>/, () => `/*lang*/${CSS}/*fin lang*/</style>`).replace(/<\/head>/, () => `<!--lang-->${head(dir)}<!--/lang--></head>`);
   if (/<div class="lt">/.test(s)) return s.replace(/<div class="lt">/, (m) => m + button(dir, en));
   if (/<nav class="lt"[^>]*>/.test(s)) return s.replace(/<nav class="lt"[^>]*>/, (m) => m + button(dir, en));
-  if (/<a class="lt"/.test(s)) return s.replace(/<a class="lt"[\s\S]*?<\/a>/, (m) => `<span class="lb">${m}${button(dir, en)}</span>`);
+  if (/<a class="lt(?: up)?"/.test(s)) return s.replace(/<a class="lt(?: up)?"[\s\S]*?<\/a>/, (m) => `<span class="lb">${m}${button(dir, en)}</span>`);
   throw new Error(`${dir}: no place for the switch`);
 };
 

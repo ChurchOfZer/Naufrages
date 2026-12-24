@@ -377,7 +377,7 @@ export function render(dir, html) {
   // Remove what an earlier run wrote.
   let t = html.replace(/\n?<!--clocks-->[\s\S]*?<!--\/clocks-->/g, '').replace(/\/\*clocks\*\/[\s\S]*?\/\*\/clocks\*\/\n/, '');
   // Link to the master page, when a regenerated page lacks it.
-  if (!t.includes('/Naufrages/">Naufrages</a>')) {
+  if (!t.includes('/Naufrages/">Naufrages</a>') && !t.includes('class="up"')) {
     t = once(t, '<a class="lt" href="https://libertarien.net/" target="_blank" rel="noopener">Libertarien.net</a>',
       '<nav class="lt"><a href="https://www.libertarien.net/Naufrages/">Naufrages</a><a href="https://libertarien.net/" target="_blank" rel="noopener">Libertarien.net</a></nav>', dir);
     t = once(t, 'align-items:center;font-size:14px;font-weight:600}', 'align-items:center;gap:18px;font-size:14px;font-weight:600}.lt a{line-height:38px}', dir);

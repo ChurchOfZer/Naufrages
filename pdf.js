@@ -363,7 +363,7 @@
           for (const b of row.querySelectorAll('button')) {
             const at = bx + parseFloat(b.style.left) / 100 * bw, wide = Math.max(0.4, parseFloat(b.style.width) / 100 * bw - 0.8), both = /gauche et droite/.test(b.getAttribute('aria-label')), tone = (v) => { const e = d.createElement('i'); e.style.color = `var(${v})`; po.append(e); const c = rgb(w.getComputedStyle(e).color); e.remove(); return c; };
             if (both) { doc.rect(at, doc.y, wide, 5, tone('--pg')); doc.rect(at, doc.y + 5, wide, 5, tone('--pd')); }
-            else if (!/pas de chambre/.test(b.getAttribute('aria-label'))) doc.rect(at, doc.y, wide, 10, rgb(w.getComputedStyle(b).backgroundColor));
+            else if (!/pas de chambre/.test(b.getAttribute('aria-label'))) doc.rect(at, doc.y, wide, 10, b.classList.contains('pq') ? GRID : rgb(w.getComputedStyle(b).backgroundColor));
           }
           doc.y += 13;
         }
@@ -373,6 +373,7 @@
         doc.y = doc.put(doc.wrap(rich($('#po-t')), WIDE, 8), L, doc.y + 6, 8, 11);
         let lx = L;
         for (const [v, n] of legend) { const e = d.createElement('i'); e.style.color = `var(${v})`; po.append(e); doc.rect(lx, doc.y - 5.500, 9, 6, rgb(w.getComputedStyle(e).color)); e.remove(); lx += 13; lx += doc.text(lx, doc.y, n, 'r', 7.5, MUT) + 12; }
+        if (po.querySelector('.r .pq')) { doc.rect(lx, doc.y - 5.500, 9, 6, GRID); doc.text(lx + 13, doc.y, 'non trouvé', 'r', 7.5, MUT); }
         doc.y += 14;
       }
       // Counters
