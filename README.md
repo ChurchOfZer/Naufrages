@@ -1,6 +1,6 @@
 # Naufrages
 
-Public debt, taxes, spending, public employees, legislation, inflation, unemployment, immigration, crime, pay of office holders, political colour, army, police and foreign aid, year by year from 1974 to 2025, for 149 countries and Québec. The pages are in French.
+Public debt, taxes, spending, public employees, legislation, inflation, unemployment, immigration, crime, pay of office holders, political colour, army, police and foreign aid, year by year from 1974 to 2025, for 197 countries and Québec. The pages are in French.
 
 Live at **https://www.libertarien.net/Naufrages/**
 
@@ -42,7 +42,7 @@ The figures come from official and international sources (national statistics of
 
 ## The two clocks
 
-The counters at the top of each country page, and in the tiles of the master page, are estimates that run in the browser; no live source exists. Debt is the last known amount plus last year’s increase, spread over each second. Laws are the average of the last three known years, spread over the current year. Some countries lack usable data: Argentina, Cuba, Eritrea, Venezuela, Yemen and Zimbabwe have no debt clock, Monaco has no debt, and 107 pages have no law clock. The immigration counter spreads the last known year over the current one: arrivals where the OECD, Eurostat or Statistics Canada count them, net migration (UN) elsewhere. The notes of each page say why. Counters that go up are red, those that go down green.
+The counters at the top of each country page, and in the tiles of the master page, are estimates that run in the browser; no live source exists. Debt is the last known amount plus last year’s increase, spread over each second. Laws are the average of the last three known years, spread over the current year. Some countries lack usable data: Argentina, Cuba, Eritrea, Greenland, Syria, Venezuela, Yemen and Zimbabwe have no debt clock, Monaco has no debt, and 155 pages have no law clock. The immigration counter spreads the last known year over the current one: arrivals where the OECD, Eurostat or Statistics Canada count them, net migration (UN) elsewhere. The notes of each page say why. Counters that go up are red, those that go down green.
 
 Below the debt clock, the debt is given as a share of GDP: the last known year, and the year before. The master page sorts by the same figures. For debt it converts them to dollars at the latest rate; countries without a recent figure come last, in either direction. Inflation is that of the last full year.
 
@@ -101,13 +101,13 @@ Things to know:
 
 | Figure | Source |
 | --- | --- |
-| Arrivals | OECD, Eurostat, Statistics Canada: 47 pages |
+| Arrivals | OECD, Eurostat, Statistics Canada: 48 pages |
 | Net migration, people born abroad | UN, through the World Bank and Our World in Data |
 | Homicides, violence, thefts | UNODC, Eurostat, World Bank, Statistics Canada, for 100,000 inhabitants |
 | Pay of members of parliament | Inter-Parliamentary Union, since 2013 |
 | Average pay of public employees | ILO, Eurostat |
 | Pay of ministers, regional presidents, senior officials | National sources in `tools/pay.txt`, for a few countries only |
-| Left and right | ParlGov, V-Party (V-Dem), and common usage by hand elsewhere |
+| Left and right | ParlGov, V-Party (V-Dem; also for Canada, so that it is on the same scale as the United States), and common usage by hand elsewhere |
 
 Things to know:
 
@@ -115,11 +115,12 @@ Things to know:
 - To record a change of government, add `; <date> <code> <name>` to the line of the country in `tools/politics.txt`, then run `clocks.mjs`, `panels.mjs` and `master.mjs`.
 - Recorded crime depends on what victims report and on the definitions of each country. Homicides compare best.
 - The pay of a country is left out when the source gives an amount that cannot be right against GDP per head.
-- Liberia’s page is in US dollars, as its budget and the IMF figures are. Eritrea’s figures stop in 2019, and its constant amounts are in nakfas of 2019. The Vatican publishes too little for a page.
+- Liberia’s page is in US dollars, as its budget and the IMF figures are. Eritrea’s figures stop in 2019, Syria’s in 2010 and Greenland’s in 2023: their constant amounts are in money of that year. Greenland’s come from Statistics Greenland. The Vatican publishes too little for a page, and neither the IMF nor the World Bank has any figure for North Korea. Dependent territories have no page, except Greenland and the Cayman Islands.
+- El Salvador, the Marshall Islands, Micronesia and Palau are in US dollars, Kiribati, Nauru and Tuvalu in Australian dollars: these are the currencies used there.
 
 ## Currencies
 
-Each page opens in its national currency and can be converted into 95 others. Somalia’s national figures are kept in US dollars, so that page opens in dollars. The Argentine and Cuban pesos, the Iranian and Yemeni rials, the Lebanese, Sudanese and South Sudanese pounds, the bolivar, the ZiG, the kwanza, the Congolese franc and the Surinamese dollar are too unstable to compare other countries with, and are only offered on their own page.
+Each page opens in its national currency and can be converted into 126 others. Somalia’s national figures are kept in US dollars, so that page opens in dollars. The Argentine and Cuban pesos, the Iranian and Yemeni rials, the Lebanese, Sudanese, South Sudanese and Syrian pounds, the bolivar, the ZiG, the kwanza, the Congolese franc and the Surinamese dollar are too unstable to compare other countries with, and are only offered on their own page.
 
 - Amounts "of 2025" use the average rate of 2025; current amounts use the average rate of each year; the debt clocks use the latest rate, whose date is shown. The published rate of the Sudanese pound is a fiction: its clock uses the average rate of 2025.
 - Yearly rates come from the IMF (GDP in national currency divided by GDP in dollars), the World Bank and Eurostat. Where the official rate was a fiction, the World Bank’s corrected rate replaces it. Iraq has no usable rate from 1991 to 1999. Cuba is typed in by hand: 1 peso = 1 dollar until 2020, the official rate, then the rates behind the GDP in dollars of the CEPAL.
@@ -144,7 +145,7 @@ and publish `devises.js` with the pages.
 
 ## Crowns
 
-A crown marks the countries that are not democracies: the "electoral autocracies" and "closed autocracies" of [Regimes of the World](https://ourworldindata.org/grapher/political-regime) (V-Dem Institute, year 2025). Andorra, the Cayman Islands, Liechtenstein, Monaco and San Marino are not rated there and have no crown.
+A crown marks the countries that are not democracies: the "electoral autocracies" and "closed autocracies" of [Regimes of the World](https://ourworldindata.org/grapher/political-regime) (V-Dem Institute, year 2025). Andorra, Brunei, the Cayman Islands, Greenland, Liechtenstein, Monaco and San Marino are not rated there and have no crown.
 
 ## PDF files
 

@@ -37,6 +37,12 @@ export const CODE = {
   Mauritanie: 'MRU', Moldavie: 'MDL', Mozambique: 'MZN', Namibie: 'NAD', 'Saint-Marin': 'EUR', 'Sao-Tome-et-Principe': 'STN', Serbie: 'RSD',
   Seychelles: 'SCR', 'Sierra-Leone': 'SLE', Slovaquie: 'EUR', Soudan: 'SDG', 'Soudan-du-Sud': 'SSP', Suriname: 'SRD', Tanzanie: 'TZS', Tchad: 'XOF',
   Tunisie: 'TND', Uruguay: 'UYU', Zambie: 'ZMW',
+  Afghanistan: 'AFN', Bahrein: 'BHD', Bhoutan: 'BTN', Birmanie: 'MMK', Brunei: 'BND', Cambodge: 'KHR', Groenland: 'DKK', Israel: 'ILS', Jordanie: 'JOD',
+  Kirghizistan: 'KGS', Maldives: 'MVR', Ouzbekistan: 'UZS', Palestine: 'ILS', Singapour: 'SGD', 'Sri-Lanka': 'LKR', Syrie: 'SYP', Tadjikistan: 'TJS',
+  'Timor-oriental': 'USD', Turkmenistan: 'TMT',
+  'Antigua-et-Barbuda': 'XCD', Bahamas: 'BSD', Barbade: 'BBD', Belize: 'BZD', Dominique: 'XCD', Fidji: 'FJD', Grenade: 'XCD', Guatemala: 'GTQ', Haiti: 'HTG', Honduras: 'HNL',
+  'Iles-Marshall': 'USD', 'Iles-Salomon': 'SBD', Jamaique: 'JMD', Kiribati: 'AUD', Micronesie: 'USD', Nauru: 'AUD', Nicaragua: 'NIO', Palaos: 'USD', 'Papouasie-Nouvelle-Guinee': 'PGK', 'Republique-dominicaine': 'DOP',
+  'Saint-Christophe-et-Nieves': 'XCD', 'Sainte-Lucie': 'XCD', 'Saint-Vincent-et-les-Grenadines': 'XCD', Salvador: 'USD', Samoa: 'WST', Tonga: 'TOP', 'Trinite-et-Tobago': 'TTD', Tuvalu: 'AUD', Vanuatu: 'VUV',
 };
 /** Units of a currency for one US dollar, latest rate. */
 // Without a reliable rate of the day: the average one of 2025.

@@ -43,7 +43,7 @@ const get = async (name, url, options) => {
   }
 };
 // Kosovo has no ISO code: each source has its own.
-const ALIAS = { KOS: 'XKX', XKV: 'XKX', OWID_KOS: 'XKX' };
+const ALIAS = { KOS: 'XKX', XKV: 'XKX', OWID_KOS: 'XKX', WBG: 'PSE' };
 const put = (o, c, k, y, v) => { c = ALIAS[c] ?? c; if (Number.isFinite(v) && y >= FIRST && y <= LAST) ((o[c] ??= {})[k] ??= {})[y] = v; };
 const worldBank = async (code) => {
   const out = {}, [head, rows] = JSON.parse(await get(`wb_${code}.json`, `https://api.worldbank.org/v2/country/all/indicator/${code}?format=json&per_page=20000&date=${FIRST}:${LAST}`));
@@ -109,7 +109,7 @@ for (const r of table(dac2a)) put(raw, r.RECIPIENT, 'received', +r.TIME_PERIOD, 
 for (const r of table(revenue)) if (r.OBS_VALUE !== '') put(raw, r.REF_AREA, 'oecd taxes', +r.TIME_PERIOD + (r.REF_AREA === 'PAK' ? 1 : 0), +r.OBS_VALUE);
 for (const r of table(order)) if (+r.OBS_VALUE > 0) put(raw, r.REF_AREA, r.EXPENDITURE === 'GF0301' ? 'oecd police' : 'oecd order', +r.TIME_PERIOD, +r.OBS_VALUE * 10 ** r.UNIT_MULT);
 const NAMES = { 'Bolivia (Plurinational State of)': 'BOL', 'Republic of Korea': 'KOR', 'Russian Federation': 'RUS', 'Türkiye': 'TUR', 'Netherlands (Kingdom of the)': 'NLD', 'Iraq (Central Iraq)': 'IRQ', 'United States of America': 'USA', Belarus: 'BLR',
-  'Viet Nam': 'VNM', 'Venezuela (Bolivarian Republic of)': 'VEN', 'Iran (Islamic Republic of)': 'IRN', "Lao People's Democratic Republic": 'LAO', Egypt: 'EGY', Yemen: 'YEM', Somalia: 'SOM', 'Cayman Islands': 'CYM', China: 'CHN', Slovakia: 'SVK', 'Republic of Moldova': 'MDA', 'Kosovo under UNSCR 1244': 'XKX', 'United Republic of Tanzania': 'TZA', 'Côte d’Ivoire': 'CIV' };
+  'Viet Nam': 'VNM', 'Venezuela (Bolivarian Republic of)': 'VEN', 'Iran (Islamic Republic of)': 'IRN', "Lao People's Democratic Republic": 'LAO', Egypt: 'EGY', Yemen: 'YEM', Somalia: 'SOM', 'Cayman Islands': 'CYM', China: 'CHN', Slovakia: 'SVK', 'Republic of Moldova': 'MDA', 'Kosovo under UNSCR 1244': 'XKX', 'United Republic of Tanzania': 'TZA', 'Côte d’Ivoire': 'CIV', 'Brunei Darussalam': 'BRN', Kyrgyzstan: 'KGZ', 'State of Palestine': 'PSE', 'Syrian Arab Republic': 'SYR', Myanmar: 'MMR', 'Timor-Leste': 'TLS', Bahamas: 'BHS', 'Micronesia (Federated States of)': 'FSM', 'Saint Kitts and Nevis': 'KNA', 'Saint Lucia': 'LCA', 'Saint Vincent and the Grenadines': 'VCT' };
 const english = Object.fromEntries(JSON.parse(await get('wb_countries.json', 'https://api.worldbank.org/v2/country?format=json&per_page=400'))[1].map((c) => [c.name, c.id]));
 const unknown = new Set(), pieces = {};
 for (const r of table(unodc)) {

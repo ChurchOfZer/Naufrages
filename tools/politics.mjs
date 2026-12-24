@@ -62,13 +62,20 @@ export function timeline(dir) {
   return `<section class="po" id="po"><h2>Couleur politique depuis 1974</h2>${rows}<div class="r" aria-hidden="true"><span></span><div class="a">${[1980, 1990, 2000, 2010, 2020].map((y) => `<i style="left:${pct(x(y))}">${y}</i>`).join('')}</div></div><p class="t" id="po-t" aria-live="polite">${tone(`Gouvernement actuel : ${esc(now[3] || NAMES[now[2]])}${now[3] ? `, ${NAMES[now[2]]}` : ''}`)}, depuis ${when(now[0])}.${none ? ' Ce pays n’a pas eu de sénat sur la période.' : ''}</p><ul>${'GCDMNP-?'.split('').filter((c) => used.has(c)).map((c) => `<li><i class="${CLASS[c]}"></i><span>${tone(NAMES[c])}</span></li>`).join('')}</ul></section>`;
 }
 export const SCRIPT = `{const tone=${tone};const s=document.getElementById('po'),t=document.getElementById('po-t'),f=e=>{const b=e.target.closest('button');if(!b)return;s.querySelector('.on')?.classList.remove('on');b.classList.add('on');t.textContent=b.getAttribute('aria-label');t.innerHTML=tone(t.innerHTML)};for(const k of['pointerover','focusin','click'])s.addEventListener(k,f)}`;
-export const NOTE = '<b>Couleur politique</b> : parti du chef du gouvernement, ou du chef de l’État là où il dirige le gouvernement ; pour les chambres, le bloc majoritaire. Le classement gauche-droite vient de ParlGov et de V-Party (V-Dem, CC BY-SA), sinon de l’usage courant ; les années récentes sont classées à la main. Il simplifie : un même mot ne recouvre pas les mêmes politiques d’un pays ou d’une décennie à l’autre. Une proximité dans le temps avec une courbe ne prouve pas une cause.';
+export const NOTE = '<b>Couleur politique</b> : parti du chef du gouvernement, ou du chef de l’État là où il dirige le gouvernement ; pour les chambres, le bloc majoritaire. Le classement gauche-droite vient de ParlGov et de V-Party (V-Dem, CC BY-SA), sinon de l’usage courant ; les années récentes sont classées à la main. Il simplifie : un même mot ne recouvre pas les mêmes politiques d’un pays ou d’une décennie à l’autre. La ligne au bas de chaque graphique reprend celle du gouvernement. Une proximité dans le temps avec une courbe ne prouve pas une cause.';
 
 /** SVG rectangles of the government colours, for the small charts of the master page. x(year) gives the position of a 1 January. */
 export const strip = (dir, x, y, height, last = 2026) => joined(POLITICS[dir].gouvernement).map(([a, b, c]) => [a, Math.min(b, last), c]).filter(([a, b]) => b > a)
   .flatMap(([a, b, c]) => (c === 'M' ? [[a, b, 'G', y, height / 2], [a, b, 'D', y + height / 2, height / 2]] : [[a, b, c, y, height]]))
   .map(([a, b, c, y, height]) => `<rect class="f${CLASS[c]}" x="${+x(a).toFixed(1)}" y="${y}" width="${+(x(b) - x(a)).toFixed(1)}" height="${height}"/>`).join('');
 export const STRIP_CSS = `.fpg{fill:var(--pg)}.fpc{fill:var(--pc)}.fpd{fill:var(--pd)}.fpn{fill:var(--pn)}`;
+/** For the charts of a country page: a script that draws the line of governments below the curves. x(year) gives the position of a 1 January. */
+export const chartStrip = (dir) => {
+  // The colours are written in full: the page to embed elsewhere does not have the variables.
+  const tones = Object.fromEntries([...COLOURS.matchAll(/--p([gcdn]):(light-dark\([^)]*\))/g)].map((m) => [m[1].toUpperCase(), m[2]]));
+  const list = POLITICS[dir].gouvernement.filter((e) => 'GCDMN'.includes(e[2])).map(([a, b, c, label]) => [a, b, c, `Gouvernement, ${when(a)} – ${b === END ? 'aujourd’hui' : when(b)} : ${label ? `${label}, ` : ''}${c === 'N' ? 'sans parti' : NAMES[c]}`]);
+  return `const GOV=${JSON.stringify(list).replace(/</g, '\\u003c')},GT=${JSON.stringify(tones)},gov=(x,y,p=1974,q=2026)=>GOV.map(([a,b,c,l])=>{a=Math.max(a,p);b=Math.min(b,q);if(b<=a)return'';const r=(k,t,h)=>'<rect class="gv" x="'+x(a).toFixed(1)+'" y="'+t+'" width="'+(x(b)-x(a)).toFixed(1)+'" height="'+h+'" fill="'+GT[k]+'"><title>'+l.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</title></rect>';return c=='M'?r('G',y,2.5)+r('D',y+2.5,2.5):r(c,y,5)}).join('');`;
+};
 /** Years in power since 1974, by code. */
 export const years = (dir) => {
   const sum = { G: 0, D: 0 };

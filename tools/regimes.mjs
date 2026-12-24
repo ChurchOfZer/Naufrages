@@ -4,14 +4,17 @@
 export const YEAR = 2025;
 export const SOURCE = 'https://ourworldindata.org/grapher/political-regime';
 
-const ELECTORAL = ['Albanie', 'Algerie', 'Angola', 'Azerbaidjan', 'Benin', 'Bosnie-Herzegovine', 'Burundi', 'Cameroun', 'Centrafrique', 'Comores', 'Congo', 'Congo-RDC',
-  'Cote-d-Ivoire', 'Djibouti', 'Egypte', 'Ethiopie', 'Gabon', 'Georgie', 'Guinee-equatoriale', 'Hongrie', 'Inde', 'Indonesie', 'Irak', 'Iran',
-  'Kazakhstan', 'Liban', 'Mauritanie', 'Mexique', 'Mozambique', 'Ouganda', 'Pakistan', 'Philippines', 'Russie', 'Rwanda', 'Serbie', 'Sierra-Leone',
-  'Tanzanie', 'Tchad', 'Thailande', 'Togo', 'Tunisie', 'Turquie', 'Ukraine', 'Venezuela', 'Zambie', 'Zimbabwe'];
-const CLOSED = ['Arabie-saoudite', 'Bangladesh', 'Bielorussie', 'Burkina-Faso', 'Chine', 'Cuba', 'Emirats-arabes-unis', 'Erythree', 'Eswatini', 'Guinee',
-  'Guinee-Bissau', 'Koweit', 'Laos', 'Libye', 'Madagascar', 'Mali', 'Maroc', 'Niger', 'Oman', 'Qatar', 'Somalie', 'Soudan', 'Soudan-du-Sud', 'Viet-Nam',
-  'Yemen'];
-export const NOT_RATED = ['Andorre', 'Iles-Caimans', 'Liechtenstein', 'Monaco', 'Saint-Marin'];
+const ELECTORAL = ['Albanie', 'Algerie', 'Angola', 'Azerbaidjan', 'Benin', 'Bosnie-Herzegovine', 'Burundi', 'Cambodge', 'Cameroun', 'Centrafrique', 'Comores', 'Congo',
+  'Congo-RDC', 'Cote-d-Ivoire', 'Djibouti', 'Egypte', 'Ethiopie', 'Gabon', 'Georgie', 'Guinee-equatoriale', 'Hongrie', 'Inde', 'Indonesie', 'Irak',
+  'Iran', 'Kazakhstan', 'Kirghizistan', 'Liban', 'Mauritanie', 'Mexique', 'Mozambique', 'Nicaragua', 'Ouganda', 'Ouzbekistan', 'Pakistan',
+  'Papouasie-Nouvelle-Guinee', 'Philippines', 'Russie', 'Rwanda', 'Salvador', 'Serbie', 'Sierra-Leone', 'Singapour', 'Tadjikistan', 'Tanzanie', 'Tchad',
+  'Thailande', 'Togo', 'Tunisie', 'Turquie', 'Ukraine', 'Venezuela', 'Zambie', 'Zimbabwe'];
+const CLOSED = ['Afghanistan', 'Arabie-saoudite', 'Bahrein', 'Bangladesh', 'Bielorussie', 'Birmanie', 'Burkina-Faso', 'Chine', 'Cuba', 'Emirats-arabes-unis',
+  'Erythree', 'Eswatini', 'Guinee', 'Guinee-Bissau', 'Haiti', 'Jordanie', 'Koweit', 'Laos', 'Libye', 'Madagascar', 'Mali', 'Maroc', 'Niger', 'Oman',
+  'Palestine', 'Qatar', 'Somalie', 'Soudan', 'Soudan-du-Sud', 'Syrie', 'Turkmenistan', 'Viet-Nam', 'Yemen'];
+export const NOT_RATED = ['Andorre', 'Antigua-et-Barbuda', 'Bahamas', 'Belize', 'Brunei', 'Dominique', 'Grenade', 'Groenland', 'Iles-Caimans', 'Iles-Marshall', 'Kiribati',
+  'Liechtenstein', 'Micronesie', 'Monaco', 'Nauru', 'Palaos', 'Saint-Christophe-et-Nieves', 'Saint-Marin', 'Saint-Vincent-et-les-Grenadines',
+  'Sainte-Lucie', 'Samoa', 'Tonga', 'Tuvalu'];
 
 /** "autocratie électorale", "autocratie fermée", or undefined for a democracy or a country V-Dem does not rate. */
 export const regime = (dir) => (ELECTORAL.includes(dir) ? 'autocratie électorale' : CLOSED.includes(dir) ? 'autocratie fermée' : undefined);

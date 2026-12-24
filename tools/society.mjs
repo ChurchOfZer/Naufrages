@@ -34,6 +34,8 @@ const RATES = new Function(`return ${fs.readFileSync(path.join(DIR, '../devises.
 
 const wb = (f) => { const o = {}; for (const r of json(f)[1]) put(o, r.countryiso3code, +r.date, r.value); return o; };
 const POP = wb('wb_pop.json'), NET = wb('wb_netm.json'), PCAP = wb('wb_pcap.json');
+// The World Bank counts Palestine in dollars, and its wages are in shekels: about 3.6 for a dollar, enough to reject impossible salaries.
+for (const y in PCAP.PSE) PCAP.PSE[y] *= 3.6;
 // Taiwan is not in the figures of the World Bank: taken from the same UN tables (World Population Prospects 2024).
 { const t = json('wpp_twn.json'); NET.TWN = t.solde; POP.TWN = t.pop; }
 // Surveys made before three zeros were removed: [first year already in the new currency].
@@ -54,7 +56,7 @@ for (const iso in EUROSTAT) if (Object.keys(EUROSTAT[iso]).length > Object.keys(
 
 // ---- Crime, per 100,000 people
 const ALIAS = { 'Bolivia (Plurinational State of)': 'BOL', 'Cabo Verde': 'CPV', 'Côte d’Ivoire': 'CIV', Egypt: 'EGY', 'Iraq (Central Iraq)': '', 'Kosovo under UNSCR 1244': 'XKX', 'Netherlands (Kingdom of the)': 'NLD', 'Republic of Korea': 'KOR',
-  'Republic of Moldova': 'MDA', Slovakia: 'SVK', Türkiye: 'TUR', 'United Republic of Tanzania': 'TZA', 'United States of America': 'USA', 'Venezuela (Bolivarian Republic of)': 'VEN', Yemen: 'YEM', 'Sao Tome and Principe': 'STP', 'United Kingdom (England and Wales)': 'E&W' };
+  'Republic of Moldova': 'MDA', Slovakia: 'SVK', Türkiye: 'TUR', 'United Republic of Tanzania': 'TZA', 'United States of America': 'USA', 'Venezuela (Bolivarian Republic of)': 'VEN', Yemen: 'YEM', 'Sao Tome and Principe': 'STP', 'United Kingdom (England and Wales)': 'E&W', 'Brunei Darussalam': 'BRN', Kyrgyzstan: 'KGZ', 'State of Palestine': 'PSE', 'Syrian Arab Republic': 'SYR', Myanmar: 'MMR', 'Timor-Leste': 'TLS', Bahamas: 'BHS', 'Micronesia (Federated States of)': 'FSM', 'Saint Kitts and Nevis': 'KNA', 'Saint Lucia': 'LCA', 'Saint Vincent and the Grenadines': 'VCT' };
 const EW = (y) => ({ 1974: 49.2 }[y] ?? 49.2 + (y > 1985 ? (y - 1985) * 0.21 : 0) + (y > 2005 ? (y - 2005) * 0.2 : 0)) * 1e6; // England and Wales, within 2 % of the ONS estimates
 const HOM = {}, OFF = {}, unknown = new Set();
 for (const [, iso, y, v] of rows(read('owid_unodc.csv')).slice(1)) if (iso) put(HOM, iso, +y, v);
@@ -122,7 +124,7 @@ const HAND = {};
 const LEADERS = {};
 {
   const W = { Germany: 'DEU', 'Kingdom of Denmark': 'DNK', 'Congo, Democratic Republic of the': 'COD', 'Republic of Congo': 'COG', 'Ivory Coast': 'CIV', 'Cape Verde': 'CPV', 'Czech Republic': 'CZE', Egypt: 'EGY', 'Gambia, The': 'GMB', Iran: 'IRN', Laos: 'LAO', Russia: 'RUS', Slovakia: 'SVK', 'South Korea': 'KOR',
-    'São Tomé and Príncipe': 'STP', Taiwan: 'TWN', Turkey: 'TUR', Venezuela: 'VEN', Vietnam: 'VNM', Yemen: 'YEM', Kosovo: 'XKX' };
+    'São Tomé and Príncipe': 'STP', Taiwan: 'TWN', Turkey: 'TUR', Venezuela: 'VEN', Vietnam: 'VNM', Yemen: 'YEM', Kosovo: 'XKX', Brunei: 'BRN', Burma: 'MMR', Myanmar: 'MMR', Kyrgyzstan: 'KGZ', Palestine: 'PSE', Syria: 'SYR', 'East Timor': 'TLS', 'Timor-Leste': 'TLS', 'Bahamas, The': 'BHS', Bahamas: 'BHS', 'The Bahamas': 'BHS', 'Federated States of Micronesia': 'FSM', Micronesia: 'FSM', 'Saint Kitts and Nevis': 'KNA', 'Saint Lucia': 'LCA', 'Saint Vincent and the Grenadines': 'VCT' };
   for (const l of read('wpsal.txt').split('\n')) {
     const [n, a, b] = l.split('\t').map((s) => s.trim()), iso = W[n] ?? NAME[n];
     if (!iso || LEADERS[iso]) continue;

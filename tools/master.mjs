@@ -28,7 +28,7 @@ const SERIES = {
   depenses: { colour: '#ee7fac', name: 'Dépenses publiques', label: /^Dépenses publiques/ },
 };
 const PIB = '#7a868d';
-const NO_CLOCK = { Argentine: 'monnaie trop instable', Zimbabwe: 'monnaie trop instable', Venezuela: 'dette non publiée depuis 2015', Yemen: 'dette non publiée depuis 2015', Erythree: 'dette non publiée depuis 2019', Monaco: 'l’État n’a pas de dette', Cuba: 'dette totale non publiée' };
+const NO_CLOCK = { Argentine: 'monnaie trop instable', Zimbabwe: 'monnaie trop instable', Venezuela: 'dette non publiée depuis 2015', Yemen: 'dette non publiée depuis 2015', Erythree: 'dette non publiée depuis 2019', Monaco: 'l’État n’a pas de dette', Syrie: 'dette non publiée depuis 2010', Groenland: 'dette non publiée', Cuba: 'dette totale non publiée' };
 
 const num = (s) => parseFloat(s.replace(',', '.'));
 
@@ -174,7 +174,7 @@ const facts = (c) => ALWAYS.map((k) => by[k]).map((k, n) => {
   return `<li${n ? '' : ' class="q"'} data-f="${k.key}"><i></i><span>${k.name}${v != null && year !== k.usual ? ` (${year})` : ''}${k.key === 'i' && c.dir === 'Monaco' ? ' (France)' : ''}</span><b>${v != null ? show(v, k.unit) : c.dir === 'Monaco' && k.key === 'q' ? 'pas de dette' : k.key === 'q' ? 'non publiée' : 'non publié'}</b></li>`;
 }).join('');
 // Long names may be cut here when a tile is narrow.
-const HYPHENS = ['Azer|baïdjan', 'Bangla|desh', 'Biélo|russie', 'Herzé|govine', 'Indo|nésie', 'Kazakh|stan', 'Liechten|stein', 'Luxem|bourg', 'Macé|doine', 'Mauri|tanie', 'Mozam|bique', 'Mada|gascar', 'Monté|négro', 'Philip|pines', 'Thaï|lande', 'Zim|babwe'];
+const HYPHENS = ['Papoua|sie', 'Domini|caine', 'Christo|phe', 'Grena|dines', 'Micro|nésie', 'Guaté|mala', 'Nica|ragua', 'Afgha|nistan', 'Kirghi|zistan', 'Ouzbé|kistan', 'Tadji|kistan', 'Turkmé|nistan', 'Azer|baïdjan', 'Bangla|desh', 'Biélo|russie', 'Herzé|govine', 'Indo|nésie', 'Kazakh|stan', 'Liechten|stein', 'Luxem|bourg', 'Macé|doine', 'Mauri|tanie', 'Mozam|bique', 'Mada|gascar', 'Monté|négro', 'Philip|pines', 'Thaï|lande', 'Zim|babwe'];
 const cell = (c) => {
   const until = c.mainLabel[2]; // "(2024)" when the series stops early
   return `<li class="c"${keys(c)}><h2><a href="${c.dir}/">${flag(c.dir, 18, '')}<span>${HYPHENS.reduce((n, h) => n.replace(h.replace('|', ''), h.replace('|', '&shy;')), c.name)}</span>${regime(c.dir) ? crown(18, `Pas une démocratie : ${regime(c.dir)}`) : ''}</a></h2><span class="y">depuis ${c.since}</span>
@@ -184,8 +184,8 @@ ${clock(c)}</li>`;
 };
 
 // Maps. Small countries get a dot, or a larger invisible area to aim at.
-const DOTS = { world: { 'Iles-Caimans': 3.2, Liechtenstein: 1.9, Monaco: 1.9, Andorre: 1.9, 'Saint-Marin': 1.9, Malte: 1.9, Comores: 2.6, Maurice: 2.6, Seychelles: 2.6, 'Sao-Tome-et-Principe': 2.6, 'Cap-Vert': 2.6 }, europe: { Liechtenstein: 4.5, Monaco: 4, Andorre: 4, 'Saint-Marin': 4, Malte: 4 } };
-const AIM = { world: { 'Iles-Caimans': 9, Koweit: 8, Taiwan: 9, 'Costa-Rica': 7, Georgie: 7, 'Emirats-arabes-unis': 7, Qatar: 6, Liban: 6, Rwanda: 6, Comores: 8, Maurice: 9, Seychelles: 9, 'Sao-Tome-et-Principe': 7, 'Cap-Vert': 9, Chypre: 5, Gambie: 5, Djibouti: 5, Eswatini: 6, Lesotho: 6, 'Guinee-Bissau': 5, 'Guinee-equatoriale': 6, Burundi: 6 }, europe: { Luxembourg: 9, Liechtenstein: 8, Monaco: 8, Andorre: 8, 'Saint-Marin': 8, Malte: 8, Kosovo: 7 } };
+const DOTS = { world: { 'Iles-Caimans': 3.2, Liechtenstein: 1.9, Monaco: 1.9, Andorre: 1.9, 'Saint-Marin': 1.9, Malte: 1.9, Comores: 2.6, Maurice: 2.6, Seychelles: 2.6, 'Sao-Tome-et-Principe': 2.6, 'Cap-Vert': 2.6, Bahrein: 1.9, Maldives: 2.6, Singapour: 2.2, 'Antigua-et-Barbuda': 1.1, Dominique: 1.1, Grenade: 1.1, 'Saint-Christophe-et-Nieves': 1.1, 'Sainte-Lucie': 1.1, 'Saint-Vincent-et-les-Grenadines': 1.1, Barbade: 1.1, 'Trinite-et-Tobago': 1.4, Kiribati: 2.2, Micronesie: 2.2, 'Iles-Marshall': 2.2, Palaos: 2.2, Nauru: 2.2, Tuvalu: 2.2, Tonga: 2.2, Samoa: 2.2 }, europe: { Liechtenstein: 4.5, Monaco: 4, Andorre: 4, 'Saint-Marin': 4, Malte: 4 } };
+const AIM = { world: { 'Iles-Caimans': 9, Koweit: 8, Taiwan: 9, 'Costa-Rica': 7, Georgie: 7, 'Emirats-arabes-unis': 7, Qatar: 6, Liban: 6, Rwanda: 6, Comores: 8, Maurice: 9, Seychelles: 9, 'Sao-Tome-et-Principe': 7, 'Cap-Vert': 9, Chypre: 5, Gambie: 5, Djibouti: 5, Eswatini: 6, Lesotho: 6, 'Guinee-Bissau': 5, 'Guinee-equatoriale': 6, Burundi: 6, Bahrein: 5, Maldives: 9, Singapour: 8, Brunei: 7, Palestine: 3.5, Israel: 4, Bhoutan: 6, 'Timor-oriental': 8, 'Antigua-et-Barbuda': 1.5, Dominique: 1.5, Grenade: 1.5, 'Saint-Christophe-et-Nieves': 1.5, 'Sainte-Lucie': 1.5, 'Saint-Vincent-et-les-Grenadines': 1.5, Barbade: 1.5, 'Trinite-et-Tobago': 4, Jamaique: 5, Bahamas: 6, Belize: 3.5, Salvador: 3.5, Haiti: 4, Fidji: 7, 'Iles-Salomon': 7, Vanuatu: 8, Kiribati: 8, Micronesie: 8, 'Iles-Marshall': 8, Palaos: 8, Nauru: 8, Tuvalu: 8, Tonga: 8, Samoa: 8 }, europe: { Luxembourg: 9, Liechtenstein: 8, Monaco: 8, Andorre: 8, 'Saint-Marin': 8, Malte: 8, Kosovo: 7 } };
 function map(kind, title) {
   const m = MAP[kind], on = Object.keys(names).filter((d) => m.c[d] || DOTS[kind][d]);
   // Québec lies on top of Canada; the countries with a dot come last, on top of their neighbours.
@@ -202,7 +202,7 @@ const missing = Object.keys(names).filter((d) => !MAP.world.c[d] && !DOTS.world[
 if (missing.length) throw new Error(`Not on the world map: ${missing}`);
 
 const count = list.length - 1; // without Québec
-const WORDS = { 149: 'Cent quarante-neuf', 52: 'Cinquante-deux', 55: 'Cinquante-cinq', 96: 'Quatre-vingt-seize', 97: 'Quatre-vingt-dix-sept' };
+const WORDS = { 197: 'Cent quatre-vingt-dix-sept', 168: 'Cent soixante-huit', 149: 'Cent quarante-neuf', 52: 'Cinquante-deux', 55: 'Cinquante-cinq', 96: 'Quatre-vingt-seize', 97: 'Quatre-vingt-dix-sept' };
 const some = WORDS[count] || String(count);
 const description = `Dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, couleur politique, armée, police, aide internationale et liberté économique de ${some.toLowerCase()} pays et du Québec, année par année, de 1974 à 2025.`;
 // Picture shown by social networks under a link to this page, made by preview.mjs. Its address changes with it, so that they fetch the new one.

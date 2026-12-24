@@ -109,6 +109,39 @@ const CURRENCIES = {
   SDG: ['SDN', 'Livre soudanaise', 'livres soudanaises', 'SDG', 1, -1],
   TZS: ['TZA', 'Shilling tanzanien', 'shillings tanzaniens', 'TSh', 0],
   ZMW: ['ZMB', 'Kwacha zambien', 'kwachas zambiens', 'K', 0],
+  AFN: ['AFG', 'Afghani', 'afghanis', 'Af', 0],
+  BHD: ['BHR', 'Dinar bahreïnien', 'dinars bahreïniens', 'BHD', 0],
+  BTN: ['BTN', 'Ngultrum', 'ngultrums', 'Nu', 0],
+  MMK: ['MMR', 'Kyat', 'kyats', 'MMK', 0],
+  BND: ['BRN', 'Dollar de Brunei', 'dollars de Brunei', 'B$', 0],
+  KHR: ['KHM', 'Riel', 'riels', 'KHR', 0],
+  ILS: ['ISR', 'Shekel', 'shekels', '₪', 0],
+  JOD: ['JOR', 'Dinar jordanien', 'dinars jordaniens', 'JD', 0],
+  KGS: ['KGZ', 'Som kirghiz', 'soms kirghiz', 'KGS', 0],
+  MVR: ['MDV', 'Rufiyaa', 'rufiyaas', 'Rf', 1],
+  UZS: ['UZB', 'Soum ouzbek', 'soums ouzbeks', 'UZS', 0],
+  SGD: ['SGP', 'Dollar de Singapour', 'dollars de Singapour', 'S$', 0],
+  LKR: ['LKA', 'Roupie srilankaise', 'roupies srilankaises', 'Rs', 1],
+  SYP: ['SYR', 'Livre syrienne', 'livres syriennes', '£S', 1, -1],
+  TJS: ['TJK', 'Somoni', 'somonis', 'TJS', 0],
+  TMT: ['TKM', 'Manat turkmène', 'manats turkmènes', 'TMT', 0],
+  XCD: ['ATG', 'Dollar des Caraïbes orientales', 'dollars des Caraïbes orientales', 'EC$', 0],
+  BSD: ['BHS', 'Dollar des Bahamas', 'dollars des Bahamas', 'BSD', 0],
+  BBD: ['BRB', 'Dollar de la Barbade', 'dollars de la Barbade', 'Bds$', 0],
+  BZD: ['BLZ', 'Dollar de Belize', 'dollars de Belize', 'BZ$', 0],
+  FJD: ['FJI', 'Dollar des Fidji', 'dollars des Fidji', 'FJ$', 0],
+  GTQ: ['GTM', 'Quetzal', 'quetzals', 'Q', 0],
+  HTG: ['HTI', 'Gourde', 'gourdes', 'HTG', 1],
+  HNL: ['HND', 'Lempira', 'lempiras', 'HNL', 0],
+  SBD: ['SLB', 'Dollar des Îles Salomon', 'dollars des Îles Salomon', 'SI$', 0],
+  JMD: ['JAM', 'Dollar jamaïcain', 'dollars jamaïcains', 'J$', 0],
+  NIO: ['NIC', 'Cordoba', 'cordobas', 'C$', 0],
+  PGK: ['PNG', 'Kina', 'kinas', 'PGK', 0],
+  DOP: ['DOM', 'Peso dominicain', 'pesos dominicains', 'RD$', 0],
+  WST: ['WSM', 'Tala', 'talas', 'WS$', 0],
+  TOP: ['TON', 'Paanga', 'paangas', 'T$', 0],
+  TTD: ['TTO', 'Dollar de Trinité-et-Tobago', 'dollars de Trinité-et-Tobago', 'TT$', 0],
+  VUV: ['VUT', 'Vatu', 'vatus', 'VUV', 0],
   UGX: ['UGA', 'Shilling ougandais', 'shillings ougandais', 'USh', 0],
   PEN: ['PER', 'Sol péruvien', 'sols péruviens', 'S/', 0],
   BDT: ['BGD', 'Taka', 'takas', 'Tk', 0],
@@ -136,7 +169,7 @@ const OLD = { SLE: [1980, 1000] };
 const BY_HAND = { CUP: (y) => ({ 2021: 27.6, 2022: 32, 2023: 43.5, 2024: 57, 2025: 58.4 }[y] ?? (y < 2021 ? 1 : null)) };
 // Last year in which the official rate was far from the one really applied.
 const FICTION = { CNY: 1993, CLP: 1982, PYG: 1988, LYD: 1997, ETB: 1992, UAH: 1995, GEL: 1995, IRR: 2001, IQD: 1990, BRL: 1985,
-  PEN: 1989, BOB: 1985, EGP: 1990, NGN: 1988, RON: 1989, GHS: 1985, UGX: 1983, LAK: 1988, KZT: 1993, BYN: 1991, VND: 1988 };
+  PEN: 1989, BOB: 1985, EGP: 1990, NGN: 1988, RON: 1989, GHS: 1985, UGX: 1983, LAK: 1988, KZT: 1993, BYN: 1991, VND: 1988, MMK: 1997, KHR: 1992 };
 const UNKNOWN = { IQD: [1991, 1999] }; // embargo: no usable rate
 // Before the euro, amounts on these pages are national currency divided by the fixed euro rate:
 // each country needs its own yearly rate until it joined. [country the rates come from, first year in euros, last year taken from the World Bank]
@@ -210,6 +243,8 @@ for (const [code, [iso, name, plural, sign, feminine, main = 0]] of Object.entri
     if (t >= UNKNOWN[code]?.[0] && t <= UNKNOWN[code][1]) y[i] = null;
     if (OLD[code] && t >= OLD[code][0] && y[i]) y[i] = short(y[i] / OLD[code][1]);
   });
+  // Syria: no source gives a yearly rate after 2022; its last one is the rate of the day, still in pounds from before the two zeros removed in 2026.
+  if (code === 'SYP') y[51] ??= short(latest.usd.syp);
   if (!y[51]) throw new Error(`${code}: no rate for 2025`);
   const now = NO_LATEST.includes(code) ? null : PEGGED[code] ?? latest.usd[code.toLowerCase()];
   if (!now && main !== -1) throw new Error(`${code}: no latest rate`);

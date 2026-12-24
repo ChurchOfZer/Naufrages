@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SOURCE } from './countries.mjs';
+import { chartStrip } from './politics.mjs';
 import { COMPARED, POLICE, WORLD, killedRate } from './police.mjs';
 import { MEMBER, rules } from './rules.mjs';
 import { HELPERS as PAY, SOCIETY, TITLES as SOCIAL, charts as social, notes as socialNotes } from './social.mjs';
@@ -73,7 +74,7 @@ export function indicators(dir) {
 }
 
 // Countries without an army: what there is instead.
-const NO_ARMY = { 'Costa-Rica': 'Le Costa Rica n’a plus d’armée depuis 1948.', Islande: 'L’Islande n’a pas d’armée.', Andorre: 'Andorre n’a pas d’armée : la France et l’Espagne assurent sa défense.', Liechtenstein: 'Le Liechtenstein n’a plus d’armée depuis 1868.', Monaco: 'La France assure la défense de Monaco.', 'Iles-Caimans': 'Le Royaume-Uni assure la défense des îles Caïmans.', Quebec: 'L’armée relève du gouvernement fédéral : voir la page Canada.' };
+const NO_ARMY = { 'Costa-Rica': 'Le Costa Rica n’a plus d’armée depuis 1948.', Islande: 'L’Islande n’a pas d’armée.', Andorre: 'Andorre n’a pas d’armée : la France et l’Espagne assurent sa défense.', Liechtenstein: 'Le Liechtenstein n’a plus d’armée depuis 1868.', Monaco: 'La France assure la défense de Monaco.', Groenland: 'Le Danemark assure la défense du Groenland.', Dominique: 'La Dominique n’a pas d’armée.', Grenade: 'La Grenade n’a pas d’armée.', 'Sainte-Lucie': 'Sainte-Lucie n’a pas d’armée.', 'Saint-Vincent-et-les-Grenadines': 'Saint-Vincent-et-les-Grenadines n’a pas d’armée.', Kiribati: 'Kiribati n’a pas d’armée.', 'Iles-Salomon': 'Les Îles Salomon n’ont pas d’armée.', Nauru: 'Nauru n’a pas d’armée.', Samoa: 'Les Samoa n’ont pas d’armée.', Tuvalu: 'Les Tuvalu n’ont pas d’armée.', Vanuatu: 'Le Vanuatu n’a pas d’armée, seulement une force paramilitaire.', 'Iles-Marshall': 'Les États-Unis assurent la défense des Îles Marshall.', Micronesie: 'Les États-Unis assurent la défense de la Micronésie.', Palaos: 'Les États-Unis assurent la défense des Palaos.', 'Iles-Caimans': 'Le Royaume-Uni assure la défense des îles Caïmans.', Quebec: 'L’armée relève du gouvernement fédéral : voir la page Canada.' };
 const EAST = ['Bulgarie', 'Estonie', 'Hongrie', 'Lituanie', 'Pologne', 'Roumanie', 'Russie', 'Tchequie'];
 const DISCREET = { Bresil: 'Le Brésil', Chine: 'La Chine', Inde: 'L’Inde', Russie: 'La Russie' };
 const years = (o) => { const k = Object.keys(o).map(Number).filter((y) => y >= FIRST && y <= LAST); return [k[0], k.at(-1)]; };
@@ -234,12 +235,16 @@ export function render(dir, html, { out, v }) {
   if (at < 0) throw new Error(`${dir}: no chart on taxes`);
   // The chart of the freedom day follows the one on taxes; the others come last. Removing them gives the original file back.
   const body = lines.slice(0, at + 1).join('\n'), tail = lines.slice(at + 1).join('\n');
-  html = `${html.slice(0, start - 10)}${wrap((html.includes('window.DV={') ? '' : `const DV={on:0,unit:${read(dir).unit},sym:${read(dir).sym},k:v=>v,n:v=>v};`) + HELPERS)}\n${html.slice(start - 10, start)}${body}\n${wrap(js(['jour', jour]))}\n${tail}${alone ? '\n' : ''}${wrap(`${tail.endsWith(',') ? '' : ',\n'}${more}`)}${alone ? '\n' : ''}${html.slice(end)}`;
+  html = `${html.slice(0, start - 10)}${wrap((html.includes('window.DV={') ? '' : `const DV={on:0,unit:${read(dir).unit},sym:${read(dir).sym},k:v=>v,n:v=>v};`) + HELPERS + chartStrip(dir))}\n${html.slice(start - 10, start)}${body}\n${wrap(js(['jour', jour]))}\n${tail}${alone ? '\n' : ''}${wrap(`${tail.endsWith(',') ? '' : ',\n'}${more}`)}${alone ? '\n' : ''}${html.slice(end)}`;
   html = once(html, "v==n?'n. d.':", `v==n?'n. d.':${wrap("u=='sal'?salf(v):u=='pm'?nf(v,v<10?2:v<100?1:0):u=='jour'?jour(v)+' ('+(v<100?nf(v,1)+' %':'plus de 100 %')+')':u=='note'?nf(v,2):u=='taux'?nf(v,2)+' %':u=='e'&&v&&/armee|aide|foncier/.test(PID)&&Math.abs(v)<(un.value=='g'?.095:.95)?small(v):")}`, dir);
   html = once(html, '[s,mx]=nice(', `[s,mx]=${wrap(AXIS)}nice(`, dir);
   html = once(html, 'text-anchor="end">${nf(v,v%1?', `text-anchor="end">\${${wrap("p.u=='sal'?(v>=1e6?nf(v/1e6,s<1e5?2:s<1e6?1:0)+' M':v>=1e4?nf(v/1e3)+' k':nf(v,v%1?1:0)):p.u=='jour'?MO[Math.round(v*.12)]:p.u=='taux'||p.u=='e'&&s<.5&&/armee|aide|foncier/.test(p.id)?nf(v,v?digits(s):0):")}nf(v,v%1?`, dir);
   html = once(html, 'const draw=p=>{', `const draw=p=>{${wrap('if(p.b)return bars(p);')}`, dir);
   html = once(html, "(p.u=='%'||p.u=='e'&&un.value=='g')", `(${wrap("p.u=='taux'||")}p.u=='%'||p.u=='e'&&un.value=='g')`, dir);
+  // The line of governments, between the curves and the years. A value stands in the middle of its year.
+  html = once(html, 'e.innerHTML=g+xax(e,h)', `e.innerHTML=g+${wrap('gov(t=>X(e,t-.5),H+3)+')}xax(e,h)`, dir);
+  const base = html.match(/,x=t=>ML-\w+\+\(t-(BASE|\d{4})\)/)[1];
+  html = once(html, 'e.innerHTML=g}', `e.innerHTML=g${wrap(`+gov(t=>x(t-.5),H+3,${base}+.5,2025.5)`)}}`, dir);
   // The oldest page cannot draw a line across missing years.
   if (html.includes('else seg(a).forEach(')) html = once(html, 'else seg(a).forEach(', `else ${wrap('(q[5]?{forEach:f=>f(seg(a).flat())}:')}seg(a)${wrap(')')}.forEach(`, dir);
   html = once(html, "conv=(v,i,u)=>v==n?n:", `conv=(v,i,u)=>v==n?n:${wrap("u=='sal'?sal(v,i):")}`, dir);

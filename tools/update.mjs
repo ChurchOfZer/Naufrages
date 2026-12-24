@@ -125,7 +125,7 @@ const plain = (s) => s.replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, '
 console.log('\nBy hand: figures and sources of the pages');
 for (const [dir, [, from]] of Object.entries(SOURCE)) {
   const p = PAGES[dir], laws = clocks(dir).columns ?? [];
-  if (!laws.length && (from !== 'hand' || dir === 'Monaco')) continue;
+  if (!laws.length && (from !== 'hand' || dir === 'Monaco' || dir === 'Groenland')) continue;
   const notes = [...fs.readFileSync(path.join(ROOT, dir, 'index.html'), 'utf8').replace(/<!--clocks-->[\s\S]*?<!--\/clocks-->/g, '').matchAll(/<li><b>([\s\S]*?)<\/li>/g)].map((m) => plain(m[1]));
   console.log(`\n${dir}`);
   for (const [name, values] of laws) console.log(`  "${name}": ${values.map(([y, v]) => `${y} = ${v}`).join(', ')}`);

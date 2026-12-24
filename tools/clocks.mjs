@@ -164,12 +164,19 @@ export const PAGES = {
   'Soudan-du-Sud': { share: [10397.902504e9, 24450.339667e9], cur: ['SSP', 'de livres'], note: `${SHARE('livres')} ${NO_LAWS}` },
   Soudan: { share: [53487.232884e9, 108846.902215e9], cur: ['SDG', 'de livres'], note: `${SHARE('livres')} ${NO_LAWS}` },
   Yemen: { note: `Pas de compteur pour la dette : la série du FMI s’arrête en 2015. ${NO_LAWS}` },
+  Syrie: { note: `Pas de compteur pour la dette : la série du FMI s’arrête en 2010. ${NO_LAWS}` },
+  Groenland: { note: `Pas de compteur pour la dette : aucune série annuelle n’est publiée. ${NO_LAWS}` },
+  Kirghizistan: { share: [1582.792e9, 1976.3894e9], cur: ['KGS', 'de soms'], note: `${SHARE('soms')} ${NO_LAWS}` },
+  Ouzbekistan: { share: [1535431.745e9, 1849650.007e9], cur: ['UZS', 'de soums'], note: `${SHARE('soums')} ${NO_LAWS}` },
+  Tadjikistan: { share: [155.783168e9, 175.623712e9], cur: ['TJS', 'de somonis'], note: `${SHARE('somonis')} ${NO_LAWS}` },
+  Turkmenistan: { share: [240.362569e9, 270.89323e9], cur: ['TMT', 'de manats'], note: `${SHARE('manats')} ${NO_LAWS}` },
 };
 
 const NEW = {};
-// Budgets from April to March, or from July to June.
-const OFFSET = ['Botswana', 'Eswatini', 'Lesotho', 'Namibie', 'Kenya', 'Maurice', 'Tanzanie'];
-for (const [note, list] of [[NO_LAWS, 'Angola:Kz:de kwanzas, Armenie:AMD:de drams, Azerbaidjan:AZN:de manats, Benin:CFA, Botswana:P:de pulas, Burkina-Faso:CFA, Burundi:FBu:de francs, Cameroun:CFA, Cap-Vert:Esc:d’escudos, Centrafrique:CFA, Chypre:EUR, Comores:FC:de francs, Congo:CFA, Congo-RDC:FC:de francs, Cote-d-Ivoire:CFA, Djibouti:Fdj:de francs, Equateur:$ US:de dollars, Eswatini:E:d’emalangeni, Gabon:CFA, Gambie:D:de dalasis, Guinee:FG:de francs, Guinee-Bissau:CFA, Guinee-equatoriale:CFA, Guyana:G$:de dollars, Kenya:KSh:de shillings, Kosovo:EUR, Lesotho:M:de maloti, Lettonie:EUR, Liberia:$ US:de dollars, Macedoine-du-Nord:MKD:de denars, Malawi:MK:de kwachas, Malte:EUR, Maurice:Rs:de roupies, Mauritanie:UM:d’ouguiyas, Moldavie:MDL:de lei, Mozambique:MT:de meticals, Namibie:N$:de dollars, Saint-Marin:EUR, Sao-Tome-et-Principe:Db:de dobras, Serbie:RSD:de dinars, Seychelles:SR:de roupies, Sierra-Leone:Le:de leones, Slovaquie:EUR, Soudan:SDG:de livres, Soudan-du-Sud:SSP:de livres, Suriname:Sr$:de dollars, Tanzanie:TSh:de shillings, Tchad:CFA, Tunisie:DT:de dinars, Uruguay:$ ur.:de pesos, Zambie:K:de kwachas']])
+// Budgets from April to March, from July to June, from August to July or from October to September.
+const OFFSET = ['Botswana', 'Eswatini', 'Lesotho', 'Namibie', 'Kenya', 'Maurice', 'Tanzanie', 'Bhoutan', 'Birmanie', 'Brunei', 'Singapour',
+  'Bahamas', 'Barbade', 'Belize', 'Dominique', 'Fidji', 'Haiti', 'Iles-Marshall', 'Jamaique', 'Micronesie', 'Nauru', 'Palaos', 'Sainte-Lucie', 'Samoa', 'Tonga', 'Trinite-et-Tobago'];
+for (const [note, list] of [[NO_LAWS, 'Antigua-et-Barbuda:EC$:de dollars, Bahamas:BSD:de dollars, Barbade:Bds$:de dollars, Belize:BZ$:de dollars, Dominique:EC$:de dollars, Fidji:FJ$:de dollars, Grenade:EC$:de dollars, Guatemala:Q:de quetzals, Haiti:HTG:de gourdes, Honduras:HNL:de lempiras, Iles-Marshall:$ US:de dollars, Iles-Salomon:SI$:de dollars, Jamaique:J$:de dollars, Kiribati:A$:de dollars, Micronesie:$ US:de dollars, Nauru:A$:de dollars, Nicaragua:C$:de cordobas, Palaos:$ US:de dollars, Papouasie-Nouvelle-Guinee:PGK:de kinas, Republique-dominicaine:RD$:de pesos, Saint-Christophe-et-Nieves:EC$:de dollars, Sainte-Lucie:EC$:de dollars, Saint-Vincent-et-les-Grenadines:EC$:de dollars, Salvador:$ US:de dollars, Samoa:WS$:de talas, Tonga:T$:de paangas, Trinite-et-Tobago:TT$:de dollars, Tuvalu:A$:de dollars, Vanuatu:VUV:de vatus, Afghanistan:AFN:d’afghanis, Bahrein:BD:de dinars, Bhoutan:Nu:de ngultrums, Birmanie:K:de kyats, Brunei:B$:de dollars, Cambodge:KHR:de riels, Israel:₪:de shekels, Jordanie:JD:de dinars, Maldives:MVR:de rufiyaas, Palestine:₪:de shekels, Singapour:S$:de dollars, Sri-Lanka:Rs:de roupies, Timor-oriental:$ US:de dollars, Angola:Kz:de kwanzas, Armenie:AMD:de drams, Azerbaidjan:AZN:de manats, Benin:CFA, Botswana:P:de pulas, Burkina-Faso:CFA, Burundi:FBu:de francs, Cameroun:CFA, Cap-Vert:Esc:d’escudos, Centrafrique:CFA, Chypre:EUR, Comores:FC:de francs, Congo:CFA, Congo-RDC:FC:de francs, Cote-d-Ivoire:CFA, Djibouti:Fdj:de francs, Equateur:$ US:de dollars, Eswatini:E:d’emalangeni, Gabon:CFA, Gambie:D:de dalasis, Guinee:FG:de francs, Guinee-Bissau:CFA, Guinee-equatoriale:CFA, Guyana:G$:de dollars, Kenya:KSh:de shillings, Kosovo:EUR, Lesotho:M:de maloti, Lettonie:EUR, Liberia:$ US:de dollars, Macedoine-du-Nord:MKD:de denars, Malawi:MK:de kwachas, Malte:EUR, Maurice:Rs:de roupies, Mauritanie:UM:d’ouguiyas, Moldavie:MDL:de lei, Mozambique:MT:de meticals, Namibie:N$:de dollars, Saint-Marin:EUR, Sao-Tome-et-Principe:Db:de dobras, Serbie:RSD:de dinars, Seychelles:SR:de roupies, Sierra-Leone:Le:de leones, Slovaquie:EUR, Soudan:SDG:de livres, Soudan-du-Sud:SSP:de livres, Suriname:Sr$:de dollars, Tanzanie:TSh:de shillings, Tchad:CFA, Tunisie:DT:de dinars, Uruguay:$ ur.:de pesos, Zambie:K:de kwachas']])
   for (const s of list.split(', ')) { const [dir, sign, words] = s.split(':'); NEW[dir] = { debt: TOTAL, cur: sign === 'CFA' ? CFA : sign === 'EUR' ? EUR : [sign, words], note: OFFSET.includes(dir) ? `L’exercice budgétaire ne suit pas l’année civile : la date du dernier chiffre est approximative. ` : note }; }
 // Written once their page exists.
 for (const dir in NEW) if (!PAGES[dir] && fs.existsSync(path.join(ROOT, dir, 'index.html'))) PAGES[dir] = NEW[dir];
@@ -376,7 +383,10 @@ export function render(dir, html) {
     t = once(t, 'align-items:center;font-size:14px;font-weight:600}', 'align-items:center;gap:18px;font-size:14px;font-weight:600}.lt a{line-height:38px}', dir);
   }
   t = once(t, '</head><body>', `</head><body><!--clocks-->${topBar('../')}<!--/clocks-->`, dir);
-  t = once(t, '</title>', `</title>\n${preview(dir, t)}`, dir);
+  // Only the first one is the title of the page: the lines of governments under the charts have tooltips written with the same tag.
+  if (!/<title>[^<]*<\/title>/.test(t)) throw new Error(`${dir}: no title`);
+  const head = preview(dir, t);
+  t = t.replace('</title>', () => `</title>\n${head}`);
   t = once(t, '</style>', `/*clocks*/${CSS}\n${CURRENCY_CSS}\n${POLITICS_CSS}/*/clocks*/\n</style>`, dir);
   t = once(t, '</h1>', `</h1>\n<!--clocks-->${timeline(dir)}<script>${POLITICS_SCRIPT}</script><!--/clocks-->${block(dir) && '\n'}${block(dir)}`, dir);
   t = currency(dir, t);

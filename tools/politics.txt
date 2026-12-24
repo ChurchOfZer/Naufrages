@@ -12,6 +12,12 @@
 #
 # Classement : ParlGov pour les pays qu'il couvre (échelle 0-10 : gauche sous 4,6, droite au-dessus de 5,4), V-Party
 # (V-Dem) ailleurs (échelle économique, seuils -0,5 et +0,5), sinon l'usage courant, à la main. Partis islamistes : droite.
+# Canada : V-Party, comme les États-Unis, pour que Libéraux et Démocrates soient jugés sur la même échelle.
+
+[Afghanistan]
+gouvernement: 1974 N Daoud (république, parti unique); 1978.32 G PDPA (Parti communiste : Taraki, Karmal, Najibullah); 1992.32 D Rabbani (islamistes, guerre civile); 1996.74 D talibans; 2001.97 N Karzaï (sans parti); 2014.74 N Ghani (sans parti); 2021.62 D talibans
+chambre: 1974 -; 1988.3 G PDPA et alliés; 1992.3 -; 2005.95 N élus sans étiquette; 2021.62 -
+senat: 1974 -; 1988.3 ?; 1992.3 -; 2005.95 N élus des provinces et membres nommés; 2021.62 -
 
 [Afrique-du-Sud]
 gouvernement: 1974 D Parti national (Vorster, Botha, de Klerk); 1994.4 G ANC (Mandela, Mbeki, Zuma, Ramaphosa); 2024.5 M Ramaphosa (ANC-DA et alliés)
@@ -43,6 +49,11 @@ gouvernement: 1974 N colonie portugaise; 1975.86 G Neto, dos Santos (MPLA); 2012
 chambre: 1974 -; 1980.87 G MPLA; 2012.7 C MPLA
 senat: 1974 -
 
+[Antigua-et-Barbuda]
+gouvernement: 1974 G Walter (PLM); 1976.13 G Vere Bird, Lester Bird (Parti travailliste); 2004.23 G Spencer (UPP); 2014.45 G Browne (Parti travailliste)
+chambre: 1974 G PLM; 1976.13 G Parti travailliste; 2004.23 G UPP; 2014.45 G Parti travailliste
+senat: 1974 N sénateurs nommés
+
 [Arabie-saoudite]
 gouvernement: 1974 N monarchie absolue
 chambre: 1974 -; 1993.7 N assemblée consultative nommée
@@ -73,25 +84,55 @@ gouvernement: 1974 G Parti communiste (URSS); 1991.8 N Moutalibov; 1992.45 D Elc
 chambre: 1974 G Parti communiste (URSS); 1990.75 N; 1995.85 D YAP
 senat: 1974 -
 
+[Bahamas]
+gouvernement: 1974 C Pindling (PLP); 1992.64 D Ingraham (FNM); 2002.34 C Christie (PLP); 2007.34 D Ingraham (FNM); 2012.35 C Christie (PLP); 2017.36 D Minnis (FNM); 2021.71 C Davis (PLP)
+chambre: 1974 C PLP; 1992.64 D FNM; 2002.34 C PLP; 2007.34 D FNM; 2012.35 C PLP; 2017.36 D FNM; 2021.71 C PLP
+senat: 1974 N sénateurs nommés
+
+[Bahrein]
+gouvernement: 1974 N monarchie (Al Khalifa)
+chambre: 1974 N élus sans parti; 1975.65 -; 2002.9 P islamistes 1er groupe; 2006.95 P Al-Wefaq 1er groupe; 2014.95 N indépendants
+senat: 1974 -; 2002.9 N membres nommés par le roi
+
 [Bangladesh]
 gouvernement: 1974 G Mujibur Rahman (AL); 1975.65 N régime militaire; 1978.7 D Ziaur Rahman (BNP); 1982.23 N Ershad (armée); 1986.4 D Ershad (JP); 1990.93 N transition; 1991.2 D Khaleda Zia (BNP); 1996.47 C Hasina (AL); 2001.78 D Khaleda Zia (BNP); 2006.83 N transition; 2009 C Hasina (AL); 2024.6 N Yunus (transition); 2026.13 D Tarique Rahman (BNP)
 chambre: 1974 G AL; 1975.65 -; 1979.15 D BNP; 1982.23 -; 1986.4 D JP; 1990.93 -; 1991.2 D BNP; 1996.47 P AL 1er parti; 2001.78 D BNP; 2006.83 -; 2009 C AL; 2024.6 -; 2026.13 D BNP
 senat: 1974 -
+
+[Barbade]
+gouvernement: 1974 G Barrow (DLP); 1976.67 G Adams, St. John (BLP); 1986.41 G Barrow, Sandiford (DLP); 1994.68 G Arthur (BLP); 2008.04 G Thompson, Stuart (DLP); 2018.4 G Mottley (BLP)
+chambre: 1974 G DLP; 1976.67 G BLP; 1986.41 G DLP; 1994.68 G BLP; 2008.04 G DLP; 2018.4 G BLP
+senat: 1974 N sénateurs nommés
 
 [Belgique]
 gouvernement: 1974 M Leburton (BSP-PSB); 1974.32 D Tindemans (CVP); 1977.42 M Tindemans (CVP); 1978.8 M Vanden Boeynants (PSC-CDH); 1979.26 M Martens (CVP); 1981.26 M Eyskens M (CVP); 1981.96 D Martens (CVP); 1988.36 M Martens (CVP); 1992.18 M Dehaene (CVP); 1999.53 M Verhofstadt (PVV); 2007.97 D Verhofstadt (PVV); 2008.22 D Leterme (CD); 2009 D Rompuy (CVP); 2009.9 D Leterme (CVP); 2010.45 M Leterme (CVP); 2011.93 M Di Rupo (PS); 2014.78 D Michel (MR); 2019.82 D Wilmes (MR); 2020.75 M De Croo (PVV); 2025.1 D De Wever (N-VA)
 chambre: 1974 D droite 62 %; 1974.19 D droite 64 %; 1977.29 D droite 67 %; 1978.96 D droite 69 %; 1981.85 D droite 67 %; 1985.78 D droite 64 %; 1987.95 D droite 62 %; 1995.39 D droite 65 %; 2007.44 D droite 69 %; 2010.45 D droite 65 %; 2014.4 D droite 67 %; 2019.4 D droite 59 %; 2024.45 D N-VA 1er parti
 senat: 1974 D; 2014.4 D assemblée des entités fédérées
 
+[Belize]
+gouvernement: 1974 G Price (PUP); 1984.96 D Esquivel (UDP); 1989.68 G Price (PUP); 1993.5 D Esquivel (UDP); 1998.65 G Musa (PUP); 2008.11 D Barrow (UDP); 2020.86 G Briceño (PUP)
+chambre: 1974 G PUP; 1984.96 D UDP; 1989.68 G PUP; 1993.5 D UDP; 1998.65 G PUP; 2008.11 D UDP; 2020.86 G PUP
+senat: 1974 N sénateurs nommés
+
 [Benin]
 gouvernement: 1974 N Kérékou (armée); 1974.92 G Kérékou (marxiste-léniniste); 1990.2 N Soglo (transition); 1991.27 C Soglo (UTR); 1996.27 C Kérékou; 2006.27 C Yayi Boni (FCBE); 2016.27 D Talon; 2026.4 D Wadagni
 chambre: 1974 -; 1979.9 G PRPB (parti unique); 1990.2 -; 1991.2 P; 2011.4 C FCBE; 2019.4 D partis de Talon
 senat: 1974 -
 
+[Bhoutan]
+gouvernement: 1974 N monarchie; 2008.27 C Thinley (DPT); 2013.57 C Tobgay (PDP); 2018.85 G Tshering (DNT); 2024.07 C Tobgay (PDP)
+chambre: 1974 N assemblée nationale sans partis; 2008.23 C DPT; 2013.53 C PDP; 2018.8 G DNT; 2024.02 C PDP
+senat: 1974 -; 2008.0 N conseil national sans partis
+
 [Bielorussie]
 gouvernement: 1974 G Parti communiste (URSS); 1991.7 N Chouchkievitch (sans parti); 1994.55 N Loukachenko (sans parti)
 chambre: 1974 G Parti communiste (URSS); 1991.7 N députés sans parti
 senat: 1974 -; 1997 N élus et nommés sans parti
+
+[Birmanie]
+gouvernement: 1974 G Ne Win (Parti du programme socialiste, parti unique); 1988.72 N junte militaire; 2011.24 D Thein Sein (USDP, issu de l'armée); 2016.25 C Htin Kyaw, Aung San Suu Kyi (NLD); 2021.09 N junte militaire (Min Aung Hlaing); 2026.27 D Min Aung Hlaing (soutenu par l'USDP et l'armée)
+chambre: 1974 G Parti du programme socialiste; 1988.72 -; 2011.08 D USDP; 2016.09 C NLD; 2021.09 -; 2026.2 D USDP et armée
+senat: 1974 -; 2011.08 D USDP; 2016.09 C NLD; 2021.09 -; 2026.2 D USDP et armée
 
 [Bolivie]
 gouvernement: 1974 N Banzer (armée); 1978.55 N juntes successives; 1982.78 G Siles Zuazo (UDP); 1985.6 D Paz Estenssoro (MNR); 1989.6 M Paz Zamora (MIR-ADN); 1993.6 D Sánchez de Lozada (MNR); 1997.6 D Banzer, Quiroga (ADN); 2002.6 D Sánchez de Lozada (MNR); 2003.8 N Mesa (sans parti); 2005.45 N Rodríguez (transition); 2006.06 G Morales (MAS); 2019.87 D Áñez (transition); 2020.86 G Arce (MAS); 2025.86 D Rodrigo Paz (PDC)
@@ -113,6 +154,11 @@ gouvernement: 1974 D régime militaire (ARENA); 1985.2 C Sarney (PMDB); 1990.2 D
 chambre: 1974 D ARENA; 1983.1 P; 1987.1 C PMDB; 1991.1 P; 1999.1 D; 2007.1 P; 2015.1 D; 2019.1 P; 2023.1 D PL 1er parti
 senat: 1974 D ARENA; 1983.1 D PDS; 1987.1 C PMDB; 1991.1 ?; 2023.1 D
 
+[Brunei]
+gouvernement: 1974 N sultanat absolu
+chambre: 1974 N conseil législatif nommé; 1984.1 -; 2004.73 N conseil législatif nommé
+senat: 1974 -
+
 [Bulgarie]
 gouvernement: 1974 G Jivkov (Parti communiste); 1989.87 G Mladenov (Parti communiste); 1990.7 G Loukanov (BSP); 1990.97 N Popov (sans parti); 1991.84 D Dimitrov (SDS); 1993 N Berov (sans parti); 1994.79 N Indzhova (sans parti); 1995.07 G Videnov (KzB); 1997.11 D Sofiyanski (SDS); 1997.39 D Kostov (ODS); 2001.56 D Sakskoburggotski (NDSV); 2005.63 M Stanishev (KzB); 2009.57 D Borisov (GERB); 2013.2 N Raikov (sans parti); 2013.41 G Oresharski (sans parti); 2014.59 N Bliznashki (sans parti); 2014.85 D Borisov (GERB); 2017.07 D Gerdzhikov (sans parti); 2017.34 D Borisov (GERB); 2021.36 N Yanev (sans parti); 2021.95 M Petkov (PP); 2022.59 N Donev (sans parti); 2023.43 D Denkov (PP); 2024.3 N Glavtchev (sans parti); 2025.05 M Jeliazkov (GERB-BSP-ITN); 2026.35 G Radev (Bulgarie progressiste)
 chambre: 1974 G Parti communiste; 1990.5 G BSP; 1991.78 G gauche 54 %; 1994.96 G gauche 58 %; 1997.3 D droite 62 %; 2001.46 D droite 71 %; 2005.48 D droite 52 %; 2009.51 D droite 68 %; 2013.36 P gauche 50 %, centre 0 %, droite 50 %; 2014.76 D droite 63 %; 2017.24 D droite 56 %; 2021.26 D droite 64 %; 2021.53 D droite 68 %; 2021.87 D droite 65 %; 2022.75 D droite 67 %; 2023.25 D droite 66 %; 2024.45 D GERB 1er parti; 2026.3 G Bulgarie progressiste
@@ -128,15 +174,20 @@ gouvernement: 1974 N Micombero, Bagaza, Buyoya (armée, UPRONA); 1993.52 C Ndada
 chambre: 1974 -; 1982.8 N UPRONA (parti unique); 1987.68 -; 1993.5 C FRODEBU; 2002 N assemblée de transition; 2005.55 G CNDD-FDD; 2010.57 D CNDD-FDD
 senat: 1974 -; 2002.1 N sénat de transition; 2005.6 G CNDD-FDD; 2010.6 D CNDD-FDD
 
+[Cambodge]
+gouvernement: 1974 D Lon Nol (République khmère); 1975.29 G Khmers rouges (Pol Pot); 1979.02 G PRPK (parti unique, soutenu par le Viêt Nam); 1993.73 M Ranariddh et Hun Sen (FUNCINPEC-PPC); 1998.9 M Hun Sen (PPC-FUNCINPEC); 2008.73 D Hun Sen (PPC); 2023.64 D Hun Manet (PPC)
+chambre: 1974 D Parti social-républicain; 1975.29 -; 1976.25 G Khmers rouges; 1979.02 -; 1981.4 G PRPK (parti unique); 1993.45 P FUNCINPEC 1er parti; 1998.65 C PPC; 2008.65 D PPC
+senat: 1974 ?; 1975.29 -; 1999.23 C PPC; 2008.65 D PPC
+
 [Cameroun]
 gouvernement: 1974 D Ahidjo (UNC, parti unique); 1982.85 D Biya (RDPC)
 chambre: 1974 D UNC (parti unique); 1992.2 P RDPC 1er parti; 1997.4 D RDPC
 senat: 1974 -; 2013.33 D RDPC
 
 [Canada]
-gouvernement: 1974 C Trudeau P (LP); 1979.42 D Clark (PCP); 1980.17 C Trudeau P (LP); 1984.5 C Turner (LP); 1984.71 D Mulroney (PCP); 1993.48 D Campbell (PCP); 1993.84 C Chrétien (LP); 2003.95 C Martin (LP); 2006.1 D Harper (CPC); 2015.84 C Trudeau J (LP); 2025.2 C Carney (PLC)
-chambre: 1974 P gauche 12 %, centre 42 %, droite 47 %; 1974.52 P gauche 6 %, centre 54 %, droite 40 %; 1979.39 D droite 50 %; 1980.13 P gauche 11 %, centre 52 %, droite 37 %; 1984.67 D droite 75 %; 1988.89 D droite 57 %; 1993.82 P gauche 21 %, centre 60 %, droite 18 %; 1997.42 P gauche 22 %, centre 52 %, droite 27 %; 2000.9 P gauche 17 %, centre 57 %, droite 26 %; 2004.49 P gauche 24 %, centre 44 %, droite 32 %; 2006.06 P gauche 26 %, centre 34 %, droite 40 %; 2008.79 P gauche 28 %, centre 25 %, droite 47 %; 2011.34 D droite 54 %; 2015.8 P gauche 16 %, centre 54 %, droite 29 %; 2019.8 P gauche 18 %, centre 47 %, droite 36 %; 2021.72 P gauche 17 %, centre 47 %, droite 35 %; 2025.35 P Libéraux 1er parti
-senat: 1974 C Libéraux; 1990.75 D Progressistes-conservateurs; 1996.4 C Libéraux; 2010.1 D Conservateurs; 2016.3 N indépendants nommés
+gouvernement: 1974 C Trudeau P (LP); 1979.42 D Clark (PCP); 1980.17 G Trudeau P (LP); 1984.5 G Turner (LP); 1984.71 D Mulroney (PCP); 1993.48 D Campbell (PCP); 1993.84 C Chrétien (LP); 2003.95 C Martin (LP); 2006.1 D Harper (CPC); 2015.84 G Trudeau J (LP); 2025.2 G Carney (PLC)
+chambre: 1974 P gauche 12 %, centre 42 %, droite 47 %; 1974.52 P gauche 6 %, centre 54 %, droite 40 %; 1979.39 D droite 50 %; 1980.13 G gauche 63 %; 1984.67 D droite 75 %; 1988.89 D droite 57 %; 1993.82 P gauche 21 %, centre 60 %, droite 18 %; 1997.42 P gauche 22 %, centre 52 %, droite 27 %; 2000.9 P gauche 17 %, centre 57 %, droite 26 %; 2004.49 P gauche 24 %, centre 44 %, droite 32 %; 2006.06 P gauche 26 %, centre 34 %, droite 40 %; 2008.79 P gauche 28 %, centre 25 %, droite 47 %; 2011.34 D droite 54 %; 2015.8 G gauche 70 %; 2019.8 G gauche 64 %; 2021.72 G gauche 65 %; 2025.35 G gauche 58 %
+senat: 1974 C Libéraux; 1980.13 G Libéraux; 1984.67 C Libéraux; 1988.89 G Libéraux; 1990.75 D Progressistes-conservateurs; 1996.4 C Libéraux; 2010.1 D Conservateurs; 2016.3 N indépendants nommés
 
 [Cap-Vert]
 gouvernement: 1974 N colonie portugaise; 1975.5 G Pires (PAIGC-PAICV); 1991.1 D Veiga (MpD); 2001.1 G Neves (PAICV); 2016.3 D Correia e Silva (MpD); 2026.45 G Carvalho (PAICV)
@@ -218,6 +269,11 @@ gouvernement: 1974 N territoire français; 1977.5 G Gouled (RPP); 1999.35 C Guel
 chambre: 1974 N assemblée territoriale; 1977.5 G RPP; 2003.05 C UMP
 senat: 1974 -
 
+[Dominique]
+gouvernement: 1974 G Patrick John (Parti travailliste); 1979.47 N Seraphine (gouvernement provisoire); 1980.56 D Eugenia Charles (Parti de la liberté); 1995.45 C James (UWP); 2000.09 G Douglas, Pierre Charles, Skerrit (Parti travailliste)
+chambre: 1974 G Parti travailliste; 1980.56 D Parti de la liberté; 1995.45 C UWP; 2000.09 G Parti travailliste
+senat: 1974 -
+
 [Egypte]
 gouvernement: 1974 G Sadate (Union socialiste arabe); 1984.4 C Moubarak (PND); 1987.4 D Moubarak (PND); 2011.12 N conseil militaire; 2012.5 D Morsi (Frères musulmans); 2013.5 N armée, transition; 2014.45 N Sissi (sans parti)
 chambre: 1974 G Union socialiste arabe; 1978.6 G PND; 1984.4 C PND; 1987.4 D PND; 2011.12 -; 2012.05 D islamistes; 2012.45 -; 2016.03 N majorité de sans-parti; 2021.03 N partis progouvernementaux
@@ -263,6 +319,11 @@ gouvernement: 1974 N Hailé Sélassié (empire); 1974.7 G Derg, Mengistu (marxis
 chambre: 1974 N élus sans parti; 1974.7 -; 1987.7 G Parti des travailleurs; 1991.4 N conseil de transition; 1995.6 G EPRDF; 2019.92 C Parti de la prospérité
 senat: 1974 -; 1995.6 N représentants des peuples
 
+[Fidji]
+gouvernement: 1974 D Mara (Alliance); 1987.28 G Bavadra (travaillistes-NFP); 1987.37 N Rabuka (coup d'État militaire); 1987.93 D Mara (gouvernement provisoire); 1992.42 D Rabuka (SVT); 1999.38 G Chaudhry (Parti travailliste); 2000.41 D Qarase (après un coup d'État, puis SDL); 2006.93 N Bainimarama (coup d'État militaire); 2014.72 C Bainimarama (FijiFirst); 2022.98 C Rabuka (Alliance du peuple, NFP et SODELPA)
+chambre: 1974 D Alliance; 1977.27 P aucune majorité; 1977.73 D Alliance; 1987.28 G travaillistes-NFP; 1987.37 -; 1992.42 D SVT; 1999.38 G Parti travailliste; 2000.41 -; 2001.7 P SDL 1er parti; 2006.37 D SDL; 2006.93 -; 2014.72 C FijiFirst; 2022.95 P FijiFirst 1er parti
+senat: 1974 N sénateurs nommés; 1987.37 -; 1992.42 N sénateurs nommés; 2000.41 -; 2001.7 N sénateurs nommés; 2006.93 -
+
 [Finlande]
 gouvernement: 1974 M Sorsa (SSDP); 1975.45 N Liinamaa (sans parti); 1975.91 M Miettunen (KESK); 1976.74 D Miettunen (KESK); 1977.37 M Sorsa (SSDP); 1979.4 M Koivisto (SSDP); 1982.13 M Sorsa (SSDP); 1987.33 M Holkeri (KOK); 1990.66 M Holkeri (SSDP); 1991.32 D Aho (KESK); 1995.28 M Lipponen (SSDP); 2003.29 M Jäätteenmäki (KESK); 2003.48 M Vanhanen (KESK); 2007.3 D Vanhanen (KESK); 2010.47 D Kiviniemi (KESK); 2011.47 M Katainen (KOK); 2014.48 M Stubb (KOK); 2015.41 D Sipilä (KESK); 2019.43 M Rinne (SSDP); 2019.94 M Marin (SSDP); 2023.47 D Orpo (KOK)
 chambre: 1974 D droite 54 %; 1975.72 D droite 53 %; 1979.22 D droite 56 %; 1983.22 D droite 57 %; 1987.21 D droite 60 %; 1991.21 D droite 61 %; 1995.22 D droite 52 %; 1999.22 D droite 59 %; 2003.21 D droite 57 %; 2007.21 D droite 61 %; 2011.29 D droite 67 %; 2015.3 D droite 69 %; 2019.29 D droite 62 %; 2023.25 D droite 66 %
@@ -298,6 +359,21 @@ gouvernement: 1974 N régime des colonels; 1974.55 D Karamanlis (union nationale
 chambre: 1974 -; 1974.88 D droite 93 %; 1977.89 D droite 65 %; 1981.8 G gauche 62 %; 1985.42 G gauche 58 %; 1989.46 G gauche 51 %; 1989.84 G gauche 50 %; 1990.27 D droite 51 %; 1993.77 G gauche 60 %; 1996.72 G gauche 64 %; 2000.27 G gauche 58 %; 2004.18 D droite 55 %; 2007.71 D droite 54 %; 2009.76 G gauche 65 %; 2012.35 D droite 54 %; 2012.46 D droite 56 %; 2015.07 G gauche 65 %; 2015.72 G gauche 66 %; 2019.52 D droite 56 %; 2023.39 D droite 54 %; 2023.48 D droite 64 %
 senat: 1974 -
 
+[Grenade]
+gouvernement: 1974 D Gairy (GULP); 1979.2 G Bishop (New Jewel, révolution); 1983.8 N conseil militaire, puis Brathwaite (provisoire) après l'intervention américaine; 1984.92 D Blaize, Jones (NNP); 1990.2 C Brathwaite, Brizan (NDC); 1995.47 D Keith Mitchell (NNP); 2008.52 C Thomas (NDC); 2013.13 D Keith Mitchell (NNP); 2022.48 C Dickon Mitchell (NDC)
+chambre: 1974 D GULP; 1979.2 -; 1984.92 D NNP; 1990.2 P NDC 1er parti; 1995.47 D NNP; 2008.52 C NDC; 2013.13 D NNP; 2022.48 C NDC
+senat: 1974 N sénateurs nommés; 1979.2 -; 1984.92 N sénateurs nommés
+
+[Groenland]
+gouvernement: 1974 N administration danoise; 1979.35 G Motzfeldt, Johansen (Siumut); 1995.2 M Johansen, Motzfeldt (Siumut-Atassut); 1999.15 G Motzfeldt, Enoksen (Siumut-IA); 2005.9 M Enoksen (Siumut, IA, Atassut); 2009.45 G Kleist (IA); 2013.26 G Hammond (Siumut); 2014.94 M Kielsen (Siumut-Démocrates-Atassut); 2016.82 G Kielsen (Siumut-IA); 2018.4 M Kielsen (Siumut et partis de droite); 2021.31 G Egede (IA); 2025.27 M Nielsen (Démocrates, avec IA, Atassut et, jusqu'en mars 2026, Siumut)
+chambre: 1974 -; 1979.3 G Siumut; 1983.3 G Siumut et IA; 2009.42 G IA et Siumut; 2025.2 P Démocrates 1er parti
+senat: 1974 -
+
+[Guatemala]
+gouvernement: 1974 D Arana, Laugerud, Lucas García (généraux, MLN-PID); 1982.22 N Ríos Montt, Mejía (coups d'État militaires); 1986.04 C Cerezo (Démocratie chrétienne); 1991.04 D Serrano (MAS); 1993.43 N De León Carpio (sans parti); 1996.04 D Arzú (PAN); 2000.04 D Portillo (FRG); 2004.04 D Berger (GANA); 2008.04 G Colom (UNE); 2012.04 D Pérez Molina (Parti patriote); 2015.68 N Maldonado (provisoire); 2016.04 D Morales (FCN); 2020.04 D Giammattei (Vamos); 2024.04 G Arévalo (Semilla)
+chambre: 1974 D MLN-PID; 1982.22 -; 1984.58 P assemblée constituante; 1986.04 C Démocratie chrétienne; 1991.04 P UCN 1er parti; 1994.63 P FRG 1er parti; 1996.04 D PAN; 2000.04 D FRG; 2004.04 P GANA 1er groupe; 2008.04 P UNE 1er parti; 2012.04 P Parti patriote 1er parti; 2016.04 P Lider 1er parti; 2020.04 P UNE 1er parti; 2024.04 P Vamos 1er parti
+senat: 1974 -
+
 [Guinee]
 gouvernement: 1974 G Sékou Touré (PDG, parti unique); 1984.25 N Conté (armée); 1993.97 D Conté (PUP); 2008.98 N junte, transition; 2010.97 G Condé (RPG); 2021.68 N Doumbouya (armée); 2026.03 N Doumbouya (élu)
 chambre: 1974 G PDG (parti unique); 1984.25 -; 1995.45 D PUP; 2008.98 -; 2014.03 P RPG 1er parti; 2020.3 G RPG; 2021.68 -; 2022.1 N conseil de transition; 2026.4 N mouvement présidentiel (non classé)
@@ -318,6 +394,16 @@ gouvernement: 1974 G Burnham, Hoyte (PNC); 1992.77 G C. et J. Jagan (PPP); 2001.
 chambre: 1974 G PNC; 1992.77 G PPP; 2001.25 C PPP; 2011.9 P; 2015.37 C APNU-AFC; 2020.6 C PPP
 senat: 1974 -
 
+[Haiti]
+gouvernement: 1974 D Jean-Claude Duvalier (dictature, parti unique); 1986.1 N Namphy (conseil de gouvernement, militaires); 1988.1 C Manigat (RDNP); 1988.47 N Namphy, Avril (militaires), puis Pascal-Trouillot; 1991.1 G Aristide; 1991.75 N junte militaire (Cédras); 1994.79 G Aristide, Préval (Lavalas); 2004.16 N Alexandre, Latortue (provisoire); 2006.37 G Préval (Lespwa, puis Inite); 2011.37 D Martelly (PHTK); 2016.12 N Privert (provisoire); 2017.1 D Moïse (PHTK); 2021.55 N Henry (Premier ministre, sans président); 2024.32 N conseil présidentiel de transition; 2026.1 N Fils-Aimé (Premier ministre, sans président)
+chambre: 1974 D Parti de l'unité nationale; 1986.1 -; 1988.1 P aucune majorité; 1988.47 -; 1991.1 P FNCD 1er parti; 1995.6 G Lavalas; 1999.03 -; 2000.64 G Fanmi Lavalas; 2004.16 -; 2006.35 P Lespwa 1er parti; 2011.3 P Inite 1er parti; 2015.04 -; 2016.03 P PHTK 1er parti; 2020.04 -
+senat: 1974 -; 1988.1 P aucune majorité; 1988.47 -; 1991.1 P FNCD 1er parti; 1995.6 G Lavalas; 1999.03 -; 2000.64 G Fanmi Lavalas; 2004.16 -; 2006.35 P Lespwa 1er parti; 2011.3 P Inite 1er parti; 2015.04 -; 2016.03 P PHTK 1er parti; 2020.04 -
+
+[Honduras]
+gouvernement: 1974 N généraux (López Arellano, Melgar, Paz); 1982.07 C Suazo, Azcona (Parti libéral); 1990.07 D Callejas (Parti national); 1994.07 C Reina, Flores (Parti libéral); 2002.07 D Maduro (Parti national); 2006.07 C Zelaya (Parti libéral); 2009.49 C Micheletti (Parti libéral, après un coup d'État); 2010.07 D Lobo, Hernández (Parti national); 2022.07 G Castro (Libre); 2026.07 D Asfura (Parti national)
+chambre: 1974 -; 1980.55 P assemblée constituante; 1982.07 C Parti libéral; 1990.07 D Parti national; 1994.07 C Parti libéral; 2002.07 P Parti national 1er parti; 2006.07 P Parti libéral 1er parti; 2010.07 D Parti national; 2014.07 P Parti national 1er parti; 2022.07 P Libre 1er parti; 2026.07 P Parti national 1er parti
+senat: 1974 -
+
 [Hongrie]
 gouvernement: 1974 G MSZMP (parti unique); 1990.39 D Antall (MDF); 1993.97 D Boross (MDF); 1994.54 G Horn (MSZP); 1998.51 D Orbán (Fi-MPSz); 2002.4 G Medgyessy (MSZP); 2004.74 G Gyurcsany (MSZP); 2009.29 G Bajnai (sans parti); 2010.41 D Orbán (Fi-MPSz); 2022.37 D Orbán (Fi); 2026.35 D Magyar (Tisza)
 chambre: 1974 G MSZMP (parti unique); 1990.27 D droite 66 %; 1994.41 G gauche 72 %; 1998.4 D droite 59 %; 2002.3 G gauche 51 %; 2006.27 G gauche 55 %; 2010.32 D droite 81 %; 2014.26 D droite 79 %; 2018.27 D droite 81 %; 2022.26 D droite 82 %; 2026.35 D Tisza
@@ -326,6 +412,16 @@ senat: 1974 -
 [Iles-Caimans]
 gouvernement: 1974 N territoire britannique, élus sans parti; 2001.9 N UDP, PPM (partis locaux non classés)
 chambre: 1974 N élus sans parti ou partis non classés
+senat: 1974 -
+
+[Iles-Marshall]
+gouvernement: 1974 N administration américaine; 1979.33 N présidents élus par le parlement (sans vrais partis)
+chambre: 1974 N élus sans parti
+senat: 1974 -
+
+[Iles-Salomon]
+gouvernement: 1974 N administration britannique (Mamaloni, Kenilorea); 1978.52 N Kenilorea; 1981.66 N Mamaloni; 1984.8 N Kenilorea, Alebua; 1989.24 N Mamaloni; 1993.46 N Hilly; 1994.85 N Mamaloni; 1997.65 N Ulufa'alu; 2000.5 N Sogavare; 2001.96 N Kemakeza; 2006.34 N Sogavare; 2007.97 N Sikua; 2010.65 N Philip, Lilo; 2014.94 N Sogavare, Hou; 2019.31 N Sogavare; 2024.33 N Manele; 2026.37 N Wale
+chambre: 1974 N partis sans étiquette gauche-droite, aucune majorité
 senat: 1974 -
 
 [Inde]
@@ -358,15 +454,30 @@ gouvernement: 1974 G Johannesson (F); 1974.66 D Hallgrimsson (Sj); 1978.67 G Joh
 chambre: 1974 P gauche 35 %, centre 28 %, droite 37 %; 1974.5 P gauche 30 %, centre 28 %, droite 42 %; 1978.48 P gauche 47 %, centre 20 %, droite 33 %; 1979.92 P gauche 36 %, centre 29 %, droite 36 %; 1983.31 P gauche 38 %, centre 23 %, droite 38 %; 1987.32 P gauche 38 %, centre 22 %, droite 40 %; 1991.3 P gauche 38 %, centre 21 %, droite 41 %; 1995.27 P gauche 37 %, centre 24 %, droite 40 %; 1999.35 P gauche 37 %, centre 19 %, droite 44 %; 2003.36 P gauche 40 %, centre 19 %, droite 41 %; 2007.36 P gauche 43 %, centre 11 %, droite 46 %; 2009.32 G gauche 54 %; 2013.32 P gauche 30 %, centre 30 %, droite 40 %; 2016.83 D droite 51 %; 2017.82 P gauche 41 %, centre 14 %, droite 46 %; 2021.73 P gauche 35 %, centre 23 %, droite 42 %; 2024.9 P Alliance sociale-démocrate 1er parti
 senat: 1974 P chambre haute de l'Althing; 1991.4 -
 
+[Israel]
+gouvernement: 1974 G Meir, Rabin (Travaillistes); 1977.47 D Begin, Shamir (Likoud); 1984.7 M Peres, Shamir (union nationale); 1990.44 D Shamir (Likoud); 1992.54 G Rabin, Peres (Travaillistes); 1996.46 D Netanyahou (Likoud); 1999.51 G Barak (Travaillistes); 2001.18 M Sharon (union nationale); 2003.16 D Sharon (Likoud); 2006.01 D Olmert (Kadima); 2009.25 D Netanyahou (Likoud); 2020.38 M Netanyahou (Likoud-Bleu et blanc-Travaillistes); 2021.45 M Bennett, Lapid (coalition de la gauche à la droite); 2022.99 D Netanyahou (Likoud et alliés); 2026.94 M Eisenkot (Yashar, coalition de la gauche à la droite)
+chambre: 1974 G Travaillistes 1er parti et alliés; 1977.45 D Likoud et alliés; 1984.62 P; 1992.53 G Travaillistes et alliés; 1996.46 D Likoud et alliés; 1999.43 P; 2003.13 D Likoud et alliés; 2006.29 P Kadima 1er parti; 2009.15 D Likoud et alliés; 2019.33 P; 2022.87 D Likoud et alliés; 2026.85 P Likoud 1er parti
+senat: 1974 -
+
 [Italie]
 gouvernement: 1974 C Rumor (DC); 1974.89 D Moro (DC); 1976.58 D Andreotti (DC); 1979.59 D Cossiga (DC); 1980.26 C Cossiga (DC); 1980.8 C Forlani (DC); 1981.49 C Spadolini (PRI); 1982.92 C Fanfani (DC); 1983.59 C Craxi (PSI); 1987.29 D Fanfani (DC); 1987.57 C Goria (DC); 1988.28 C De Mita (DC); 1989.56 C Andreotti (DC); 1991.28 M Andreotti (DC); 1992.49 M Amato (PSI); 1993.33 M Ciampi (PC); 1994.36 D Berlusconi (FI-PdL); 1995.04 N Dini (PC); 1996.38 M Prodi (PpP); 1998.8 M D'Alema (DS); 1999.97 G D'Alema (DS); 2000.32 G Amato (PC); 2001.44 D Berlusconi (FI-PdL); 2006.38 G Prodi (CeS); 2008.35 D Berlusconi (FI-PdL); 2011.87 N Monti (PC); 2013.32 M Letta (PD); 2013.88 G Letta (PD); 2014.14 G Renzi (PD); 2016.95 G Gentiloni (PD); 2018.42 D Conte (PC); 2019.68 G Conte (PC); 2021.12 M Draghi (PC); 2022.55 G Draghi (PC); 2022.81 D Meloni (FdI)
 chambre: 1974 D droite 54 %; 1976.47 P gauche 47 %, centre 5 %, droite 48 %; 1979.42 P gauche 46 %, centre 6 %, droite 48 %; 1983.49 P gauche 46 %, centre 9 %, droite 45 %; 1987.45 P gauche 49 %, centre 7 %, droite 45 %; 1992.26 D droite 52 %; 1994.24 D droite 60 %; 1996.3 D droite 61 %; 2001.37 D droite 58 %; 2006.27 G gauche 50 %; 2008.28 D droite 61 %; 2013.15 G gauche 64 %; 2018.17 D droite 67 %; 2022.73 D droite 76 %
 senat: 1974 D; 1976.5 P DC 1er parti; 1994.3 P; 1996.4 G L'Olivier; 2001.4 D FI et alliés; 2006.3 G L'Union; 2008.3 D PdL et alliés; 2013.2 P; 2022.8 D FdI et alliés
 
+[Jamaique]
+gouvernement: 1974 G Michael Manley (PNP); 1980.83 D Seaga (JLP); 1989.11 G Manley, Patterson, Simpson Miller (PNP); 2007.69 D Golding, Holness (JLP); 2012.01 G Simpson Miller (PNP); 2016.17 D Holness (JLP)
+chambre: 1974 G PNP; 1980.83 D JLP; 1989.11 G PNP; 2007.68 D JLP; 2011.99 G PNP; 2016.15 D JLP
+senat: 1974 N sénateurs nommés
+
 [Japon]
 gouvernement: 1974 D Tanaka (LDP); 1974.94 D Miki (LDP); 1976.98 D Fukuda T (LDP); 1978.93 D Ohira (LDP); 1980.54 D Suzuki (LDP); 1982.9 D Nakasone (LDP); 1987.85 D Takeshita (LDP); 1989.42 D Uno (LDP); 1989.61 D Kaifu (LDP); 1991.84 D Miyazawa (LDP); 1993.6 M Hosokawa (JNP); 1994.32 D Hata (JRP); 1994.5 M Murayama (JSP); 1996.03 D Hashimoto (LDP); 1998.58 D Obuchi (LDP); 2000.26 D Mori (LDP); 2001.32 D Koizumi (LDP); 2006.74 D Abe (LDP); 2007.74 D Fukuda Y (LDP); 2008.73 D Aso (LDP); 2009.71 C Hatoyama Y (DPJ); 2010.42 C Kan (DPJ); 2011.66 C Noda (DPJ); 2012.99 D Abe (LDP); 2020.71 D Suga (LDP); 2021.76 D Kishida (LDP); 2024.75 D Ishiba (LDP); 2025.8 D Takaichi (LDP)
 chambre: 1974 D droite 67 %; 1976.93 D droite 71 %; 1979.77 D droite 70 %; 1980.47 D droite 72 %; 1986.51 D droite 77 %; 1990.13 D droite 68 %; 1993.55 D droite 81 %; 1996.8 D droite 91 %; 2000.48 D droite 92 %; 2003.86 D droite 97 %; 2009.66 C centre (DPJ); 2012.96 D droite 96 %; 2014.95 D droite 95 %; 2017.81 D droite 85 %; 2021.83 D droite 71 %; 2024.82 D LDP 1er parti; 2026.1 D LDP
 senat: 1974 D LDP; 1989.55 P; 1999.8 D LDP et alliés; 2007.55 P; 2013.55 D LDP; 2025.55 D LDP 1er parti
+
+[Jordanie]
+gouvernement: 1974 N monarchie (Hussein); 1999.1 N monarchie (Abdallah II)
+chambre: 1974 N élus sans parti; 1974.9 -; 1984.05 N élus sans parti; 1989.86 P islamistes 1er groupe; 1993.86 N indépendants et tribus; 2001.46 -; 2003.47 N indépendants et tribus; 2024.7 P Front d'action islamique 1er parti
+senat: 1974 N membres nommés par le roi
 
 [Kazakhstan]
 gouvernement: 1974 G Parti communiste (URSS); 1991.95 C Nazarbaïev (Nour-Otan); 2019.2 C Tokaïev (Amanat)
@@ -377,6 +488,16 @@ senat: 1974 -; 1996 N élus locaux et nommés
 gouvernement: 1974 D Kenyatta J., Moi (KANU); 2002.99 D Kibaki (NARC, PNU); 2013.27 D Kenyatta U. (Jubilee); 2022.7 D Ruto (UDA)
 chambre: 1974 D KANU; 2003 D NARC; 2008 D; 2013.25 D Jubilee et opposition; 2022.7 D UDA et opposition
 senat: 1974 -; 2013.25 D; 2022.7 D Kenya Kwanza 1er groupe
+
+[Kirghizistan]
+gouvernement: 1974 G Parti communiste (URSS); 1991.67 N Akaïev (sans parti); 2005.23 C Bakiev (Ak Jol); 2010.27 N Otounbaïeva (transition); 2011.92 C Atambaïev, Jeenbekov (SDPK); 2020.79 N Japarov (sans parti)
+chambre: 1974 G Parti communiste (URSS); 1995.1 N indépendants; 2007.97 C Ak Jol; 2010.27 -; 2010.85 P; 2015.8 P SDPK 1er parti; 2021.95 N indépendants, partis favorables au président; 2025.95 N élus sans étiquette, proches du président
+senat: 1974 -; 1995.1 N chambre des représentants, indépendants; 2005.2 -
+
+[Kiribati]
+gouvernement: 1974 N administration britannique; 1979.53 N Tabai, Teannaki; 1994.75 N Tito (Protégez les Maneaba); 2003.53 N Tong (Piliers de la vérité); 2016.2 N Maamau (Tobwaan Kiribati)
+chambre: 1974 N élus sans étiquette gauche-droite
+senat: 1974 -
 
 [Kosovo]
 gouvernement: 1974 G Ligue des communistes (Yougoslavie); 1989.25 N autonomie supprimée par la Serbie; 1999.45 N administration de l'ONU; 2002.2 D Rexhepi (PDK-LDK); 2004.93 D Haradinaj, Kosumi, Çeku (AAK-LDK); 2008.03 C Thaçi (PDK); 2014.93 D Mustafa (LDK); 2017.7 D Haradinaj (AAK); 2020.1 G Kurti (LVV); 2020.42 D Hoti (LDK); 2021.22 G Kurti (LVV)
@@ -453,6 +574,11 @@ gouvernement: 1974 N Banda (MCP, parti unique); 1994.4 D Muluzi (UDF); 2004.4 D 
 chambre: 1974 N MCP (parti unique); 1994.4 P UDF 1er parti; 2004.4 P; 2009.4 D DPP; 2014.4 P; 2025.75 P DPP 1er parti
 senat: 1974 -
 
+[Maldives]
+gouvernement: 1974 N Nasir (sans parti); 1978.86 N Gayoom (sans parti jusqu'en 2005); 2008.86 D Nasheed (MDP); 2012.1 N Waheed; 2013.88 D Yameen (PPM); 2018.88 D Solih (MDP); 2023.88 D Muizzu (PNC)
+chambre: 1974 N élus sans parti; 2005.45 P; 2009.36 P DRP 1er parti; 2014.22 D PPM et alliés; 2019.3 D MDP; 2024.31 D PNC
+senat: 1974 -
+
 [Mali]
 gouvernement: 1974 N Moussa Traoré (armée); 1979.5 D Moussa Traoré (UDPM, parti unique); 1991.23 N transition; 1992.45 G Konaré (ADEMA); 2002.45 N Touré (sans parti); 2012.22 N junte, transition; 2013.68 C Keïta (RPM); 2020.63 N Goïta (junte)
 chambre: 1974 -; 1979.5 D UDPM (parti unique); 1991.23 -; 1992.3 G ADEMA; 2002.6 P; 2007.6 G ADEMA et alliés; 2013.97 P RPM 1er parti; 2020.63 -
@@ -482,6 +608,11 @@ senat: 1974 -; 1992.3 D PRDS; 2005.6 -; 2007.1 ?; 2017.6 -
 gouvernement: 1974 G Echeverría, López Portillo (PRI); 1982.92 D De la Madrid, Salinas, Zedillo (PRI); 2000.92 D Fox, Calderón (PAN); 2012.92 D Peña Nieto (PRI); 2018.92 G López Obrador (Morena); 2024.75 G Sheinbaum (Morena)
 chambre: 1974 G PRI; 1982.67 D PRI; 2000.67 D PRI et PAN; 2018.67 G Morena
 senat: 1974 G PRI; 1982.67 D PRI; 2000.67 D PRI et PAN; 2018.67 G Morena
+
+[Micronesie]
+gouvernement: 1974 N administration américaine; 1979.36 N présidents élus par le Congrès (sans partis)
+chambre: 1974 N élus sans parti
+senat: 1974 N Sénat du Congrès de Micronésie, sans partis; 1979.36 -
 
 [Moldavie]
 gouvernement: 1974 G Parti communiste (URSS); 1990.4 D Druc (Front populaire); 1991.4 N Muravschi; 1992.5 G Sangheli, Ciubuc (PDAM); 1998.4 D Ciubuc, Sturza; 1999.97 N Braghiș (sans parti); 2001.3 G Tarlev (communistes); 2009.72 D Filat, Leancă, Streleț (PLDM); 2016.05 C Filip (PDM); 2019.45 M Sandu (ACUM-PSRM); 2019.87 N Chicu (sans parti); 2021.6 C Gavrilița, Recean et successeurs (PAS)
@@ -513,10 +644,20 @@ gouvernement: 1974 D administration sud-africaine; 1990.22 G Nujoma (SWAPO); 199
 chambre: 1974 D parti national (administration sud-africaine); 1979 D Turnhalle (DTA); 1983.05 -; 1985.45 D gouvernement de transition; 1989.9 G SWAPO; 1994.95 C SWAPO
 senat: 1974 -; 1993.1 C SWAPO
 
+[Nauru]
+gouvernement: 1974 N présidents élus par le parlement (sans vrais partis)
+chambre: 1974 N élus sans parti
+senat: 1974 -
+
 [Nepal]
 gouvernement: 1974 N monarchie, sans partis; 1990.3 C Congrès népalais; 1994.9 G Adhikari (UML); 1995.7 C Congrès népalais; 2002.77 N pouvoir du roi; 2006.3 C Koirala (Congrès); 2008.63 G communistes; 2013.2 N Regmi (transition); 2014.1 C Koirala S. (Congrès); 2015.78 G communistes; 2017.43 C Deuba (Congrès); 2018.12 G Oli (communistes); 2021.53 C Deuba (Congrès); 2022.98 G Dahal, Oli (communistes); 2025.7 N Karki (transition); 2026.23 C Balendra Shah (RSP)
 chambre: 1974 N assemblée sans partis; 1990.3 -; 1991.4 C Congrès; 1994.9 P; 1999.4 C Congrès; 2002.4 -; 2007.05 P; 2008.4 G communistes; 2012.4 -; 2014.05 C Congrès 1er parti; 2017.95 G communistes; 2022.9 P; 2025.7 -; 2026.2 C RSP
 senat: 1974 -; 2018.1 G communistes; 2024.1 ?
+
+[Nicaragua]
+gouvernement: 1974 D Somoza (Parti libéral nationaliste); 1979.55 G junte sandiniste, puis Ortega (FSLN); 1990.32 D Chamorro (UNO); 1997.03 D Alemán, Bolaños (Parti libéral constitutionnaliste); 2007.03 G Ortega, puis Ortega et Murillo (FSLN)
+chambre: 1974 D Parti libéral nationaliste; 1979.55 -; 1980.34 G Conseil d'État sandiniste; 1985.02 G FSLN; 1990.32 D UNO; 1997.03 P Alliance libérale 1er groupe; 2002.03 D Parti libéral constitutionnaliste; 2007.03 P FSLN 1er parti; 2012.03 G FSLN
+senat: 1974 D Parti libéral nationaliste; 1979.55 -
 
 [Niger]
 gouvernement: 1974 D Diori (PPN-RDA); 1974.29 N Kountché, Saïbou (armée); 1989.4 D Saïbou (MNSD, parti unique); 1991.85 N transition; 1993.3 C Ousmane (CDS); 1996.07 N Maïnassara (armée); 1999.97 G Tandja (MNSD); 2010.13 N junte; 2011.27 G Issoufou, Bazoum (PNDS); 2023.57 N Tiani (junte)
@@ -548,14 +689,34 @@ gouvernement: 1974 N Amin Dada (armée); 1979.3 N transition; 1980.95 C Obote (U
 chambre: 1974 -; 1980.95 C UPC; 1985.57 -; 1989.3 D NRM
 senat: 1974 -
 
+[Ouzbekistan]
+gouvernement: 1974 G Parti communiste (URSS); 1991.7 G Karimov (PDPO, ex-communiste); 1996.5 N Karimov (sans parti); 2007.98 D Karimov, Mirziyoyev (UzLiDeP)
+chambre: 1974 G Parti communiste (URSS); 1995.1 N partis tous favorables au président
+senat: 1974 -; 2005.07 N élus indirects et membres nommés
+
 [Pakistan]
 gouvernement: 1974 G Z. A. Bhutto (PPP); 1977.5 N Zia (armée); 1988.92 G B. Bhutto (PPP); 1990.85 D Sharif N. (PML); 1993.8 G B. Bhutto (PPP); 1996.85 N intérim; 1997.13 D Sharif N. (PML-N); 1999.78 N Musharraf (armée); 2002.88 D PML-Q; 2008.23 C Gilani (PPP); 2013.43 D Sharif N., Abbasi (PML-N); 2018.63 D Khan (PTI); 2022.28 M Sharif S. (PML-N-PPP); 2023.62 N intérim; 2024.17 M Sharif S. (PML-N-PPP)
 chambre: 1974 G PPP; 1977.5 -; 1985.2 N élus sans parti; 1988.9 P PPP 1er parti; 1990.8 D PML et alliés; 1993.8 P; 1997.13 D PML-N; 1999.78 -; 2002.88 D PML-Q; 2008.2 C PPP et alliés; 2013.4 D PML-N; 2018.6 D PTI; 2024.15 P
 senat: 1974 G PPP; 1977.5 -; 1985.2 N élus sans parti; 1991.2 ?; 1999.78 -; 2003.2 D PML-Q; 2009.2 P
 
+[Palaos]
+gouvernement: 1974 N administration américaine; 1981.0 N présidents élus sans parti
+chambre: 1974 ?; 1981.0 N élus sans parti
+senat: 1974 ?; 1981.0 N élus sans parti
+
+[Palestine]
+gouvernement: 1974 N occupation israélienne; 1994.5 C Arafat, Abbas (Fatah); 2006.24 D Haniyeh (Hamas); 2007.46 C Abbas (Fatah), en Cisjordanie, Gaza tenue par le Hamas
+chambre: 1974 -; 1996.1 C Fatah; 2006.13 D Hamas; 2007.46 -
+senat: 1974 -
+
 [Panama]
 gouvernement: 1974 N Torrijos (armée); 1984.78 G PRD, régime Noriega; 1989.97 D Endara (panaméiste); 1994.67 G Pérez Balladares (PRD); 1999.67 D Moscoso (panaméiste); 2004.67 G Torrijos M. (PRD); 2009.5 D Martinelli (CD); 2014.5 D Varela (panaméiste); 2019.5 C Cortizo (PRD); 2024.5 D Mulino (RM)
 chambre: 1974 N représentants sans parti; 1984.78 G PRD et alliés; 1989.97 D; 1994.67 P; 2004.67 G PRD; 2009.5 P; 2014.5 D; 2019.5 P
+senat: 1974 -
+
+[Papouasie-Nouvelle-Guinee]
+gouvernement: 1974 N Somare (Pangu, autonomie puis indépendance en 1975); 1980.19 N Chan (PPP); 1982.59 N Somare (Pangu); 1985.89 N Wingti (PDM); 1988.51 N Namaliu (Pangu); 1992.54 N Wingti (PDM); 1994.66 N Chan (PPP); 1997.55 N Skate (PNC); 1999.53 N Morauta (PDM); 2002.6 N Somare (Alliance nationale); 2011.59 N O'Neill (PNC); 2019.41 N Marape (PNC, puis Pangu)
+chambre: 1974 N partis sans étiquette gauche-droite, aucune majorité
 senat: 1974 -
 
 [Paraguay]
@@ -598,6 +759,11 @@ gouvernement: 1974 C Bourassa (PLQ); 1976.9 G Lévesque, P. M. Johnson (PQ); 198
 chambre: 1974 C PLQ; 1976.87 G PQ; 1985.92 C PLQ; 1994.7 G PQ; 2003.28 C PLQ; 2007.23 P PLQ 1er parti; 2008.93 C PLQ; 2012.67 P PQ 1er parti; 2014.27 C PLQ; 2018.75 D CAQ; 2026.76 P PQ 1er parti
 senat: 1974 -
 
+[Republique-dominicaine]
+gouvernement: 1974 D Balaguer (Parti réformiste); 1978.62 G Guzmán, Jorge Blanco (PRD); 1986.62 D Balaguer (PRSC); 1996.62 C Fernández (PLD); 2000.62 G Mejía (PRD); 2004.62 C Fernández, Medina (PLD); 2020.62 C Abinader (PRM)
+chambre: 1974 D Parti réformiste; 1978.62 G PRD; 1986.62 P PRSC 1er parti; 1990.62 P aucune majorité; 1994.62 P PRD 1er parti; 1998.62 G PRD; 2002.62 P PRD 1er parti; 2006.62 C PLD; 2020.62 P PRM 1er parti; 2024.62 C PRM
+senat: 1974 D Parti réformiste; 1982.62 G PRD; 1986.62 D PRSC; 1994.62 P PRD 1er parti; 1998.62 G PRD; 2006.62 C PLD; 2020.62 C PRM
+
 [Roumanie]
 gouvernement: 1974 G Ceaușescu (Parti communiste); 1989.98 N Front de salut national; 1990.51 C Roman (PD); 1991.79 C Stolojan (sans parti); 1992.87 G Vacaroiu (sans parti); 1996.94 D Ciorbea (PNT-CD); 1998.29 D Vasile (PNT-CD); 1999.97 D Isarescu (sans parti); 2000.97 G Nastase (PSD); 2004.99 D Popescu-Tariceanu (PNL); 2008.97 G Boc (PD-L); 2009.98 D Boc (PD-L); 2010.38 C Boc (PD-L); 2012.11 C Ungureanu (PD-L); 2012.35 M Ponta (PSD); 2014.17 G Ponta (PSD); 2015.86 N Ciolos (sans parti); 2017.01 G Grindeanu (PSD); 2017.49 G Tudose (PSD); 2018.08 G Dancila (PSD); 2019.84 D Orbán (PNL); 2020.98 D Citu (PNL); 2021.9 M Ciuca  (PNL); 2023.45 M Ciolacu (PSD-PNL); 2025.47 M Bolojan (PNL-PSD-USR-UDMR); 2026.8 N Niculescu (sans parti)
 chambre: 1974 G Parti communiste; 1990.39 P gauche 7 %, centre 70 %, droite 23 %; 1992.74 P gauche 44 %, centre 13 %, droite 43 %; 1996.84 D droite 54 %; 2000.9 P gauche 47 %, centre 9 %, droite 43 %; 2004.91 P gauche 42 %, centre 15 %, droite 43 %; 2008.91 P gauche 35 %, centre 38 %, droite 28 %; 2012.94 G gauche 53 %; 2016.94 D droite 51 %; 2020.93 D droite 65 %; 2024.97 D PSD 1er parti
@@ -618,9 +784,34 @@ gouvernement: 1974 N Habyarimana (armée); 1975.5 C Habyarimana (MRND, parti uni
 chambre: 1974 -; 1981.97 C MRND (parti unique); 1994.27 -; 1994.92 G assemblée de transition (FPR); 2003.8 C FPR
 senat: 1974 -; 2003.8 N élus et nommés
 
+[Saint-Christophe-et-Nieves]
+gouvernement: 1974 G Bradshaw, Southwell, Moore (Parti travailliste); 1980.14 D Simmonds (PAM); 1995.51 G Douglas (Parti travailliste); 2015.13 M Harris (PLP, PAM et CCM); 2022.6 G Drew (Parti travailliste)
+chambre: 1974 G Parti travailliste; 1980.14 P aucune majorité; 1984.47 D PAM; 1993.91 P aucune majorité; 1995.51 G Parti travailliste; 2015.13 P aucune majorité; 2022.6 G Parti travailliste
+senat: 1974 -
+
 [Saint-Marin]
 gouvernement: 1974 M démocrates-chrétiens et socialistes; 1978.55 G communistes et socialistes; 1986.57 M démocrates-chrétiens et communistes; 1992.2 M démocrates-chrétiens et socialistes; 2006.57 G PSD et alliés; 2008.93 D Pacte (PDCS); 2012.93 M PDCS-PSD; 2016.98 M Adesso.sm; 2020.02 M PDCS et alliés; 2024.55 M PDCS, Libera, PSD
 chambre: 1974 P démocrates-chrétiens 1er parti
+senat: 1974 -
+
+[Saint-Vincent-et-les-Grenadines]
+gouvernement: 1974 C Mitchell (PPP); 1974.94 C Cato (Parti travailliste); 1984.58 D Mitchell, Eustace (NDP); 2001.24 G Gonsalves (ULP); 2025.91 D Friday (NDP)
+chambre: 1974 P aucune majorité; 1974.94 C Parti travailliste; 1984.58 D NDP; 2001.24 G ULP; 2025.91 D NDP
+senat: 1974 -
+
+[Sainte-Lucie]
+gouvernement: 1974 D Compton (UWP); 1979.5 G Louisy, Cenac (Parti travailliste); 1982.34 D Compton, Lewis (UWP); 1997.4 G Anthony (Parti travailliste); 2006.94 D Compton, King (UWP); 2011.91 G Anthony (Parti travailliste); 2016.43 D Chastanet (UWP); 2021.57 G Pierre (Parti travailliste)
+chambre: 1974 D UWP; 1979.5 G Parti travailliste; 1982.34 D UWP; 1997.4 G Parti travailliste; 2006.94 D UWP; 2011.91 G Parti travailliste; 2016.43 D UWP; 2021.57 G Parti travailliste
+senat: 1974 -; 1979.15 N sénateurs nommés
+
+[Salvador]
+gouvernement: 1974 D Molina, Romero (colonels, PCN); 1979.79 N juntes militaires et civiles; 1982.34 N Magaña (union nationale); 1984.42 C Duarte (Démocratie chrétienne); 1989.42 D Cristiani, Calderón Sol, Flores, Saca (ARENA); 2009.42 G Funes, Sánchez Cerén (FMLN); 2019.42 D Bukele (GANA, puis Nouvelles Idées)
+chambre: 1974 D PCN; 1979.79 -; 1982.32 P Démocratie chrétienne 1er parti; 1985.33 C Démocratie chrétienne; 1988.33 D ARENA; 1991.33 P aucune majorité; 2021.33 D Nouvelles Idées
+senat: 1974 -
+
+[Samoa]
+gouvernement: 1974 N Mata'afa, Tamasese, Tupuola (sans parti); 1982.28 D Va'ai Kolone, Tofilau (HRPP); 1985.97 M Va'ai Kolone (coalition); 1988.27 D Tofilau, Tuilaepa (HRPP); 2021.56 C Fiame (FAST); 2025.71 C Schmidt (FAST)
+chambre: 1974 N élus sans parti; 1982.15 D HRPP; 1985.97 P aucune majorité; 1988.27 D HRPP; 2021.3 C FAST
 senat: 1974 -
 
 [Sao-Tome-et-Principe]
@@ -648,6 +839,11 @@ gouvernement: 1974 G Stevens, Momoh (APC); 1992.33 N régime militaire; 1996.25 
 chambre: 1974 G APC; 1992.33 -; 1996.2 P; 2002.4 D SLPP; 2007.65 G APC et alliés; 2012.9 C APC; 2018.3 P; 2023.5 D SLPP
 senat: 1974 -
 
+[Singapour]
+gouvernement: 1974 D Lee Kuan Yew à Lawrence Wong (PAP)
+chambre: 1974 D PAP
+senat: 1974 -
+
 [Slovaquie]
 gouvernement: 1974 G Parti communiste (Tchécoslovaquie); 1990.49 D Meciar (VPN); 1991.31 D Carnogursky (KDH); 1992.48 C Meciar (HZDS); 1994.21 M Moravcik (DUS); 1994.95 G Meciar (HZDS); 1998.83 M Dzurinda (SDK); 2002.79 D Dzurinda (SDKU-DS); 2006.51 G Fico (Smer); 2010.52 D Radicova (SDKU-DS); 2012.26 G Fico (Smer); 2016.23 M Fico (Smer); 2018.22 M Pellegrini (Smer); 2020.22 D Matovič (OLaNO); 2021.25 D Heger (OLaNO); 2023.37 N Odor (sans parti); 2023.8 G Fico (Smer-Hlas-SNS)
 chambre: 1974 G Parti communiste (Tchécoslovaquie); 1990.44 D droite 81 %; 1992.43 P gauche 19 %, centre 49 %, droite 31 %; 1994.75 P gauche 21 %, centre 41 %, droite 39 %; 1998.74 P gauche 24 %, centre 29 %, droite 47 %; 2002.72 D droite 52 %; 2006.46 D droite 57 %; 2010.45 D droite 59 %; 2012.19 G gauche 55 %; 2016.18 D droite 67 %; 2020.16 D droite 75 %; 2023.75 P Smer 1er parti
@@ -673,6 +869,11 @@ gouvernement: 1974 N administration soudanaise; 2005.5 N SPLM (région autonome,
 chambre: 1974 -; 2005.7 N SPLM (non classé)
 senat: 1974 -; 2011.6 N conseil des États (non classé)
 
+[Sri-Lanka]
+gouvernement: 1974 G Sirimavo Bandaranaike (SLFP); 1977.55 D Jayewardene, Premadasa, Wijetunga (UNP); 1994.63 G Kumaratunga (SLFP); 2005.88 G M. Rajapaksa (SLFP); 2015.02 M Sirisena, Wickremesinghe (SLFP-UNP); 2019.88 G G. Rajapaksa (SLPP); 2022.55 D Wickremesinghe (UNP); 2024.73 G Dissanayake (NPP)
+chambre: 1974 G SLFP et alliés; 1977.55 D UNP; 1994.63 G Alliance populaire; 2001.93 D UNP et alliés; 2004.27 P UPFA 1er groupe; 2010.28 G UPFA; 2015.63 P UNP 1er parti; 2020.6 G SLPP; 2024.87 G NPP
+senat: 1974 -
+
 [Suede]
 gouvernement: 1974 G Palme (SAP); 1976.77 D Fälldin (C); 1978.78 D Ullsten (FP); 1979.78 D Fälldin (C); 1982.77 G Palme (SAP); 1986.2 G Carlsson (SAP); 1991.76 D Bildt (M); 1994.76 G Carlsson (SAP); 1996.22 G Persson (SAP); 2006.76 D Reinfeldt (M); 2014.75 G Löfven (SAP); 2021.52 G Löfven IV  (SAP); 2021.91 G Andersson (SAP); 2022.79 D Kristersson (M)
 chambre: 1974 P gauche 50 %, centre 0 %, droite 50 %; 1976.72 D droite 52 %; 1979.71 D droite 50 %; 1982.72 G gauche 53 %; 1985.71 G gauche 51 %; 1988.71 G gauche 56 %; 1991.71 D droite 56 %; 1994.71 G gauche 58 %; 1998.72 G gauche 54 %; 2002.71 G gauche 55 %; 2006.71 D droite 51 %; 2010.72 D droite 55 %; 2014.7 D droite 54 %; 2018.69 D droite 59 %; 2022.69 D droite 57 %; 2026.7 G S et alliés
@@ -687,6 +888,16 @@ senat: 1974 P aucun bloc majoritaire
 gouvernement: 1974 C Arron (NPK); 1980.15 N Bouterse (armée); 1988.07 C Shankar (Front); 1990.98 N intérim militaire; 1991.7 C Venetiaan (Nouveau Front); 1996.7 G Wijdenbosch (NDP); 2000.6 C Venetiaan (Nouveau Front); 2010.6 G Bouterse (NDP); 2020.54 C Santokhi (VHP); 2025.54 G Geerlings-Simons (NDP)
 chambre: 1974 C NPK; 1980.6 -; 1987.95 C Front; 1996.4 P; 2000.4 C Nouveau Front; 2005.4 P; 2015.5 G NDP; 2020.5 P; 2025.5 P NDP 1er parti
 senat: 1974 -
+
+[Syrie]
+gouvernement: 1974 G Hafez puis Bachar el-Assad (Baas); 2024.94 D al-Charaa (transition, issu du groupe islamiste HTC)
+chambre: 1974 G Baas et alliés; 2024.94 -; 2026.5 N assemblée de transition, élus indirects et nommés
+senat: 1974 -
+
+[Tadjikistan]
+gouvernement: 1974 G Parti communiste (URSS); 1991.7 N indépendance, guerre civile; 1992.89 N Rahmon (sans parti); 1998.3 G Rahmon (PDPT); 2005.16 C Rahmon (PDPT)
+chambre: 1974 G Parti communiste (URSS); 1995.16 N indépendants; 2000.2 G PDPT; 2005.16 C PDPT
+senat: 1974 -; 2000.25 N élus indirects et membres nommés
 
 [Taiwan]
 gouvernement: 1974 D Kuomintang; 2000.38 C Chen Shui-bian (DPP); 2008.38 D Ma Ying-jeou (KMT); 2016.38 C Tsai, Lai (DPP)
@@ -713,20 +924,45 @@ gouvernement: 1974 N Sanya (transition); 1975.12 D Seni et Kukrit Pramoj; 1976.7
 chambre: 1974 -; 1975.07 D; 1976.77 -; 1979.3 D; 1991.15 -; 1992.23 D; 2001.1 G TRT; 2006.72 -; 2008 P PPP 1er parti; 2011.5 G Pheu Thai; 2014.39 -; 2019.23 P; 2026.1 P Bhumjaithai 1er parti
 senat: 1974 N sénateurs nommés; 2000.2 N sénateurs élus sans parti; 2006.72 -; 2008.2 N moitié élus, moitié nommés; 2014.39 -; 2019.36 N nommés par l'armée; 2024.52 N désignés entre professions
 
+[Timor-oriental]
+gouvernement: 1974 N colonie portugaise; 1975.94 N occupation indonésienne; 1999.8 N administration de l'ONU; 2002.38 G Alkatiri (Fretilin); 2006.52 N Ramos-Horta (sans parti); 2007.6 C Gusmão (CNRT); 2015.13 M Araújo (Fretilin, avec le CNRT); 2017.7 G Alkatiri (Fretilin); 2018.47 G Ruak (AMP, puis Fretilin); 2023.5 C Gusmão (CNRT)
+chambre: 1974 -; 2001.67 G Fretilin; 2007.55 P; 2018.45 G AMP; 2023.42 P CNRT 1er parti
+senat: 1974 -
+
 [Togo]
 gouvernement: 1974 N Eyadéma (RPT, armée); 2005.35 C Faure Gnassingbé (RPT); 2012.3 D Faure Gnassingbé (UNIR)
 chambre: 1974 -; 1979.97 N RPT (parti unique); 1991.6 -; 1994.1 P; 1999.2 N RPT presque seul; 2002.8 C RPT; 2013.57 D UNIR
 senat: 1974 -; 2025.13 D UNIR
+
+[Tonga]
+gouvernement: 1974 N gouvernements nommés par le roi; 2010.97 N Tu'ivakano (noble); 2014.99 C Pohiva (démocrates); 2019.77 N Tu'i'onetoa; 2021.99 N Sovaleni; 2025.06 C Eke; 2025.95 N Fakafanua (noble)
+chambre: 1974 N élus du peuple, des nobles et ministres du roi; 2010.9 N élus du peuple et des nobles, aucune majorité
+senat: 1974 -
+
+[Trinite-et-Tobago]
+gouvernement: 1974 C Williams, Chambers (PNM); 1986.96 C Robinson (NAR); 1991.96 C Manning (PNM); 1995.86 C Panday (UNC); 2001.98 C Manning (PNM); 2010.4 C Persad-Bissessar (UNC et alliés); 2015.69 C Rowley, Young (PNM); 2025.33 C Persad-Bissessar (UNC)
+chambre: 1974 C PNM; 1986.96 C NAR; 1991.96 C PNM; 1995.85 P aucune majorité; 2000.95 C UNC; 2001.94 P égalité PNM-UNC; 2002.77 C PNM; 2010.4 C UNC et alliés; 2015.69 C PNM; 2025.32 C UNC
+senat: 1974 N sénateurs nommés
 
 [Tunisie]
 gouvernement: 1974 C Bourguiba (PSD); 1987.85 C Ben Ali (RCD); 2011.04 N transition; 2011.95 D Jebali, Larayedh (Ennahdha); 2014.08 N Jomaa (sans parti); 2015.1 C Essid, Chahed (Nidaa Tounes); 2020.16 N Saïed, cabinets sans parti
 chambre: 1974 C PSD; 1989.3 C RCD; 2011.04 -; 2011.85 D Ennahdha 1er parti; 2014.95 P; 2021.57 -; 2023.2 N élus sans parti
 senat: 1974 -; 2005.6 C RCD; 2011.04 -; 2024.3 N conseil des régions, sans parti
 
+[Turkmenistan]
+gouvernement: 1974 G Parti communiste (URSS); 1991.82 G Niazov (Parti démocratique, ex-communiste, parti unique); 2006.97 G G. puis S. Berdimouhamedov (Parti démocratique)
+chambre: 1974 G Parti communiste (URSS); 1991.82 G Parti démocratique (parti unique); 2013.96 N partis tous favorables au président
+senat: 1974 -; 2021.25 N élus indirects et membres nommés; 2023.06 -
+
 [Turquie]
 gouvernement: 1974.07 M Ecevit (CHP-MSP); 1975.25 D Demirel (AP); 1978 G Ecevit (CHP); 1979.87 D Demirel (AP); 1980.7 N Evren (junte militaire); 1983.95 D Özal (ANAP); 1990.86 D Akbulut (ANAP); 1991.48 D Yılmaz (ANAP); 1991.89 M Demirel (DYP); 1993.48 M Çiller (DYP); 1995.76 D Çiller (DYP); 1995.83 M Çiller (DYP); 1996.18 D Yılmaz (ANAP); 1996.49 D Erbakan (RP); 1997.5 M Yılmaz (ANAP); 1999.03 G Ecevit (DSP); 1999.41 M Ecevit (DSP); 2002.87 D Gül (AKP); 2003.2 D Erdoğan (AKP); 2014.66 D Davutoğlu (AKP); 2016.4 D Yıldırım (AKP); 2018.52 D Erdoğan (AKP)
 chambre: 1974 P CHP 1er parti; 1980.7 -; 1983.85 D droite 71 %; 1987.83 D droite 78 %; 1991.8 D droite 79 %; 1995.98 D droite 77 %; 1999.3 D droite 75 %; 2002.84 D droite 67 %; 2007.56 D droite 76 %; 2011.45 D droite 70 %; 2015.43 D droite 61 %; 2015.83 D droite 65 %; 2023.37 D droite 61 %
 senat: 1974 P; 1980.7 -
+
+[Tuvalu]
+gouvernement: 1974 N administration britannique; 1978.75 N Premiers ministres élus par le parlement (sans partis)
+chambre: 1974 N élus sans parti
+senat: 1974 -
 
 [Ukraine]
 gouvernement: 1974 G Parti communiste (URSS); 1991.65 N Kravtchouk, Koutchma (sans parti); 2005.1 D Iouchtchenko et Tymochenko; 2006.6 C Ianoukovytch (Régions); 2007.96 C Tymochenko; 2010.2 C Ianoukovytch, Azarov (Régions); 2014.15 D Iatseniouk, Hroïsman; 2019.65 D Zelensky (Serviteur du peuple)
@@ -737,6 +973,11 @@ senat: 1974 -
 gouvernement: 1974 N dictature civico-militaire; 1985.17 D Sanguinetti (Colorado); 1990.17 D Lacalle (Parti national); 1995.17 D Sanguinetti, Batlle (Colorado); 2005.17 G Vázquez, Mujica (FA); 2020.17 D Lacalle Pou (Parti national); 2025.17 G Orsi (FA)
 chambre: 1974 -; 1985.13 D Colorado et Parti national; 2005.13 G Frente Amplio; 2020.13 D coalition multicolore; 2025.13 P Frente Amplio 1er parti
 senat: 1974 -; 1985.13 D Colorado et Parti national; 2005.13 G Frente Amplio; 2020.13 D coalition multicolore; 2025.13 G Frente Amplio
+
+[Vanuatu]
+gouvernement: 1974 N administration franco-britannique; 1980.58 G Lini, Kalpokas (Vanua'aku); 1991.96 D Korman, Vohor (UMP); 1998.24 G Kalpokas (Vanua'aku); 1999.9 G Sope (MPP); 2001.28 G Natapei (Vanua'aku); 2004.58 D Vohor (UMP); 2004.95 C Ham Lini (NUP); 2008.73 G Natapei (Vanua'aku); 2010.92 C Kilman, Carcasses (coalitions); 2014.36 G Natuman (Vanua'aku); 2015.45 C Kilman (PPP); 2016.12 C Salwai (coalition); 2020.3 G Loughman (Vanua'aku); 2022.84 C Kalsakau, Kilman, Salwai (coalitions); 2025.12 C Napat (Leaders Party)
+chambre: 1974 -; 1975.87 P aucune majorité; 1979.87 G Vanua'aku; 1991.92 P aucune majorité
+senat: 1974 -
 
 [Venezuela]
 gouvernement: 1974 C Caldera (COPEI); 1974.2 G Pérez C. A. (AD); 1979.2 C Herrera (COPEI); 1984.1 G Lusinchi (AD); 1989.1 C Pérez C. A. (AD); 1994.1 D Caldera (Convergence); 1999.1 G Chávez (MVR, PSUV); 2013.2 G Maduro (PSUV); 2026.02 G Delcy Rodríguez (PSUV)

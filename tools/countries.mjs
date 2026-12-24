@@ -9,11 +9,16 @@ SVK Slovaquie, SRB Serbie, LVA Lettonie, CYP Chypre, MLT Malte, MDA Moldavie, MK
 ECU Equateur, URY Uruguay, GUY Guyana, SUR Suriname, AGO Angola, BEN Benin, BWA Botswana, BFA Burkina-Faso, BDI Burundi, CPV Cap-Vert, CMR Cameroun,
 CAF Centrafrique, TCD Tchad, COM Comores, COG Congo, COD Congo-RDC, CIV Cote-d-Ivoire, DJI Djibouti, GNQ Guinee-equatoriale, ERI Erythree, SWZ Eswatini,
 GAB Gabon, GMB Gambie, GIN Guinee, GNB Guinee-Bissau, KEN Kenya, LSO Lesotho, LBR Liberia, MWI Malawi, MRT Mauritanie, MUS Maurice, MOZ Mozambique,
-NAM Namibie, STP Sao-Tome-et-Principe, SYC Seychelles, SLE Sierra-Leone, SSD Soudan-du-Sud, SDN Soudan, TZA Tanzanie, TUN Tunisie, ZMB Zambie`;
+NAM Namibie, STP Sao-Tome-et-Principe, SYC Seychelles, SLE Sierra-Leone, SSD Soudan-du-Sud, SDN Soudan, TZA Tanzanie, TUN Tunisie, ZMB Zambie,
+AFG Afghanistan, BHR Bahrein, BTN Bhoutan, MMR Birmanie, BRN Brunei, KHM Cambodge, ISR Israel, JOR Jordanie, KGZ Kirghizistan, MDV Maldives, UZB Ouzbekistan,
+PSE Palestine, SGP Singapour, LKA Sri-Lanka, SYR Syrie, TJK Tadjikistan, TLS Timor-oriental, TKM Turkmenistan,
+ATG Antigua-et-Barbuda, BHS Bahamas, BRB Barbade, BLZ Belize, DMA Dominique, FJI Fidji, GRD Grenade, GTM Guatemala, HTI Haiti, HND Honduras,
+MHL Iles-Marshall, SLB Iles-Salomon, JAM Jamaique, KIR Kiribati, FSM Micronesie, NRU Nauru, NIC Nicaragua, PLW Palaos, PNG Papouasie-Nouvelle-Guinee, DOM Republique-dominicaine,
+KNA Saint-Christophe-et-Nieves, LCA Sainte-Lucie, VCT Saint-Vincent-et-les-Grenadines, SLV Salvador, WSM Samoa, TON Tonga, TTO Trinite-et-Tobago, TUV Tuvalu, VUT Vanuatu`;
 const AMECO = `AUT Autriche, BEL Belgique, BGR Bulgarie, HRV Croatie, ESP Espagne, EST Estonie, USA Etats-Unis, FIN Finlande, FRA France, GRC Grece,
 HUN Hongrie, IRL Irlande, ITA Italie, JPN Japon, LTU Lituanie, NLD Pays-Bas, POL Pologne, PRT Portugal, GBR Royaume-Uni, SVN Slovenie, SWE Suede,
 CZE Tchequie`;
-const HAND = `DEU Allemagne, AUS Australie, CAN Canada, KOR Coree-du-Sud, CUB Cuba, DNK Danemark, CYM Iles-Caimans, MCO Monaco, NOR Norvege, QUE Quebec,
+const HAND = `DEU Allemagne, AUS Australie, CAN Canada, KOR Coree-du-Sud, CUB Cuba, DNK Danemark, GRL Groenland, CYM Iles-Caimans, MCO Monaco, NOR Norvege, QUE Quebec,
 SOM Somalie, CHE Suisse`;
 /** { page folder: [ISO code, 'imf' | 'ameco' | 'hand'] }. QUE stands for Québec, which has no code of its own. */
 export const SOURCE = {};
