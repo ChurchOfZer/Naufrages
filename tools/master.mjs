@@ -10,10 +10,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES, clocks } from './clocks.mjs';
-import { BUTTON_CSS, CODE, DAY, RATE, RATES_DAY, VERSION, flag, pdfButton, PACE_CSS, pace } from './currency.mjs';
+import { BUTTON_CSS, CODE, DAY, RATE, RATES_DAY, VERSION, flag, pdfButton, PACE_CSS, pace, topBar } from './currency.mjs';
 import { HERITAGE_EDITION } from './rules.mjs';
 import { indicators } from './panels.mjs';
-import { COLOURS, STRIP_CSS, share as reign, strip, years as reigned } from './politics.mjs';
+import { COLOURS, STRIP_CSS, TONE_CSS, share as reign, strip, years as reigned } from './politics.mjs';
 import { SOCIETY } from './social.mjs';
 import { CROWNED, NOT_RATED, SOURCE, YEAR as REGIME_YEAR, crown, regime } from './regimes.mjs';
 
@@ -230,7 +230,7 @@ const html = `<!DOCTYPE html>
 /* Same colours, fonts and red block as the country pages. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#55626a,#a3b1b9);--grid:light-dark(#dfe6ea,#26343c);--red:light-dark(#e3120b,#ff5a4f);
 --dette:light-dark(#257de0,#338ced);--impots:light-dark(#f2a600,#d28e05);--depenses:light-dark(#ee7fac,#e24d8b);--pib:light-dark(#7a868d,#8b9aa3);${COLOURS}}
-${STRIP_CSS}.po span{grid-column:2/-1;color:var(--mut)}.le{display:flex;flex-wrap:wrap;gap:4px 18px}.le b{color:var(--ink);font-weight:600}.le span{display:flex;align-items:center;gap:7px}.le i{width:22px;height:9px;flex:none}
+${STRIP_CSS}${TONE_CSS}.po span{grid-column:2/-1;color:var(--mut)}.le{display:flex;flex-wrap:wrap;gap:4px 18px}.le b{color:var(--ink);font-weight:600}.le span{display:flex;align-items:center;gap:7px}.le i{width:22px;height:9px;flex:none}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 main{max-width:1240px;margin:auto;padding:0 20px 56px}
@@ -280,7 +280,7 @@ a:focus-visible{outline:none}.lt:focus-visible,select:focus-visible,h2 a:focus-v
 @media(max-width:860px){.m{grid-template-columns:minmax(0,1fr);gap:22px}.europe{max-width:560px}}
 @media(max-width:860px){.l{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
 @media(max-width:600px){#pdf{margin-left:0}.l{grid-template-columns:minmax(0,1fr)}.y{grid-column:1/-1}.c{grid-template-rows:auto}.c>svg{height:143px}header p{font-size:17px}.world{stroke-width:.9}}
-</style></head><body><main>
+</style></head><body>${topBar('')}<main>
 <header><a class="lt" href="https://www.libertarien.net/">Libertarien.net</a><h1>NAUFRAGES</h1>
 <p class="s">La magie de la démocratie</p>
 <p>${some} pays et le Québec, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure.</p></header>

@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CSS as CURRENCY_CSS, PACE_CSS, currency, menu, note as currencyNote, pace as colour } from './currency.mjs';
+import { CSS as CURRENCY_CSS, PACE_CSS, currency, menu, topBar, note as currencyNote, pace as colour } from './currency.mjs';
 import { killedRate } from './police.mjs';
 import { MEANING, SOURCE, YEAR as REGIME_YEAR, regime } from './regimes.mjs';
 import { CSS as POLITICS_CSS, NOTE as POLITICS_NOTE, SCRIPT as POLITICS_SCRIPT, timeline } from './politics.mjs';
@@ -375,6 +375,7 @@ export function render(dir, html) {
       '<nav class="lt"><a href="https://www.libertarien.net/Naufrages/">Naufrages</a><a href="https://libertarien.net/" target="_blank" rel="noopener">Libertarien.net</a></nav>', dir);
     t = once(t, 'align-items:center;font-size:14px;font-weight:600}', 'align-items:center;gap:18px;font-size:14px;font-weight:600}.lt a{line-height:38px}', dir);
   }
+  t = once(t, '</head><body>', `</head><body><!--clocks-->${topBar('../')}<!--/clocks-->`, dir);
   t = once(t, '</title>', `</title>\n${preview(dir, t)}`, dir);
   t = once(t, '</style>', `/*clocks*/${CSS}\n${CURRENCY_CSS}\n${POLITICS_CSS}/*/clocks*/\n</style>`, dir);
   t = once(t, '</h1>', `</h1>\n<!--clocks-->${timeline(dir)}<script>${POLITICS_SCRIPT}</script><!--/clocks-->${block(dir) && '\n'}${block(dir)}`, dir);

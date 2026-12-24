@@ -14,7 +14,8 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `apercu.png` | The picture social networks show under a link to the main page: a snapshot of its top. |
 | `devises.js` | The currency menu and its exchange rates, shared by all pages. Without it, pages still work in their own currency. |
 | `pdf.js` | Makes the PDF files in the visitor’s browser, when a PDF button is used. |
-| `polices/` | The fonts embedded in the PDF files: Inter and Source Serif 4, cut down to the characters needed (SIL Open Font License, see `polices/LICENCE.txt`). |
+| `barre.js` | The top bar of libertarien.net, shown on every page. Written by hand after `Header` in `V2/web/src/components/Layout.jsx`: change the links in both. TaxerVoler has a copy of this file (`site/barre.js`): keep them identical. |
+| `polices/` | The fonts embedded in the PDF files, Inter and Source Serif 4, cut down to the characters needed, and those of the top bar, IBM Plex Sans and Bricolage Grotesque (SIL Open Font License, see `polices/LICENCE.txt`). |
 | `drapeaux/` | One flag per page, in its real proportions, from [country-flags](https://github.com/hampusborgos/country-flags) and Wikimedia Commons (public domain). |
 | `tools/rates.mjs` | Downloads the exchange rates into `devises.js`. |
 | `tools/update.mjs` | Finds newer debt and inflation figures (IMF, AMECO, World Bank) and lists the ones to look up by hand. |

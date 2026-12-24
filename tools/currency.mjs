@@ -12,6 +12,8 @@ export const RATES_DAY = DATA.jour;
 const md5 = (text) => crypto.createHash('md5').update(text).digest('hex').slice(0, 8);
 // In the address of devises.js, so that browsers fetch a new version of it.
 export const VERSION = md5(JS);
+/** The top bar of libertarien.net (barre.js). It goes right after <body>. */
+export const topBar = (up) => `<script src="${up}barre.js?v=${md5(fs.readFileSync(path.join(ROOT, 'barre.js')))}" data-polices="${up}polices/"></script>`;
 export const DAY = new Date(`${DATA.jour}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // Currency of each page. Somalia's budget, debt and GDP are kept in US dollars.
