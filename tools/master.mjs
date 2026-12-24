@@ -286,7 +286,7 @@ a:focus-visible{outline:none}.lt:focus-visible,select:focus-visible,h2 a:focus-v
 <header><a class="lt" href="https://www.libertarien.net/">Libertarien.net</a><h1>NAUFRAGES</h1>
 <p class="s">La magie de la démocratie</p>
 ${switcher('', '')}
-<p>${some} pays et le Québec, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure.</p></header>
+<p>${some} pays et le Québec, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure. Les sceptiques peuvent s’amuser à trouver où l’État et son administration améliorent la vie des gens.</p></header>
 <div class="m">${map('world', 'Carte du monde. Les mêmes liens sont dans la liste qui suit.')}
 ${map('europe', 'Carte de l’Europe. Les mêmes liens sont dans la liste qui suit.')}<span class="tip" aria-hidden="true"></span></div>
 <p class="n">Chaque courbe part de 1 l’année indiquée, hors inflation. L’échelle est la même pour tous : chaque ligne horizontale marque un doublement. ${below.length ? `Quelques courbes sortent du cadre par le bas : ${below.join(', ')}. ` : ''}La définition de la dette varie d’un pays à l’autre. Les compteurs sont des estimations : le dernier montant connu, prolongé au rythme de la dernière année.</p>
