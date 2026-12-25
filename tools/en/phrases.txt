@@ -8995,3 +8995,66 @@ Africa: every capital except Abuja, Accra and the three capitals of PP
 
 Dépenses (#)
 Spending (#)
+
+Dette de la ville au # MM.
+City debt at # MM
+
+Dette de la ville au # MM, sans celle de ses sociétés.
+City debt at # MM, excluding that of its companies
+
+Impôts locaux, surtout l’impôt foncier, et part de l’impôt sur le revenu et sur les sociétés que l’État reverse à la ville.
+Local taxes, mainly property tax, plus the share of income and corporate tax that the State passes on to the city
+
+Depuis #, une réforme augmente cette part et réduit des subventions de l’État : la hausse vient en partie de là.
+Since #, a reform has raised that share and cut some State grants: part of the increase comes from this
+
+En #, la ville a reçu de nouvelles compétences.
+In #, the city was given new responsibilities
+
+Infractions constatées par la police dans la ville.
+Offences recorded by the police in the city
+
+« Violences » : atteintes à la vie et à la santé, homicides compris.
+“Violence”: offences against life and health, homicides included
+
+Dette : <a*>rapports annuels de la ville</a>, # et # à #, chiffres lus dans des extraits de recherche ; # : <a*>Atlas Polityczny</a>, d’après le ministère polonais des Finances.
+Debt: <a*>the city’s annual reports</a>, # and # to #, figures read in search excerpts; #: <a*>Atlas Polityczny</a>, based on the Polish Ministry of Finance
+
+Dette : <a*>rapports annuels de la ville</a>, # à #.
+Debt: <a*>the city’s annual reports</a>, # to #
+
+<a*>Atlas Polityczny</a>, d’après la déclaration du maire.
+<a*>Atlas Polityczny</a>, based on the mayor’s declaration
+
+Toutes les dépenses, investissements compris, depuis la réforme de la ville en #.
+All spending, investment included, since the city’s reform in #
+
+Cent cinquante-deux grandes villes et capitales, regroupées par pays : dette municipale, impôts et taxes de la ville, dépenses, criminalité et salaire du maire, année par année.
+One hundred and fifty-two large cities and capitals, grouped by country: city debt, city taxes, spending, crime and the mayor’s pay, year by year
+
+Europe : Anvers, Copenhague, Aarhus, Athènes, Thessalonique, Budapest, Bucarest, Sofia, Kiev, Zagreb, Dublin, Vilnius et les capitales plus petites.
+Europe: Antwerp, Copenhagen, Aarhus, Athens, Thessaloniki, Budapest, Bucharest, Sofia, Kyiv, Zagreb, Dublin, Vilnius and the smaller capitals
+
+brut par mois au plus, #
+gross per month at most, #
+
+Impôts et dépenses : <a*>Institut polonais de statistique (GUS)</a>, # à #.
+Taxes and spending: <a*>Statistics Poland (GUS)</a>, # to #
+
+Dette : <a*>rapports annuels de la ville</a>, # à # ; # : <a*>Atlas Polityczny</a>, d’après le ministère polonais des Finances.
+Debt: <a*>the city’s annual reports</a>, # to #; #: <a*>Atlas Polityczny</a>, based on the Polish Ministry of Finance
+
+PO est classé à droite, comme sur la page de la PP.
+PO is classed as right-wing, as on the page for PP
+
+<a*>Institut polonais de statistique (GUS)</a>, # à #, divisé par la population.
+<a*>Statistics Poland (GUS)</a>, # to #, divided by the population
+
+En #, les catégories ont changé.
+In #, the categories changed
+
+Le nombre d’homicides par ville n’a pas été trouvé.
+The number of homicides by city was not found
+
+<a*>Atlas Polityczny</a>, maximum légal hors ancienneté ; le salaire exact du nouveau maire n’a pas été trouvé.
+<a*>Atlas Polityczny</a>, legal maximum before seniority pay; the new mayor’s exact salary was not found
