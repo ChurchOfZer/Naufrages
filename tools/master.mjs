@@ -6,6 +6,7 @@
 // Everything is read from the country pages: headline, comparison chart (export/site-svg/comparaison.svg) and CSV.
 // tools/map.json holds the outlines of the two maps, drawn from Natural Earth (public domain).
 import crypto from 'node:crypto';
+import { SEARCH_CSS, SEARCH_SCRIPT, SEARCH_STATUS, searchField } from './recherche.mjs';
 import fs from 'node:fs';
 import { write } from './ecrire.mjs';
 import path from 'node:path';
@@ -62,7 +63,8 @@ function country(dir) {
   return { dir, name, since, key, main: curve(SERIES[key].colour), pib: curve(PIB), mainLabel: label(SERIES[key].label), pibLabel: label(/^PIB/), ...clocks(dir), more: indicators(dir) };
 }
 
-const list = Object.keys(PAGES).map(country).sort((p, q) => p.name.localeCompare(q.name, 'fr'));
+// Québec keeps its full page, listed with the provinces (tools/local/portails.mjs), not with the countries.
+const list = Object.keys(PAGES).filter((d) => d !== 'Quebec').map(country).sort((p, q) => p.name.localeCompare(q.name, 'fr'));
 for (const c of list) if (!c.debt && !NO_CLOCK[c.dir]) throw new Error(`${c.dir}: no debt clock and no reason given`);
 
 // Tiles
@@ -170,10 +172,10 @@ const show = (v, unit) => {
 const pct = (v) => show(v, '%');
 const keys = (c) => CRITERIA.filter((k) => k.values[c.dir] != null).map((k) => ` data-${k.key}="${k.values[c.dir]}"${k.usual && k.years[c.dir] && k.years[c.dir] !== k.usual ? ` data-y${k.key}="${k.years[c.dir]}"` : ''}`).join('');
 /** Figures shown whatever the order; the page adds the one the tiles are sorted by. */
-const ALWAYS = ['q', 'i', 'c', 'j'];
+const ALWAYS = ['q', 's', 'i', 'c', 'j'];
 const facts = (c) => ALWAYS.map((k) => by[k]).map((k, n) => {
-  const old = k.key === 'q' && k.values[c.dir] == null && c.ratio?.at(-1), v = old ? old[1] : k.values[c.dir], year = old ? old[0] : k.years[c.dir];
-  return `<li${n ? '' : ' class="q"'} data-f="${k.key}"><i></i><span>${k.name}${v != null && year !== k.usual ? ` (${year})` : ''}${k.key === 'i' && c.dir === 'Monaco' ? ' (France)' : ''}</span><b>${v != null ? show(v, k.unit) : c.dir === 'Monaco' && k.key === 'q' ? 'pas de dette' : k.key === 'q' ? 'non publiée' : 'non publié'}</b></li>`;
+  const old = k.values[c.dir] == null && (k.key === 'q' ? c.ratio?.at(-1) : k.key === 's' ? latest(c.more.spending)?.toReversed() : null), v = old ? old[1] : k.values[c.dir], year = old ? old[0] : k.years[c.dir];
+  return `<li${n ? '' : ' class="q"'} data-f="${k.key}"><i></i><span>${k.name}${v != null && year !== k.usual ? ` (${year})` : ''}${k.key === 'i' && c.dir === 'Monaco' ? ' (France)' : ''}</span><b>${v != null ? show(v, k.unit) : c.dir === 'Monaco' && k.key === 'q' ? 'pas de dette' : k.key === 'q' ? 'non publiée' : k.key === 's' ? 'non publiées' : 'non publié'}</b></li>`;
 }).join('');
 // Long names may be cut here when a tile is narrow.
 const HYPHENS = ['Papoua|sie', 'Domini|caine', 'Christo|phe', 'Grena|dines', 'Micro|nésie', 'Guaté|mala', 'Nica|ragua', 'Afgha|nistan', 'Kirghi|zistan', 'Ouzbé|kistan', 'Tadji|kistan', 'Turkmé|nistan', 'Azer|baïdjan', 'Bangla|desh', 'Biélo|russie', 'Herzé|govine', 'Indo|nésie', 'Kazakh|stan', 'Liechten|stein', 'Luxem|bourg', 'Macé|doine', 'Mauri|tanie', 'Mozam|bique', 'Mada|gascar', 'Monté|négro', 'Philip|pines', 'Thaï|lande', 'Zim|babwe'];
@@ -190,8 +192,8 @@ const DOTS = { world: { 'Iles-Caimans': 3.2, Liechtenstein: 1.9, Monaco: 1.9, An
 const AIM = { world: { 'Iles-Caimans': 9, Koweit: 8, Taiwan: 9, 'Costa-Rica': 7, Georgie: 7, 'Emirats-arabes-unis': 7, Qatar: 6, Liban: 6, Rwanda: 6, Comores: 8, Maurice: 9, Seychelles: 9, 'Sao-Tome-et-Principe': 7, 'Cap-Vert': 9, Chypre: 5, Gambie: 5, Djibouti: 5, Eswatini: 6, Lesotho: 6, 'Guinee-Bissau': 5, 'Guinee-equatoriale': 6, Burundi: 6, Bahrein: 5, Maldives: 9, Singapour: 8, Brunei: 7, Palestine: 3.5, Israel: 4, Bhoutan: 6, 'Timor-oriental': 8, 'Antigua-et-Barbuda': 1.5, Dominique: 1.5, Grenade: 1.5, 'Saint-Christophe-et-Nieves': 1.5, 'Sainte-Lucie': 1.5, 'Saint-Vincent-et-les-Grenadines': 1.5, Barbade: 1.5, 'Trinite-et-Tobago': 4, Jamaique: 5, Bahamas: 6, Belize: 3.5, Salvador: 3.5, Haiti: 4, Fidji: 7, 'Iles-Salomon': 7, Vanuatu: 8, Kiribati: 8, Micronesie: 8, 'Iles-Marshall': 8, Palaos: 8, Nauru: 8, Tuvalu: 8, Tonga: 8, Samoa: 8 }, europe: { Luxembourg: 9, Liechtenstein: 8, Monaco: 8, Andorre: 8, 'Saint-Marin': 8, Malte: 8, Kosovo: 7 } };
 function map(kind, title) {
   const m = MAP[kind], on = Object.keys(names).filter((d) => m.c[d] || DOTS[kind][d]);
-  // Québec lies on top of Canada; the countries with a dot come last, on top of their neighbours.
-  const rank = (d) => (DOTS[kind][d] || AIM[kind][d] ? 2 : d === 'Quebec' ? 1 : 0);
+  // The countries with a dot come last, on top of their neighbours.
+  const rank = (d) => (DOTS[kind][d] || AIM[kind][d] ? 1 : 0);
   const circle = (d, r, cls) => (r ? `<circle${cls} cx="${m.cen[d][0]}" cy="${m.cen[d][1]}" r="${r}"/>` : '');
   const link = (d) => `<a href="${d}/" tabindex="-1" data-n="${names[d]}">${DOTS[kind][d] ? circle(d, DOTS[kind][d], '') : `<path d="${m.c[d]}"/>`}${circle(d, AIM[kind][d], ' class="h"')}</a>`;
   return `<svg class="${kind}" viewBox="0 0 ${m.w} ${m.h}" aria-label="${title}"><path class="r" d="${m.rest}"/>${on.sort((p, q) => rank(p) - rank(q)).map(link).join('\n')}</svg>`;
@@ -203,10 +205,10 @@ const fallen = falling.length ? `<div class="fall" id="fall"><p><b>${falling.len
 const missing = Object.keys(names).filter((d) => !MAP.world.c[d] && !DOTS.world[d]);
 if (missing.length) throw new Error(`Not on the world map: ${missing}`);
 
-const count = list.length - 1; // without Québec
+const count = list.length;
 const WORDS = { 197: 'Cent quatre-vingt-dix-sept', 168: 'Cent soixante-huit', 149: 'Cent quarante-neuf', 52: 'Cinquante-deux', 55: 'Cinquante-cinq', 96: 'Quatre-vingt-seize', 97: 'Quatre-vingt-dix-sept' };
 const some = WORDS[count] || String(count);
-const description = `Dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, couleur politique, armée, police, aide internationale et liberté économique de ${some.toLowerCase()} pays et du Québec, année par année, de 1974 à 2025.`;
+const description = `Dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, couleur politique, armée, police, aide internationale et liberté économique de ${some.toLowerCase()} pays, année par année, de 1974 à 2025.`;
 // Picture shown by social networks under a link to this page, made by preview.mjs. Its address changes with it, so that they fetch the new one.
 const PICTURE = path.join(ROOT, 'apercu.png');
 const picture = !fs.existsSync(PICTURE) ? '' : `
@@ -219,7 +221,7 @@ const picture = !fs.existsSync(PICTURE) ? '' : `
 
 const html = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NAUFRAGES : ${some.toLowerCase()} pays et le Québec, 1974–2025</title>
+<title>NAUFRAGES : ${some.toLowerCase()} pays, 1974–2025</title>
 <meta name="description" content="${description}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="NAUFRAGES : la magie de la démocratie">
@@ -283,11 +285,12 @@ a:focus-visible{outline:none}.lt:focus-visible,select:focus-visible,h2 a:focus-v
 @media(max-width:860px){.m{grid-template-columns:minmax(0,1fr);gap:22px}.europe{max-width:560px}}
 @media(max-width:860px){.l{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
 @media(max-width:600px){#pdf{margin-left:0}.l{grid-template-columns:minmax(0,1fr)}.y{grid-column:1/-1}.c{grid-template-rows:auto}.c>svg{height:143px}header p{font-size:17px}.world{stroke-width:.9}}
+${SEARCH_CSS}
 </style></head><body>${topBar('')}<main>
 <header><a class="lt" href="https://www.libertarien.net/">Libertarien.net</a><h1>NAUFRAGES</h1>
 <p class="s">La magie de la démocratie</p>
 ${switcher('', '')}
-<p>${some} pays et le Québec, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure. Les sceptiques peuvent s’amuser à trouver où l’État et son administration améliorent la vie des gens.</p></header>
+<p>${some} pays, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure. Les sceptiques peuvent s’amuser à chercher où l’État et son administration améliorent la vie des gens, et à chercher où voter a la moindre influence « positive ».</p></header>
 <div class="m">${map('world', 'Carte du monde. Les mêmes liens sont dans la liste qui suit.')}
 ${map('europe', 'Carte de l’Europe. Les mêmes liens sont dans la liste qui suit.')}<span class="tip" aria-hidden="true"></span></div>
 <p class="n">Chaque courbe part de 1 l’année indiquée, hors inflation. L’échelle est la même pour tous : chaque ligne horizontale marque un doublement. ${below.length ? `Quelques courbes sortent du cadre par le bas : ${below.join(', ')}. ` : ''}La définition de la dette varie d’un pays à l’autre. Les compteurs sont des estimations : le dernier montant connu, prolongé au rythme de la dernière année.</p>
@@ -296,7 +299,8 @@ ${map('europe', 'Carte de l’Europe. Les mêmes liens sont dans la liste qui su
 <p class="n">${crown(18)} La couronne signale les ${CROWNED.length} pays qui ne sont pas des démocraties en ${REGIME_YEAR} selon l’institut suédois V-Dem (<a href="${SOURCE}">Our World in Data</a>) : soit le pouvoir n’y est pas soumis à des élections pluralistes, soit le vote y a lieu sans concurrence libre et équitable. ${listed(NOT_RATED)} ne sont pas classés.</p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="gr"><path class="g" d="${ticks.join('')}"/><path class="o" d="M0 ${y(1)}H${W}"/></g></defs></svg>
 ${fallen}
-<div class="t"><label for="ks">Trier par <select id="ks"><option value="">Nom</option>${[...new Set(CRITERIA.map((k) => k.group))].map((g) => `<optgroup label="${g}">${CRITERIA.filter((k) => k.group === g).map((k) => `<option value="${k.key}">${k.name}</option>`).join('')}</optgroup>`).join('')}</select></label><button class="b" id="di" type="button" title="Inverser l’ordre">↓ De A à Z</button><button class="b" id="pdf" type="button">Tout télécharger en PDF (ZIP)</button></div>
+<div class="t">${searchField('Nom du pays')}<label for="ks">Trier par <select id="ks"><option value="">Nom</option>${[...new Set(CRITERIA.map((k) => k.group))].map((g) => `<optgroup label="${g}">${CRITERIA.filter((k) => k.group === g).map((k) => `<option value="${k.key}">${k.name}</option>`).join('')}</optgroup>`).join('')}</select></label><button class="b" id="di" type="button" title="Inverser l’ordre">↓ De A à Z</button><button class="b" id="pdf" type="button">Tout télécharger en PDF (ZIP)</button></div>
+${SEARCH_STATUS}
 <p class="e" id="so" role="status"></p>
 <p class="v"><label for="dv">Compteurs de dette en <select id="dv"><option value="">monnaie nationale</option></select></label><span id="dx"></span></p>
 <ul class="l">
@@ -319,6 +323,7 @@ if(k&&k!='d'&&!ALWAYS.includes(k)){const r=document.createElement('li');r.classN
 const known=li.filter(e=>!e.classList.contains('x'));if(k)known.sort((p,q)=>(val(q,k)-val(p,k))*(up?-1:1));else if(up)known.reverse();
 u.append(...known,...li.filter(e=>e.classList.contains('x')));document.getElementById('so').textContent=k?c.text:''};
 s.onchange=apply;b.onclick=()=>{up=!up;apply()};window.TRI={K,show,val,year};if(s.value)apply()}
+${SEARCH_SCRIPT}
 // Name of the country under the pointer.
 {const m=document.querySelector('.m'),tip=m.querySelector('.tip');let on;
 const off=()=>{on?.classList.remove('on');on=null;tip.style.visibility='hidden'};

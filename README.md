@@ -1,6 +1,6 @@
 # Naufrages
 
-Public debt, taxes, spending, public employees, legislation, inflation, unemployment, immigration, crime, pay of office holders, political colour, army, police and foreign aid, year by year from 1974 to 2025, for 197 countries and Québec. The pages are in French.
+Public debt, taxes, spending, public employees, legislation, inflation, unemployment, immigration, crime, pay of office holders, political colour, army, police and foreign aid, year by year from 1974 to 2025, for 197 countries. Québec has a page of the same kind, listed with North America. The pages are in French.
 
 Live at **https://www.libertarien.net/Naufrages/**
 
@@ -27,6 +27,7 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `tools/countries.mjs` | ISO code of each page, and where its debt comes from. |
 | `tools/figures.mjs` | Downloads unemployment, taxes, army, police and aid into `tools/figures.json`. |
 | `tools/rules.mjs` | Gathers economic freedom, rules on products (WTO), labour texts (ILO), property tax and professional orders into `tools/rules.json`. The header says which files to fetch by hand. |
+| `tools/recherche.mjs` | Search field of the three main pages. |
 | `tools/police.mjs` | People and animals killed or injured by the police, typed by hand, with the source of each country. |
 | `tools/politics.txt` | Party and left/right colour of each government and chamber since 1974. Edited by hand. |
 | `tools/politics.mjs` | Reads `politics.txt` and draws the lines. |

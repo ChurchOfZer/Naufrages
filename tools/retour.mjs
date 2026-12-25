@@ -1,4 +1,4 @@
-// Puts the link back to the category at the top of every page: a country => world, a state => North America, a city => Cities.
+// Puts the link back to the category at the top of every page: a country => world, a state (or Québec) => North America, a city => Cities.
 //   node tools/retour.mjs      run it after gen.mjs / villes.mjs, before tools/en/build.mjs. Running it twice changes nothing.
 import fs from 'node:fs';
 import { write } from './ecrire.mjs';
@@ -11,9 +11,10 @@ for (const dir of [...COUNTRIES, ...LOCAL]) {
   const f = path.join(ROOT, dir, 'index.html'), old = fs.readFileSync(f, 'utf8');
   let h = old.replace(/\/\*retour\*\/[\s\S]*?\/\*fin retour\*\//g, '');
   if (dir.includes('/')) h = h.replace(/<a class="lt(?: up)?" href="\.\.\/">(?:← )?/, '<a class="lt up" href="../">← ');
+  else if (dir === 'Quebec') h = h.replace(/<a (?:class="up" href="[^"]*">← [^<]*|href="https:\/\/www\.libertarien\.net\/Naufrages\/">Naufrages)<\/a>/, '<a class="up" href="../Amerique-du-Nord/">← Toute l’Amérique du Nord</a>');
   else h = h.replace(/<a (?:class="up" href="\.\.\/">← Tous les pays|href="https:\/\/www\.libertarien\.net\/Naufrages\/">Naufrages)<\/a>/, '<a class="up" href="../">← Tous les pays</a>');
   h = h.replace('</style>', () => CSS + '</style>');
-  if (!/<a class="(?:lt )?up" href="\.\.\/">← /.test(h)) bad.push(dir);
+  if (!/<a class="(?:lt )?up" href="\.\.\/(?:Amerique-du-Nord\/)?">← /.test(h)) bad.push(dir);
   if (h !== old) { write(f, h); n++; }
 }
 console.log(`${COUNTRIES.length + LOCAL.length} pages, ${n} written, without link: ${bad.join(', ') || 'none'}`);

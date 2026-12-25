@@ -219,6 +219,7 @@ const CODE = [
   ["'nouvelle méthode'", "'new method'"], ['>nouvelle méthode<', '>new method<'], ["'pas de chiffre fiable'", "'no reliable figure'"],
   [/p\.t\+' : '/g, "p.t+': '"], ["' (milliers)'", "' (thousands)'"], ["'Prix du PIB, hausse annuelle (%)'", "'GDP prices, annual rise (%)'"], ["['PIB',D.pib", "['GDP',D.pib"], ['<th>Année</th>', '<th>Year</th>'],
   ['/^(Aide |Dépenses (militaires|de police)|Armée|Police|Impôt foncier)/', '/^((International |Foreign )?[Aa]id|Military|Police|Army|Property tax)/'],
+  ["'Résultats : '", "'Results: '"], ["'Aucun résultat'", "'No result'"],
   ["'Échec : réessayer'", "'Failed: try again'"], ["'\\u00a0j '", "'\\u00a0d '"],
   ['/(^| : |, )(gauche et droite ensemble|gauche|droite|centre|sans parti)(?=$|[ ,.(])/gi', '/(^|: |, )(left and right together|left|right|centre|non-party)(?=$|[ ,.(])/gi'],
   ['/gauche|droite|centre|sans parti/gi', '/left|right|centre|non-party/gi'], ["{ s: 'n' }[", "{ l: 'g', r: 'd' }["],
@@ -271,18 +272,26 @@ const uri = (d) => (d ? `${encodeURI(d)}/` : '');
 export const head = (dir) => `<link rel="alternate" hreflang="fr" href="${SITE}${uri(dir)}"><link rel="alternate" hreflang="en" href="${SITE}en/${uri(dir)}">`;
 const depth = (dir) => (dir ? '../'.repeat(dir.split('/').length) : '');
 const CSS = '.lg{display:inline-flex;border:1px solid var(--mut);border-radius:4px;overflow:hidden;font-size:14px;font-weight:600;line-height:1}.lt .lg a,.lg a,.lg b{display:flex;align-items:center;height:30px;padding:0 10px;line-height:1;text-decoration:none;color:inherit}.lg b{background:var(--ink);color:var(--bg)}.lg a:hover{color:var(--red)}.lg a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}.lb{position:absolute;right:0;top:0;height:38px;display:flex;align-items:center;gap:18px}.lb>.lt{position:static}@media(max-width:480px){.lt,.lb{gap:9px!important}.lt .lg a,.lg a,.lg b{padding:0 7px}}';
+// Pages with a chart: link back, PDF button, then the language, on one row. On a phone the row goes under the red mark and the button says « PDF ».
+const ROW = '.lt #pdf,.lb #pdf{min-height:32px;height:32px;padding:0 11px;line-height:1;white-space:nowrap}.lt,.lb{gap:12px}@media(max-width:640px){.lt>a:not(.up){display:none}.lt #pdf:not([data-l]),.lb #pdf:not([data-l]){font-size:0}.lt #pdf:not([data-l]):after,.lb #pdf:not([data-l]):after{content:"PDF ↓";content:"PDF ↓" / "";font-size:13px}.lt #pdf[data-l],.lb #pdf[data-l]{font-size:11px;line-height:1.15;white-space:normal;max-width:96px;padding:0 6px}}@media(max-width:480px){header:before{margin-bottom:62px}.lt,.lb{top:28px;left:0;right:auto;max-width:100%}.lt,.lb{gap:7px!important}.lt a.up,.lb a.lt.up{flex:none;font-size:12.5px;padding:0 7px}.lt #pdf,.lb #pdf{flex:none;padding:0 8px}.lt .lg,.lb .lg{flex:none}}@media(max-width:360px){.lt a.up,.lb a.lt.up{font-size:11px;padding:0 5px;letter-spacing:-.01em}.lt,.lb{gap:5px!important}.lt #pdf,.lb #pdf{padding:0 6px}.lt .lg a,.lt .lg b,.lb .lg a,.lb .lg b{padding:0 6px;font-size:13px}}';
 const button = (dir, en) => {
   const other = en ? `${depth(dir)}../${uri(dir)}` : `${depth(dir)}en/${uri(dir)}`, [on, off, lang, word] = en ? ['En', 'Fr', 'fr', 'Version française'] : ['Fr', 'En', 'en', 'English version'];
   const a = `<a href="${other}" hreflang="${lang}" lang="${lang}" title="${word}" aria-label="${word}">${off}</a>`, b = `<b aria-current="true">${on}</b>`;
   return `<!--lang--><span class="lg" role="group" aria-label="${en ? 'Language' : 'Langue'}">${en ? a + b : b + a}</span><!--/lang-->`;
 };
 // The style goes inside the page’s own <style>: clocks.mjs expects a single one.
-const strip = (h) => h.replace(/<!--lang-->[\s\S]*?<!--\/lang-->/g, '').replace(/\/\*lang\*\/[\s\S]*?\/\*fin lang\*\//g, '').replace(/<span class="lb">(<a class="lt(?: up)?"[\s\S]*?<\/a>)<\/span>/, '$1');
+const PDFBTN = /<button class="b" id="pdf"[^>]*>[^<]*<\/button>/;
+const strip = (h) => h.replace(/<!--lang-->[\s\S]*?<!--\/lang-->/g, '').replace(/\/\*lang\*\/[\s\S]*?\/\*fin lang\*\//g, '').replace(/<span class="lb">(<a class="lt(?: up)?"[\s\S]*?<\/a>)<\/span>/, '$1')
+  .replace(/(<p class="pays">)((?:(?!<\/p>)[\s\S])*)<\/p>/, (m, a, b) => (b.includes('id="pdf"') ? m : `${a}${b}${h.match(PDFBTN)[0]}</p>`));
 const addSwitch = (h, dir, en) => {
-  let s = strip(h).replace(/<\/style>/, () => `/*lang*/${CSS}/*fin lang*/</style>`).replace(/<\/head>/, () => `<!--lang-->${head(dir)}<!--/lang--></head>`);
+  let s = strip(h), pdf = '';
+  if (/<p class="pays">/.test(s)) s = s.replace(PDFBTN, (m) => { pdf = m; return ''; });
+  s = s.replace(/<\/style>/, () => `/*lang*/${CSS}${pdf && ROW}/*fin lang*/</style>`).replace(/<\/head>/, () => `<!--lang-->${head(dir)}<!--/lang--></head>`);
   if (/<div class="lt">/.test(s)) return s.replace(/<div class="lt">/, (m) => m + button(dir, en));
+  const row = button(dir, en).replace('<!--lang-->', () => `<!--lang-->${pdf}`);
+  if (pdf && /<nav class="lt"[^>]*>/.test(s)) return s.replace(/(<nav class="lt"[^>]*>[\s\S]*?)<\/nav>/, (m, a) => `${a}${row}</nav>`);
   if (/<nav class="lt"[^>]*>/.test(s)) return s.replace(/<nav class="lt"[^>]*>/, (m) => m + button(dir, en));
-  if (/<a class="lt(?: up)?"/.test(s)) return s.replace(/<a class="lt(?: up)?"[\s\S]*?<\/a>/, (m) => `<span class="lb">${m}${button(dir, en)}</span>`);
+  if (/<a class="lt(?: up)?"/.test(s)) return s.replace(/<a class="lt(?: up)?"[\s\S]*?<\/a>/, (m) => `<span class="lb">${m}${row}</span>`);
   throw new Error(`${dir}: no place for the switch`);
 };
 

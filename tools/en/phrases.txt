@@ -9058,3 +9058,57 @@ The number of homicides by city was not found
 
 <a*>Atlas Polityczny</a>, maximum légal hors ancienneté ; le salaire exact du nouveau maire n’a pas été trouvé.
 <a*>Atlas Polityczny</a>, legal maximum before seniority pay; the new mayor’s exact salary was not found
+
+dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, couleur politique, armée, police, aide internationale et liberté économique de cent quatre-vingt-dix-sept pays, année par année, de # à #
+Public debt, taxes, government spending, public employees, product rules, inflation, unemployment, immigration, crime, leaders’ pay, political colour, military, police, international aid and economic freedom of one hundred and ninety-seven countries, year by year, from # to #
+
+NAUFRAGES : cent quatre-vingt-dix-sept pays, #–#
+NAUFRAGES: one hundred and ninety-seven countries, #–#
+
+cent quatre-vingt-dix-sept pays, de # à # : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale
+One hundred and ninety-seven countries, from # to #: public debt, taxes, government spending, public employees, product rules, inflation, unemployment, immigration, crime, leaders’ pay, military, police and international aid
+
+Le PP a une page complète, aussi détaillée que celle d’un pays.
+PP has a full page, as detailed as that of a country
+
+<a*>← Toute l’Amérique du Nord</a><a*>Libertarien.net</a>
+<a*>← All of North America</a><a*>Libertarien.net</a>
+
+Dépenses publiques / PIB (#)
+Public spending / GDP (#)
+
+Dépenses publiques de l’État, % du PIB
+State public spending, % of GDP
+
+Dépenses publiques du District, % du PIB
+District public spending, % of GDP
+
+Dépenses publiques de la province, % du PIB
+Provincial public spending, % of GDP
+
+Dépenses publiques du territoire, % du PIB
+Territorial public spending, % of GDP
+
+non trouvées
+not found
+
+Rechercher
+Search
+
+Nom du pays
+Country name
+
+Ville ou pays
+City or country
+
+État ou province
+State or province
+
+Résultats :
+Results:
+
+Aucun résultat
+No result
+
+Les sceptiques peuvent s’amuser à chercher où l’État et son administration améliorent la vie des gens, et à chercher où voter a la moindre influence « positive ».
+Sceptics can have fun looking for where the State and its administration improve people’s lives, and for where voting has the slightest “positive” influence

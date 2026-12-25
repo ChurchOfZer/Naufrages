@@ -54,7 +54,7 @@ export function page(u){
  if(o.homn)P.push({id:'homicides',t:'Homicides',u:'nombre',m:'bars',s:[['Personnes tuées',S(o,'homn'),1]],d:'Nombre de décès par homicide enregistrés dans l’année, d’après les actes de décès. Ce n’est pas un taux : il dépend du nombre d’habitants.'});
  if(o.viol)P.push({id:'crimes',t:'Violences et vols pour 100 000 habitants',u:'nombre',m:'line',s:[['Violences',S(o,'viol'),2],['Vols et atteintes aux biens',S(o,'theft'),4]],d:K=='US'?'Faits signalés à la police. Violences : homicides, viols, vols avec violence et agressions graves. La définition du viol a été élargie en 2013.':'Faits signalés à la police, depuis 1998. Les violences comprennent les agressions simples : ne pas comparer avec les États-Unis.'});
  N.push(K=='US'?'<b>Criminalité.</b> FBI, estimations par État : <a href="https://corgis-edu.github.io/corgis/csv/state_crime/">CORGIS</a> jusqu’en 2019, <a href="https://www.opencrime.us/downloads">OpenCrime</a> ensuite.':K=='CA'?'<b>Criminalité.</b> Statistique Canada, tableaux 35-10-0068 (homicides) et 35-10-0177 (violences et vols).':'<b>Homicides.</b> INEGI, communiqués annuels sur les décès par homicide, 2008 à 2024. Les autres crimes : pas de série comparable trouvée.');
- return emit(u,{o,P,I,N,cards,df,gdp,cur,sym,K,de});}
+ const dep=share(S(o,'exp'));return{...emit(u,{o,P,I,N,cards,df,gdp,cur,sym,K,de}),...(dep?{dep:[`Dépenses publiques ${word}`,...dep]}:{})};}
 export function emit(u,{o={},P,I,N,cards,df,gdp,cur,sym,K,de,city}){
  for(const p of P)for(const s of p.s)if(!has(s[1]))s.drop=1;for(const p of P)p.s=p.s.filter(s=>!s.drop).map(s=>s.slice(0,3));
  // Base : première année où toutes les courbes du graphique principal existent
