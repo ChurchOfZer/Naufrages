@@ -70,7 +70,7 @@ button.b{font:600 14px/1.2 Inter,sans-serif;min-height:44px;padding:0 14px;backg
 <p class="n nm" role="timer" data-v="0" data-y="122" data-t="an" data-u="personne">122 personnes par an</p>
 <p>Départs moins arrivées, estimation de l’ONU. Prochaine dans <b class="nx">…</b>, au rythme de 2025 : 122 par an.</p></div>
 </div><div class="fx">
-<div><p class="h">Impôts et taxes différents</p><p class="v">15</p><p>en 2024, contre 12 en 2014</p></div>
+<div><p class="h">Impôts et taxes différents</p><p class="v">au moins 15</p><p>en 2024, contre 12 en 2014</p></div>
 </div><script>{const e=i=>document.getElementById(i),d=e('ck-d'),l=e('ck-l'),c=e('ck-c'),f=v=>Math.floor(v).toLocaleString('fr-FR').replace(/\s/g,'\u00a0'),z=v=>String(v).padStart(2,'0'),A=[...document.querySelectorAll('.ck .nm')].map(p=>[p,p.parentNode.querySelector('.nx'),p.dataset]),
 w=s=>{const j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return(j?j+'\u00a0j ':'')+(j||h?z(h)+'\u00a0h ':'')+z(m)+'\u00a0min '+z(s%60)+'\u00a0s'};
 const tick=()=>{const t=Date.now();if(d)d.firstChild.data=f((+d.dataset.v+d.dataset.r*(t-Date.parse(d.dataset.t))/1e3)*(d.dataset.k||1));

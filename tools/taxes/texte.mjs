@@ -1,5 +1,6 @@
 // Textes, chiffre du haut et graphique « Nombre d'impôts et de taxes », pour les trois sortes de pages.
 import fs from 'node:fs';
+import { FULL } from './complets.mjs';
 export const TAXES = JSON.parse(fs.readFileSync(new URL('../taxes.json', import.meta.url), 'utf8'));
 export const TITLE = 'Nombre d’impôts et de taxes';
 const NB = '\u00A0', LINK = (u, t) => `<a href="${u}">${t}</a>`, last = (o) => { const y = Object.keys(o).at(-1); return [o[y], y]; }, first = (o) => Object.keys(o)[0];
@@ -9,6 +10,14 @@ const JUMP = 'Une hausse peut aussi venir d’une liste devenue plus détaillée
 const NOT = 'Ne sont pas comptés : les cotisations sociales, les amendes et les remboursements.';
 const several = (o) => Object.keys(o).length > 2; // moins de trois années : pas de courbe
 const evolve = (o) => { const [n, y] = last(o), a = first(o); return !several(o) ? `en ${y}` : o[a] === n ? `en ${y}, autant qu’en ${a}` : `en ${y}, contre ${o[a]} en ${a}`; };
+
+/** La plus longue des listes officielles d'un pays : [année: nombre]. */
+const longest = (t) => (t.eu && t.oecd ? (last(t.oecd)[0] > last(t.eu)[0] ? t.oecd : t.eu) : t.eu ?? t.oecd ?? t.gl ?? t.imf);
+/** Tuile d'un pays : [nom, valeur]. */
+export function tile(dir) {
+  const c = country(dir).card, f = FULL[dir];
+  return c ? [`${/^Types/.test(c[0]) ? 'Types d’impôts' : 'Nombre d’impôts'}${f && f.y < 2020 ? ` (${f.y})` : ''}`, c[1]] : ['Nombre d’impôts', 'non publié'];
+}
 
 /** Pays : { card: [titre, valeur, texte], chart: { d, s: [[nom, {année: valeur}, couleur]] } | null, note } */
 export function country(dir) {
@@ -20,12 +29,12 @@ export function country(dir) {
     note: `<b>${TITLE}.</b> ${LINK('https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610045001', 'Statistique Canada, tableau 36-10-0450')}, depuis 2007. Ce sont des catégories : une ligne peut réunir plusieurs petites taxes. ${NOT}` };
   if (t.tw) return { card: ['Impôts et taxes différents', `${t.tw[2024]}`, 'en 2024, douanes comprises'], chart: null,
     note: `<b>${TITLE} : pas de graphique.</b> Liste du ${LINK('https://data.gov.tw/en/datasets/6741', 'ministère des Finances de Taïwan')}, taxe de santé sur le tabac comprise, taxes abolies exclues. Les chiffres année par année n’étaient pas accessibles.` };
-  const main = t.eu ?? t.oecd ?? t.gl ?? t.imf, types = !!t.imf, customs = t.customs ? ', douanes comprises' : '';
-  const s = [t.eu && ['Liste de la Commission européenne', t.eu, 1], t.oecd && [t.eu ? 'Liste de l’OCDE' : 'Impôts et taxes', t.oecd, t.eu ? 0 : 1], t.gl && ['Impôts et taxes', t.gl, 1], t.imf && ['Types d’impôts et de taxes', t.imf, 1]].filter((x) => x && several(x[1]));
+  const main = longest(t), full = FULL[dir], types = !!t.imf, customs = t.customs ? ', douanes comprises' : '';
+  const s = [full?.s && ['Décompte complet', full.s, 2], t.eu && ['Liste de la Commission européenne', t.eu, 1], t.oecd && [t.eu || full?.s ? 'Liste de l’OCDE' : 'Impôts et taxes', t.oecd, t.eu ? 0 : 1], t.gl && ['Impôts et taxes', t.gl, 1], t.imf && ['Types d’impôts et de taxes', t.imf, 1]].filter((x) => x && several(x[1]));
   return {
-    card: [types ? 'Types d’impôts et de taxes' : 'Impôts et taxes différents', `${last(main)[0]}`, evolve(main) + customs],
-    chart: s.length ? { d: `${types ? 'Nombre de types d’impôts : droits de douane, TVA, taxe sur l’alcool… Chaque type peut en réunir plusieurs ; le vrai nombre est donc plus élevé.' : `Impôts, taxes${t.customs ? ', droits de douane' : ''} et contributions obligatoires, de l’État aux communes. ${RULE}`} ${t.eu && t.oecd ? 'Les deux listes ne découpent pas les impôts de la même façon. ' : ''}${JUMP}`, s } : null,
-    note: `<b>${TITLE}.</b> ${[t.eu && `${LINK('https://taxation-customs.ec.europa.eu/taxation/economic-analysis/data-taxation-trends_en', 'Commission européenne, liste nationale des impôts')}, édition 2026`, t.oecd && REV, t.gl && LINK('https://bank.stat.gl/', 'Statistiques du Groenland, comptes du Trésor'), t.imf && LINK('https://data.imf.org/en/datasets/IMF.STA:GFS_SOO', 'FMI, statistiques de finances publiques')].filter(Boolean).join(' ; ')}. ${types ? 'Le FMI ne publie que des types d’impôts, pas la liste complète. ' : 'Les petites taxes locales y sont souvent réunies en une ligne : le vrai nombre est plus élevé. '}${NOT}${t.customs ? '' : ' Les droits de douane ne sont pas détaillés dans cette liste.'} La courbe commence après le dernier grand changement de détail de la source.` };
+    card: full ? ['Impôts et taxes différents', `${full.about ? 'environ ' : ''}${full.n}`, full.text] : [types ? 'Types d’impôts et de taxes' : 'Impôts et taxes différents', `au moins ${last(main)[0]}`, evolve(main) + customs],
+    chart: s.length ? { d: `${types ? 'Nombre de types d’impôts : droits de douane, TVA, taxe sur l’alcool… Chaque type peut en réunir plusieurs ; le vrai nombre est donc plus élevé.' : `Impôts, taxes${t.customs ? ', droits de douane' : ''} et contributions obligatoires, de l’État aux communes. ${RULE}`} ${t.eu && t.oecd ? 'Les deux listes ne découpent pas les impôts de la même façon. ' : ''}${JUMP}${full?.s ? ' Le décompte complet suit chaque impôt en vigueur ; l’autre liste en réunit plusieurs en une ligne.' : ''}${full && !full.s ? ` Ces listes officielles montrent l’évolution, pas le total : elles réunissent plusieurs petites taxes en une ligne. Le décompte complet est de ${full.n}${full.y < 2020 ? `, en ${full.y}` : ''}.` : ''}`, s } : null,
+    note: `<b>${TITLE}.</b> ${full ? `Décompte complet : ${full.note} Listes officielles : ` : ''}${[t.eu && `${LINK('https://taxation-customs.ec.europa.eu/taxation/economic-analysis/data-taxation-trends_en', 'Commission européenne, liste nationale des impôts')}, édition 2026`, t.oecd && REV, t.gl && LINK('https://bank.stat.gl/', 'Statistiques du Groenland, comptes du Trésor'), t.imf && LINK('https://data.imf.org/en/datasets/IMF.STA:GFS_SOO', 'FMI, statistiques de finances publiques')].filter(Boolean).join(' ; ')}. ${types ? 'Le FMI ne publie que des types d’impôts, pas la liste complète. ' : 'Les petites taxes locales y sont souvent réunies en une ligne : le vrai nombre est plus élevé. '}${full ? 'Ces listes ne comptent pas les cotisations sociales, les amendes et les remboursements.' : NOT}${t.customs ? '' : ' Les droits de douane ne sont pas détaillés dans cette liste.'} La courbe commence après le dernier grand changement de détail de la source.` };
 }
 
 /** États, provinces : même forme. */

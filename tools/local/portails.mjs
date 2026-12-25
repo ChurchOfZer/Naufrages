@@ -1,7 +1,7 @@
 // Écrit Amerique-du-Nord/index.html et Villes/index.html, à partir de resume.json et resume-villes.json.
 //   node tools/local/gen.mjs && node tools/local/villes.mjs && node tools/master.mjs && node tools/local/portails.mjs
 import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';
-import{POLITICS,strip,share}from'../politics.mjs';import{topBar,flag,pdfButton}from'../currency.mjs';import{write}from'../ecrire.mjs';import{switcher}from'./commutateur.mjs';import{SEARCH_SCRIPT,SEARCH_STATUS,searchField}from'../recherche.mjs';
+import{POLITICS,strip,share}from'../politics.mjs';import{topBar,flag,pdfButton}from'../currency.mjs';import{write}from'../ecrire.mjs';import{switcher}from'./commutateur.mjs';import{country}from'../taxes/texte.mjs';import{SEARCH_SCRIPT,SEARCH_STATUS,searchField}from'../recherche.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.join(HERE,'../..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),NB='\u00a0';
 const home=rd('index.html'),STYLE=home.match(/<style>([\s\S]*?)<\/style>/)[1],OG=home.match(/<meta property="og:image"[\s\S]*?summary_large_image">/)?.[0]??'';
 const num=s=>{const m=s.replace(/[\s\u00a0\u202f]/g,'').match(/-?\d+(,\d+)?/);return m?+m[0].replace(',','.'):null};
@@ -9,11 +9,12 @@ const norm=t=>t.replace(/ (de l’État|du District|de la province|du territoire
 const x1=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:v>=9.95?0:1,maximumFractionDigits:v>=9.95?0:1});
 const pts=a=>a.map((v,i)=>v==null?null:[1974.5+i,v]).filter(Boolean),last=a=>a.at(-1);
 // Dépenses publiques : sur chaque tuile, après la dette ; l'année est écrite quand le chiffre est ancien.
-// Le nombre d’impôts reste sur les pages : d’un pays à l’autre, il n’est pas compté de la même façon.
-const depenses=c=>{const L=c.cards.filter(q=>!/^(Toutes les dépenses|Dépenses|Types d’impôts|Impôts (et taxes )?différents|Impôts locaux dans)/.test(q[0])),old=c.cards.find(q=>/^(Toutes les dépenses|Dépenses)/.test(q[0])),d=c.dep??(old?[old[0].replace(/^(Toutes les dépenses|Dépenses)/,'Dépenses publiques'),...old.slice(1)]:['Dépenses publiques','non trouvées','']);let i=L.findLastIndex(q=>/^(Dette|Avec les coll)/.test(q[0]))+1;L.splice(i,0,d);return L};
+// Le nombre d’impôts est montré en dernier, sans tri : d’un pays à l’autre, il n’est pas compté de la même façon.
+const NTAX=/^(Types d’impôts|Impôts (et taxes )?différents|Impôts locaux dans)/;
+const depenses=c=>{const L=c.cards.filter(q=>!/^(Toutes les dépenses|Dépenses)/.test(q[0])&&!NTAX.test(q[0])),old=c.cards.find(q=>/^(Toutes les dépenses|Dépenses)/.test(q[0])),d=c.dep??(old?[old[0].replace(/^(Toutes les dépenses|Dépenses)/,'Dépenses publiques'),...old.slice(1)]:['Dépenses publiques','non trouvées','']);let i=L.findLastIndex(q=>/^(Dette|Avec les coll)/.test(q[0]))+1;L.splice(i,0,d);L.push(c.cards.find(q=>NTAX.test(q[0]))??['Impôts et taxes différents','non publié','']);return L};
 // Courbes d'une tuile : la première, les dépenses si elles n'y sont pas déjà, puis l'économie ou les impôts.
 // Repère des trois chiffres que le sommaire du ZIP reprend (pdf.js) : dette, dépenses, impôts
-const F1=(c,i)=>{const k=[['q',/^Dette/],['s',/^Dépenses/],['t',/^Impôts/]].find(([,re])=>c.cards.findIndex(z=>re.test(z[0]))==i);return k?` data-f="${k[0]}"`:''};
+const F1=(c,i)=>{const k=[['q',/^Dette/],['s',/^Dépenses/],['t',/^Impôts/]].find(([,re])=>c.cards.findIndex(z=>re.test(z[0])&&!NTAX.test(z[0]))==i);return k?` data-f="${k[0]}"`:''};
 const CU=c=>[c.main,c.spent,c.gdp].filter((q,i,a)=>q&&pts(q[1]).length&&a.findIndex(z=>z&&z[0]==q[0])==i);
 function build({dir,title,h,lede,note,groups,items,verb}){
  items=items.map(c=>({...c,cards:depenses(c)}));for(const c of items)if(c.pol)POLITICS[c.gov]={gouvernement:c.pol};
@@ -24,7 +25,7 @@ function build({dir,title,h,lede,note,groups,items,verb}){
  const CL=q=>/^PIB/.test(q[0])?'pib':/^Dette/.test(q[0])?'dette':/^Dépenses/.test(q[0])?'depenses':'impots',NAME=q=>q[0]=='PIB'?'Économie (PIB)':q[0].replace(/^Dépenses(?! publ)/,'Dépenses publiques');
  const sorts=new Map;
  const cell=c=>{const cu=CU(c),d={m:last(pts(c.main[1]))[1]};sorts.set('m','Hausse depuis la première année');
-  for(const[t,v,w]of c.cards){const n=norm(t),k='c'+n.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase();if(/par (jour|mois)/.test(w)||/brut par mois/.test(w))continue;const q=num(v);if(q!=null){d[k]=q;sorts.set(k,n)}}
+  for(const[t,v,w]of c.cards){if(NTAX.test(t))continue;const n=norm(t),k='c'+n.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase();if(/par (jour|mois)/.test(w)||/brut par mois/.test(w))continue;const q=num(v);if(q!=null){d[k]=q;sorts.set(k,n)}}
   return`<li class="c" data-g="${c.g}"${Object.entries(d).map(([k,v])=>` data-${k}="${v}"`).join('')}><h2><a href="${c.href}"><span>${c.name}</span></a></h2><span class="y">depuis ${c.base}</span>
 <svg viewBox="0 0 ${W} ${H+15}" preserveAspectRatio="none" aria-hidden="true"><use href="#gr"/>${[...cu].reverse().map(q=>`<path class="${CL(q)}" d="${line(q[1])}"/>`).join('')}${c.gov?strip(c.gov,t=>+x(t),H+6,9):''}</svg>
 <ul class="k">${cu.map(q=>{const l=last(pts(q[1]));return`<li><i class="${CL(q)}"></i><span>${NAME(q)}${l[0]<2023?` (${Math.floor(l[0])})`:''}</span><b>×${NB}${l[1]<.95?l[1].toLocaleString('fr-FR',{maximumFractionDigits:2}):x1(l[1])}</b></li>`}).join('')}${c.etat?`<li class="et"><i></i><span>État américain</span><b>${c.etat}</b></li>`:''}${c.gov?`<li class="po"><i></i><span>Au pouvoir : ${share(c.gov)}</span></li>`:''}${c.cards.map(([t,v,w],i)=>`<li${i?'':' class="q"'}${F1(c,i)}><i></i><span>${t=='Avec les collectivités'?'Dette avec les collectivités':t}${/par (jour|mois)/.test(w)?', '+w.match(/par (jour|mois)/)[0]:''}${/^Dépenses/.test(t)&&+w.match(/\d{4}$/)?.[0]<2022?` (${w.match(/\d{4}$/)[0]})`:''}${w.match(/personnes tuées/)?', nombre':/^du PIB/.test(w)?', % du PIB':/^pour 100 000 hab/.test(w)?' pour 100 000 hab.':''}</span><b>${v}</b></li>`).join('')}</ul></li>`};
@@ -70,7 +71,7 @@ const R=JSON.parse(fs.readFileSync(path.join(HERE,'resume.json'),'utf8')).map(c=
 // Le Québec a déjà sa page complète
 {const h=rd('Quebec/index.html'),a=h.lastIndexOf('<script>',h.indexOf('const Y='))+9,z=h.indexOf('const $=',a),{I,P,D}=new Function('window','document',h.slice(a,z)+';return{I,P,D}')({},{getElementById:()=>({})}),nul=v=>v==null||!Number.isFinite(v)?null:v,find=re=>I.find(q=>re.test(q[0])).map((v,i)=>i==1?v.map(nul):v);
  const s=P.find(p=>p.id=='dette').s[0][1],i=s.findLastIndex(v=>v!=null);const e=P.find(p=>p.id=='etat').s[0];if(e[0]!='Gouvernement du Québec')throw Error('Québec : '+e[0]);const ie=e[1].findLastIndex(v=>v!=null);const m=find(/^Dette du Qu/),b=1974+m[1].findIndex(v=>v!=null);
- R.push({name:'Québec',g:'CA',href:'../Quebec/',base:b,main:m,gdp:find(/^PIB/),gov:'Quebec',spent:find(/^Dépenses du Qu/).map((v,i)=>i?v:'Dépenses de la province'),dep:['Dépenses publiques de la province',`${(e[1][ie]/D.pib[ie]*100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} %`,`du PIB, ${1974+ie}`],cards:[['Dette',`${(s[i]/D.pib[i]*100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} %`,`du PIB, ${1974+i}`]]})}
+ R.push({name:'Québec',g:'CA',href:'../Quebec/',base:b,main:m,gdp:find(/^PIB/),gov:'Quebec',spent:find(/^Dépenses du Qu/).map((v,i)=>i?v:'Dépenses de la province'),dep:['Dépenses publiques de la province',`${(e[1][ie]/D.pib[ie]*100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} %`,`du PIB, ${1974+ie}`],cards:[['Dette',`${(s[i]/D.pib[i]*100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})} %`,`du PIB, ${1974+i}`],country('Quebec').card]})}
 build({dir:'Amerique-du-Nord',title:'NAUFRAGES : États, provinces et territoires d’Amérique du Nord',h:'Amérique du Nord',verb:'du gouverneur ou du premier ministre',items:R,
  lede:'Les États des États-Unis et du Mexique, les provinces et territoires du Canada : dette, impôts, dépenses, taxes locales, agents publics, obligations écrites dans les lois et règlements, criminalité et salaire des élus.',
  note:'Les chiffres viennent des instituts officiels de chaque pays et ne se comparent pas d’un pays à l’autre. Ce qui manque n’a pas été trouvé dans une source publique ; rien n’est estimé. Le Québec a une page complète, aussi détaillée que celle d’un pays.',

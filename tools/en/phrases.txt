@@ -9499,3 +9499,99 @@ There is no comparable list for each city.
 
 Types d’impôts et de taxes que perçoivent les municipalités de la province, pas seulement cette ville : foncier, permis, mutations immobilières…
 Types of tax levied by the municipalities of the province, not only by this city: property, licences, property transfers…
+
+Le nombre d’impôts aussi : le total n’est connu que là où quelqu’un les a comptés un par un ; ailleurs, « au moins » signale une liste officielle qui réunit plusieurs taxes en une ligne.
+So does the number of taxes: the total is known only where someone counted them one by one; elsewhere, “at least” marks an official list that groups several taxes on one line.
+
+au moins #
+at least #
+
+environ #
+about #
+
+Nombre d’impôts
+Number of taxes
+
+Types d’impôts
+Types of tax
+
+Nombre d’impôts (#)
+Number of taxes (#)
+
+en #, cotisations sociales comprises
+in #, social contributions included
+
+en #, contre # en #, cotisations sociales comprises
+in #, against # in #, social contributions included
+
+Décompte complet : <a*>Tax Policy Associates</a>, à partir de la liste européenne et des comptes du ministère des Finances.
+Full count: <a*>Tax Policy Associates</a>, from the European list and the accounts of the Ministry of Finance.
+
+Listes officielles : <a*>Commission européenne, liste nationale des impôts</a>, édition # ; <a*>OCDE, statistiques des recettes publiques</a>.
+Official lists: <a*>European Commission, National Tax List</a>, # edition; <a*>OECD, Revenue Statistics</a>.
+
+Listes officielles : <a*>OCDE, statistiques des recettes publiques</a>.
+Official lists: <a*>OECD, Revenue Statistics</a>.
+
+Ces listes ne comptent pas les cotisations sociales, les amendes et les remboursements.
+These lists leave out social contributions, fines and refunds.
+
+Ces listes officielles montrent l’évolution, pas le total : elles réunissent plusieurs petites taxes en une ligne.
+These official lists show the trend, not the total: they group several small taxes on one line.
+
+Le décompte complet est de #.
+The full count is #.
+
+Le décompte complet est de #, en #.
+The full count is #, in #.
+
+en # : # nationaux, # provinciaux et # municipaux, cotisations sociales comprises
+in #: # national, # provincial and # municipal, social contributions included
+
+Décompte complet : Institut argentin d’analyse fiscale (IARAF), <a*>liste de #</a>.
+Full count: Argentine Institute of Fiscal Analysis (IARAF), <a*># list</a>.
+
+Une ville ou une province n’en applique qu’une partie.
+A city or province applies only some of them.
+
+en #, dernier décompte du Trésor australien
+in #, the latest count by the Australian Treasury
+
+Décompte complet : <a*>Trésor australien, rapport sur l’avenir du système fiscal, #</a>.
+Full count: <a*>Australian Treasury, report on the future of the tax system, #</a>.
+
+Aucun décompte plus récent n’a été trouvé.
+No more recent count was found.
+
+sur la liste du Portal Tributário en #, cotisations sociales comprises
+on the Portal Tributário list in #, social contributions included
+
+Décompte complet : <a*>Portal Tributário</a>, liste nominative.
+Full count: <a*>Portal Tributário</a>, list of each tax by name.
+
+Elle comprend les trois impôts créés par la réforme en cours et les anciens qu’ils doivent remplacer.
+It includes the three taxes created by the current reform and the old ones they are to replace.
+
+recensés en # par l’IFRAP : # impôts et taxes, # cotisations sociales et # contributions
+listed in # by the IFRAP think tank: # taxes, # social contributions and # other levies
+
+Décompte complet : <a*>Fondation IFRAP, MM #</a>, qui juge ce total sans doute trop bas : aucune liste officielle complète n’existe.
+Full count: <a*>IFRAP Foundation, MM #</a>, which considers this total probably too low: no complete official list exists.
+
+Elle en comptait # en #.
+It counted # in #.
+
+Près de la moitié des # suppressions depuis # sont des taxes réunies en une seule.
+Nearly half of the # abolitions since # are taxes merged into one.
+
+Une étude britannique, <a*>Tax Policy Associates</a>, en compte # en #.
+A British study, <a*>Tax Policy Associates</a>, counts # in #.
+
+Décompte complet : <a*>Tax Policy Associates, liste de chaque impôt avec ses dates</a> : impôts en vigueur le # MM de chaque année.
+Full count: <a*>Tax Policy Associates, list of each tax with its dates</a>: taxes in force on # MM of each year.
+
+Le décompte complet suit chaque impôt en vigueur ; l’autre liste en réunit plusieurs en une ligne.
+The full count follows each tax in force; the other list groups several on one line.
+
+Décompte complet
+Full count

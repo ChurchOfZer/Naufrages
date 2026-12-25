@@ -35,6 +35,7 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `tools/society.mjs` | Gathers immigration, crime and pay into `tools/society.json`. The header says which files to download. |
 | `tools/social.mjs` | The charts and notes made from `society.json`, used by `panels.mjs`. |
 | `tools/taxes.json` | Number of taxes per year, for every country, state, province and city. Written by `tools/taxes/assembler.mjs`. |
+| `tools/taxes/complets.mjs` | Full counts, tax by tax, made by outside bodies: France, United Kingdom, Germany, Argentina, Brazil and Australia. Typed in by hand, with their source. |
 | `tools/taxes/texte.mjs` | The figure, chart and note on the number of taxes, for the three kinds of pages. |
 | `tools/panels.mjs` | Adds the charts made from `figures.json`, `rules.json`, `society.json` and `police.mjs`, their notes and their CSV columns to every country page. |
 | `tools/master.mjs` | Writes the master page from the country pages. |
@@ -180,10 +181,12 @@ node tools/retour.mjs
 A tax counts as one, whatever its size, in each year in which it brings in money. Customs and excise duties are counted; social contributions, fines, refunds and transfers between administrations are not. `tools/taxes/` holds the scripts, which expect a working folder with the raw files:
 
 - Countries (`pays.mjs`): National Tax List of the European Commission, OECD Revenue Statistics (detailed national lists), otherwise the IMF, which only gives types of tax. Greenland: Statistics Greenland. Taiwan: list of its Ministry of Finance, one year only. No list was found for Libya, Djibouti, Eritrea, Brunei, Syria, Turkmenistan, Haiti, the Cayman Islands and Monaco.
+- These lists often group several small taxes on one line, so the pages say “at least”. Where a body has counted the taxes one by one (`complets.mjs`), that number is shown instead; it includes social contributions. The curve still follows the official lists, except in the United Kingdom, where the full count exists for each year.
+- A vague name such as “Other taxes” counts once in each category of the list, not once for the whole country.
 - States and provinces: Census Bureau (26 types), Statistics Canada 36-10-0450, INEGI.
 - Cities: Census Bureau from 2007, accounts of French municipalities 2010–2017 (class 73 and 1022x of the M14 chart of accounts), Siconfi from 2019, CBS. Canadian cities show the municipalities of their province, the others the local taxes of their country (OECD). Nothing for Accra, Abuja, Bombay, Buenos Aires, Moscow, Nuuk and Saint Petersburg.
 - A jump of at least 5 taxes and 30 % means that the source changed its level of detail: the curve starts after it. A sharp fall in the last years (incomplete figures) is removed.
-- The numbers are not comparable between countries, so the main pages do not sort by them.
+- The numbers are not comparable between countries, so the tiles show them but the main pages do not sort by them.
 
 ## English version
 

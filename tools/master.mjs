@@ -5,6 +5,7 @@
 // The first menu above the tiles sorts them, in either direction; the menu converts the debt clocks (devises.js); pdf.js makes the PDF files.
 // Everything is read from the country pages: headline, comparison chart (export/site-svg/comparaison.svg) and CSV.
 // tools/map.json holds the outlines of the two maps, drawn from Natural Earth (public domain).
+import { tile as taxTile } from './taxes/texte.mjs';
 import crypto from 'node:crypto';
 import { SEARCH_CSS, SEARCH_SCRIPT, SEARCH_STATUS, searchField } from './recherche.mjs';
 import fs from 'node:fs';
@@ -184,6 +185,8 @@ const pct = (v) => show(v, '%');
 const keys = (c) => CRITERIA.filter((k) => k.values[c.dir] != null).map((k) => ` data-${k.key}="${k.values[c.dir]}"${k.usual && k.years[c.dir] && k.years[c.dir] !== k.usual ? ` data-y${k.key}="${k.years[c.dir]}"` : ''}`).join('');
 /** Figures shown whatever the order; the page adds the one the tiles are sorted by. */
 const ALWAYS = ['q', 's', 'i', 'c', 'j'];
+// Number of taxes: shown, but not sorted by, as countries do not count them in the same way.
+const taxCount = (c) => { const [name, v] = taxTile(c.dir); return `<li><i></i><span>${name}</span><b>${v}</b></li>`; };
 const facts = (c) => ALWAYS.map((k) => by[k]).map((k, n) => {
   const old = k.values[c.dir] == null && (k.key === 'q' ? c.ratio?.at(-1) : k.key === 's' ? latest(c.more.spending)?.toReversed() : null), v = old ? old[1] : k.values[c.dir], year = old ? old[0] : k.years[c.dir];
   return `<li${n ? '' : ' class="q"'} data-f="${k.key}"><i></i><span>${k.name}${v != null && year !== k.usual ? ` (${year})` : ''}${k.key === 'i' && c.dir === 'Monaco' ? ' (France)' : ''}</span><b>${v != null ? show(v, k.unit) : c.dir === 'Monaco' && k.key === 'q' ? 'pas de dette' : k.key === 'q' ? 'non publiée' : k.key === 's' ? 'non publiées' : 'non publié'}</b></li>`;
@@ -196,7 +199,7 @@ const cell = (c) => {
   const until = c.mainLabel[2]; // "(2024)" when the series stops early
   return `<li class="c"${keys(c)}><h2><a href="${c.dir}/">${flag(c.dir, 18, '')}<span>${HYPHENS.reduce((n, h) => n.replace(h.replace('|', ''), h.replace('|', '&shy;')), c.name)}</span>${regime(c.dir) ? crown(18, `Pas une démocratie : ${regime(c.dir)}`) : ''}</a></h2><span class="y">depuis ${c.since}</span>
 <svg viewBox="0 0 ${W} ${TOTAL}" preserveAspectRatio="none" aria-hidden="true"><use href="#gr"/><path class="pib" d="${line(c.pib)}"/>${c.spent ? `<path class="depenses" d="${line(c.spent)}"/>` : ''}<path class="${c.key}" d="${line(c.main)}"/>${strip(c.dir, (t) => +x(t), H + STRIP.gap, STRIP.height)}</svg>
-<ul class="k"><li><i class="${c.key}"></i><span>${SERIES[c.key].name}${until ? ` ${until}` : ''}</span><b>×${NB}${c.mainLabel[1]}</b></li>${spent(c)}<li><i class="pib"></i><span>Économie (PIB)</span><b>×${NB}${c.pibLabel[1]}</b></li><li class="po"><i></i><span>Au pouvoir : ${reign(c.dir)}</span></li>${facts(c)}</ul>
+<ul class="k"><li><i class="${c.key}"></i><span>${SERIES[c.key].name}${until ? ` ${until}` : ''}</span><b>×${NB}${c.mainLabel[1]}</b></li>${spent(c)}<li><i class="pib"></i><span>Économie (PIB)</span><b>×${NB}${c.pibLabel[1]}</b></li><li class="po"><i></i><span>Au pouvoir : ${reign(c.dir)}</span></li>${facts(c)}${taxCount(c)}</ul>
 ${clock(c)}</li>`;
 };
 
@@ -306,7 +309,7 @@ ${switcher('', '')}
 <p>${some} pays, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure. Les sceptiques peuvent s’amuser à chercher où l’État et son administration améliorent la vie des gens, et à chercher où voter a la moindre influence « positive ».</p></header>
 <div class="m">${map('world', 'Carte du monde. Les mêmes liens sont dans la liste qui suit.')}
 ${map('europe', 'Carte de l’Europe. Les mêmes liens sont dans la liste qui suit.')}<span class="tip" aria-hidden="true"></span></div>
-<p class="n">Chaque courbe part de 1 l’année indiquée, hors inflation. L’échelle est la même pour tous : chaque ligne horizontale marque un doublement. ${below.length ? `Quelques courbes sortent du cadre par le bas : ${below.join(', ')}. ` : ''}La définition de la dette varie d’un pays à l’autre. Les compteurs sont des estimations : le dernier montant connu, prolongé au rythme de la dernière année.</p>
+<p class="n">Chaque courbe part de 1 l’année indiquée, hors inflation. L’échelle est la même pour tous : chaque ligne horizontale marque un doublement. ${below.length ? `Quelques courbes sortent du cadre par le bas : ${below.join(', ')}. ` : ''}La définition de la dette varie d’un pays à l’autre. Le nombre d’impôts aussi : le total n’est connu que là où quelqu’un les a comptés un par un ; ailleurs, « au moins » signale une liste officielle qui réunit plusieurs taxes en une ligne. Les compteurs sont des estimations : le dernier montant connu, prolongé au rythme de la dernière année.</p>
 <p class="n le"><b>Ligne sous chaque graphique : couleur politique du gouvernement</b>${[['pg', 'gauche'], ['pc', 'centre'], ['pd', 'droite'], ['pn', 'sans parti : armée, monarchie, techniciens, parti unique']].map(([k, n]) => `<span><i style="background:var(--${k})"></i>${n}</span>`).join('')}<span>Rouge et bleu superposés : gauche et droite ensemble.</span></p>
 <p class="n">C’est le parti du chef du gouvernement. Le classement simplifie : un même mot ne recouvre pas les mêmes politiques d’un pays ou d’une décennie à l’autre. Le détail, avec les chambres et les sources, est en haut de la page de chaque pays.</p>
 <p class="n">${crown(18)} La couronne signale les ${CROWNED.length} pays qui ne sont pas des démocraties en ${REGIME_YEAR} selon l’institut suédois V-Dem (<a href="${SOURCE}">Our World in Data</a>) : soit le pouvoir n’y est pas soumis à des élections pluralistes, soit le vote y a lieu sans concurrence libre et équitable. ${listed(NOT_RATED)} ne sont pas classés.</p>

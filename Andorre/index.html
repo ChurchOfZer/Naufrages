@@ -73,7 +73,7 @@ button.b{font:600 14px/1.2 Inter,sans-serif;min-height:44px;padding:0 14px;backg
 <p class="n">14 textes</p>
 <p>Recensés en 2022 par l’Organisation internationale du travail. Pas de compteur : leur nombre n’augmente pas régulièrement.</p></div>
 </div><div class="fx">
-<div><p class="h">Types d’impôts et de taxes</p><p class="v">9</p><p>en 2024, autant qu’en 2018, douanes comprises</p></div>
+<div><p class="h">Types d’impôts et de taxes</p><p class="v">au moins 9</p><p>en 2024, autant qu’en 2018, douanes comprises</p></div>
 </div><script>{const e=i=>document.getElementById(i),d=e('ck-d'),l=e('ck-l'),c=e('ck-c'),f=v=>Math.floor(v).toLocaleString('fr-FR').replace(/\s/g,'\u00a0'),z=v=>String(v).padStart(2,'0'),A=[...document.querySelectorAll('.ck .nm')].map(p=>[p,p.parentNode.querySelector('.nx'),p.dataset]),
 w=s=>{const j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return(j?j+'\u00a0j ':'')+(j||h?z(h)+'\u00a0h ':'')+z(m)+'\u00a0min '+z(s%60)+'\u00a0s'};
 const tick=()=>{const t=Date.now();if(d)d.firstChild.data=f((+d.dataset.v+d.dataset.r*(t-Date.parse(d.dataset.t))/1e3)*(d.dataset.k||1));
