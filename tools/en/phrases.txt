@@ -8734,3 +8734,69 @@ PP: Calgary, Fredericton, Charlottetown, St. John’s
 
 les sceptiques peuvent s’amuser à trouver où l’État et son administration améliorent la vie des gens
 sceptics can have fun finding where the State and its administration improve people’s lives
+
+Homicides pour # hab.
+Homicides per # people
+
+Violences pour # hab.
+Violent crime per # people
+
+Vols pour # hab.
+Thefts per # people
+
+État américain
+US state
+
+Washington
+Washington
+
+Cent trente-huit grandes villes et capitales, regroupées par pays : dette municipale, impôts et taxes de la ville, dépenses, criminalité et salaire du maire, année par année
+One hundred and thirty-eight large cities and capitals, grouped by country: city debt, city taxes and duties, spending, crime and mayor’s salary, year by year
+
+<a*>Tesseract Research</a>, d’après les documents des villes
+<a*>Tesseract Research</a>, based on city documents
+
+années écartées
+Years left out
+
+La police compte ici toute sa zone, plus large que la ville
+The police force here counts its whole area, which is larger than the city
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette #
+Figure at zero, copied from the year before or clearly incomplete in the source: debt #
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : impôts #-#
+Figure at zero, copied from the year before or clearly incomplete in the source: taxes #-#
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette # ; impôts #
+Figure at zero, copied from the year before or clearly incomplete in the source: debt #; taxes #
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette #-#
+Figure at zero, copied from the year before or clearly incomplete in the source: debt #-#
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette #, # ; impôts # ; dépenses #
+Figure at zero, copied from the year before or clearly incomplete in the source: debt #, #; taxes #; spending #
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette # ; impôts #, #-#
+Figure at zero, copied from the year before or clearly incomplete in the source: debt #; taxes #, #-#
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : impôts #
+Figure at zero, copied from the year before or clearly incomplete in the source: taxes #
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette # ; impôts #, # ; dépenses #, #
+Figure at zero, copied from the year before or clearly incomplete in the source: debt #; taxes #, #; spending #, #
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette #, #, #-#
+Figure at zero, copied from the year before or clearly incomplete in the source: debt #, #, #-#
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette # ; impôts # ; dépenses #
+Figure at zero, copied from the year before or clearly incomplete in the source: debt #; taxes #; spending #
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : impôts # ; dépenses #
+Figure at zero, copied from the year before or clearly incomplete in the source: taxes #; spending #
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette # ; impôts # ; dépenses #, #
+Figure at zero, copied from the year before or clearly incomplete in the source: debt #; taxes #; spending #, #
+
+Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette #, # ; impôts #, #-#
+Figure at zero, copied from the year before or clearly incomplete in the source: debt #, #; taxes #, #-#

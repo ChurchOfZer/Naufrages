@@ -153,7 +153,7 @@ Nothing is stored on the server: `pdf.js` loads the page in a hidden frame, stop
 
 ## North America and Cities
 
-Two separate sets of simpler pages, reached by the switch at the top of the master page: `Amerique-du-Nord/` (US states, Canadian provinces and territories, Mexican states) and `Villes/` (94 cities, by country). They are never mixed with the countries.
+Two separate sets of simpler pages, reached by the switch at the top of the master page: `Amerique-du-Nord/` (US states, Canadian provinces and territories, Mexican states) and `Villes/` (138 cities, by country). They are never mixed with the countries.
 
 ```
 node tools/local/gen.mjs
@@ -164,7 +164,7 @@ node tools/retour.mjs
 ```
 
 - The data are in `tools/local/*.json`. The scripts that fetched them are kept beside, for reference: they expect a working folder with the raw files.
-- Governors and premiers are in `tools/local/polloc.mjs`, mayors and their pay in `tools/local/villes.mjs` and, for the 60 cities added in December 2026, in `tools/local/villes-plus.mjs`, with the texts and sources of each city.
+- Governors and premiers are in `tools/local/polloc.mjs`, mayors and their pay in `tools/local/villes.mjs` and, for the 60 cities added in December 2026, in `tools/local/villes-plus.mjs`, with the texts and sources of each city. The 44 US cities added after them (one per state) are in `tools/local/villes-us.mjs`; their Census figures are extracted by `tools/local/villes/us-*.mjs`, which also leaves out the years that are zero, copied or clearly incomplete in the source.
 - `tools/retour.mjs` puts the link back to the category in the header of every page (“← Toutes les villes”, “← Toute l’Amérique du Nord”, “← Tous les pays”). It can be run any number of times, after the other generators and before the English version.
 - Nothing is estimated. A city needs at least four years of data. The cities still missing are listed at the bottom of the Cities page (`tools/local/portails.mjs`). French cities stop in 2017, Portuguese ones in 2020, Finnish ones in 2022; Moscow and Saint Petersburg come from the Russian Wikipedia and could not be checked at the source.
 

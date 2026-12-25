@@ -2,7 +2,7 @@
 //   node tools/local/gen.mjs
 import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';
 import{US,CAN,MEX}from'./names.mjs';import{GOV,CA as PCA,MX as PMX}from'./polloc.mjs';
-import{POLITICS,timeline,chartStrip,SCRIPT as PS}from'../politics.mjs';import{topBar,pdfButton,CSS as CCSS}from'../currency.mjs';
+import{POLITICS,timeline,chartStrip,SCRIPT as PS,when}from'../politics.mjs';import{topBar,pdfButton,CSS as CCSS}from'../currency.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.join(HERE,'../..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const O=JSON.parse(rd('tools/local/regions.json')),TPL=rd('tools/local/gabarit.html').replace(/\r/g,''),STYLE=rd('Etats-Unis/index.html').match(/<style>([\s\S]*?)<\/style>/)[1];
 export const nf0=(v,d)=>nf(v,d);
@@ -88,7 +88,7 @@ export function emit(u,{o={},P,I,N,cards,df,gdp,cur,sym,K,de,city}){
  rep("e.innerHTML=g+xax(e,h)+cross(e,h);","e.innerHTML=g+gov(t=>ML+(t-1974)/52*(W(e)-ML-MR),h-22)+xax(e,h)+cross(e,h);");rep(" e.innerHTML=g};"," e.innerHTML=g+gov(x,h-22,BASE,2025)};");
  rep('max="2025" value="2025"',`max="2025" value="${yr}"`);rep('<output id="yo" for="yr">2025',`<output id="yo" for="yr">${yr}`);
  if(!gdp)rep(":['PIB',D.pib,'e']);",":[]);if(!C.at(-1).length)C.pop();");
- const tl=!gov?'':timeline(dir).replace(' Ce pays n’a pas eu de sénat sur la période.','').replace(/<div class="r"><span>Chambre<\/span><div class="l"><\/div><\/div>/,'').replace('<span>Gouvernement</span>',`<span>${chef}</span>`).replace(/Gouvernement actuel : (?:[^(<]*, (?=[^,(<]*\())?/,'Aujourd’hui : ').replace('aucune majorité ; ce camp gouverne depuis','aucune majorité depuis').replace(/aucune majorité, depuis/,'aucune majorité depuis').replace(/ ?\(armée, monarchie, techniciens, parti unique\)/g,'').replace(/, depuis ([^.<]*\.? ?\d{4})\./,' ; ce camp gouverne depuis $1.').replace(/aria-label="Gouvernement, /g,`aria-label="${chef}, `);
+ const tl=!gov?'':timeline(dir).replace(' Ce pays n’a pas eu de sénat sur la période.','').replace(/<div class="r"><span>Chambre<\/span><div class="l"><\/div><\/div>/,'').replace('<span>Gouvernement</span>',`<span>${chef}</span>`).replace(/Gouvernement actuel : (?:[^(<]*, (?=[^,(<]*\())?/,'Aujourd’hui : ').replace('aucune majorité ; ce camp gouverne depuis','aucune majorité depuis').replace(/aucune majorité, depuis/,'aucune majorité depuis').replace(/ ?\(armée, monarchie, techniciens, parti unique\)/g,'').replace(/, depuis ([^.<]*\.? ?\d{4})\./,()=>{const g=POLITICS[dir].gouvernement;let i=g.length-1;while(i&&g[i-1][2]==g[i][2])i--;return` ; ce camp gouverne depuis ${when(g[i][0])}.`}).replace(/aria-label="Gouvernement, /g,`aria-label="${chef}, `);
  rep('</h1>',`</h1>\n${tl}\n<div class="fx">${cards.map(([a,c,d])=>`<div><p class="h">${a}</p><p class="v">${c}</p><p>${d}</p></div>`).join('')}</div>`);
  rep('<h1>',`<p class="pays">${u.fr}<button class="b" id="pdf" type="button">Télécharger en PDF</button></p><h1>`);
  t=t.replace(/<a class="lt"[^>]*>[^<]*<\/a>/,`<a class="lt" href="../">${city?'Toutes les villes':'Toute l’Amérique du Nord'}</a>`);rep('<body>',`<body>${topBar('../../')}`);rep('</body>',`<script>${PS}</script><script>${pdfButton('../../')}</script></body>`);

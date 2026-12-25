@@ -298,8 +298,20 @@ const sortTiles = (h) => h.replace(/(<ul class="l">)([\s\S]*?)(\n?<\/ul>(?=\s*(?
   return `${a}${first}${first || body[0] !== '\n' ? '' : '\n'}${t.map((x) => x.replace(/^\n|\n$/g, '')).sort((x, y) => key(x).localeCompare(key(y), 'en')).join('\n')}${z}`;
 });
 
+// Cities: the countries, in the order of their English names, in the links and on the page.
+const sortCountries = (h) => {
+  const by = (list, re) => { const key = (x) => x.match(re)[1].replace(/^the /i, ''); return [...list].sort((x, y) => key(x).localeCompare(key(y), 'en')); };
+  h = h.replace(/(<nav class="j"[^>]*>)(.*?)(<\/nav>)/, (m, a, b, z) => a + by(b.match(/<a .*?<\/a>/g), />([^<]*)</).join('') + z);
+  const all = h.match(/<section><h2 class="pg"[\s\S]*?<\/section>/g), sorted = by(all, /<span>([^<]*)</);
+  let i = 0;
+  return h.replace(/<section><h2 class="pg"[\s\S]*?<\/section>/g, () => sorted[i++]);
+};
+
 let written = 0;
-const put = (file, text) => { if (CHECK) return; if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === text) return; fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); written++; };
+const put = (file, text) => { if (CHECK) return; if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === text) return; fs.mkdirSync(path.dirname(file), { recursive: true });
+  // Another program (antivirus, indexer) can hold a file for a moment: try again, up to 5 seconds.
+  for (let i = 0; ; i++) try { fs.writeFileSync(file, text); break; } catch (e) { if (i >= 20) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250); }
+  written++; };
 for (const [k, v] of Object.entries(FILES)) put(path.join(ROOT, 'en', k), v);
 for (const dir of pages) {
   page = dir;
@@ -307,6 +319,7 @@ for (const dir of pages) {
   self = place(name);
   let en = tidy(fr, dir);
   if (PORTALS.includes(dir)) en = sortTiles(en);
+  if (dir === 'Villes') en = sortCountries(en);
   put(path.join(ROOT, 'en', dir, 'index.html'), addSwitch(en, dir, true));
   put(path.join(ROOT, dir, 'index.html'), addSwitch(fr, dir, false));
 }

@@ -1,0 +1,53 @@
+// Une grande ville par État des États-Unis : maires, État, salaires. Lu par villes.mjs ; les chiffres sont dans villes.json
+// (extraits du recensement par villes/us-1974-2012.mjs, us-2013-2024.mjs, puis us-fusion.mjs).
+const R=`Birmingham-Alabama|Birmingham (Alabama)|de Birmingham (Alabama)|1974 D Seibels (républicain);1975.87 G Vann, Arrington, Kincaid, Langford, Bell, Woodfin (démocrate)
+Anchorage|Anchorage|d’Anchorage|1974 D Sullivan (républicain);1982 G Knowles (démocrate);1988 D Fink, Mystrom, Wuerch (républicain);2003.5 G Begich, Claman (démocrate);2009.5 D Sullivan (républicain);2015.5 G Berkowitz (démocrate);2020.81 N Quinn-Davidson (indépendante);2021.5 D Bronson (républicain);2024.5 N LaFrance (indépendante)
+Little-Rock|Little Rock|de Little Rock|1974 ? ;2007 G Stodola, Scott (démocrate)
+Denver|Denver|de Denver|1974 G McNichols, Peña, Webb, Hickenlooper, Vidal, Hancock, Johnston (démocrate)
+Bridgeport|Bridgeport|de Bridgeport|1974 D Panuzio, Seres (républicain);1975.87 G Mandanici (démocrate);1981.87 D Paoletta (républicain);1985.87 G Bucci (démocrate);1989.87 D Moran (républicaine);1991.87 G Ganim, Fabrizi, Finch, Ganim (démocrate)
+Wilmington|Wilmington|de Wilmington|1974 G Maloney, McLaughlin, Frawley, Sills, Baker, Williams, Purzycki, Carney (démocrate)
+Jacksonville|Jacksonville|de Jacksonville|1974 G Tanzler, Godbold, Hazouri, Austin (démocrate);1993.5 D Austin, Delaney, Peyton (républicain);2011.5 G Brown (démocrate);2015.5 D Curry (républicain);2023.5 G Deegan (démocrate)
+Atlanta|Atlanta|d’Atlanta|1974 G Jackson, Young, Jackson, Campbell, Franklin, Reed, Bottoms, Dickens (démocrate)
+Honolulu|Honolulu|d’Honolulu|1974 G Fasi, Anderson (démocrate);1985 D Fasi (passé chez les républicains);1994.71 G Harris, Hannemann, Caldwell (démocrate);2010.78 N Carlisle (indépendant);2013 G Caldwell (démocrate);2021 N Blangiardi (indépendant)
+Boise|Boise|de Boise|1974 N Eardley (sans parti);1986 D Kempthorne, Coles, Terteling-Payne (républicain);2004 G Bieter, McLean (démocrate)
+Indianapolis|Indianapolis|d’Indianapolis|1974 D Lugar, Hudnut, Goldsmith (républicain);2000 G Peterson (démocrate);2008 D Ballard (républicain);2016 G Hogsett (démocrate)
+Des-Moines|Des Moines|de Des Moines|1974 ? ;1997.87 G Daniels, Cownie, Boesen (démocrate)
+Wichita|Wichita|de Wichita|1974 ? ;1995.28 D Knight, Mayans (républicain);2007.28 G Brewer (démocrate);2015.28 D Longwell (républicain);2020.02 G Whipple (démocrate);2024.02 N Wu (parti libertarien)
+Louisville|Louisville|de Louisville|2003.02 G Abramson, Fischer, Greenberg (démocrate)
+La-Nouvelle-Orleans|La Nouvelle-Orléans|de La Nouvelle-Orléans|1974 G Landrieu, Morial, Barthelemy, Morial, Nagin, Landrieu, Cantrell, Moreno (démocrate)
+Portland-Maine|Portland (Maine)|de Portland (Maine)|1974 ? ;2001.93 G Geraghty, Cloutier, Smith, Duson, Cohen, Mavodones, Suslovic, Brennan, Strimling, Snyder, Dion (démocrate)
+Baltimore|Baltimore|de Baltimore|1974 G Schaefer, Burns, Schmoke, O’Malley, Dixon, Rawlings-Blake, Pugh, Young, Scott (démocrate)
+Boston|Boston|de Boston|1974 G White, Flynn, Menino, Walsh, Janey, Wu (démocrate)
+Detroit|Detroit|de Detroit|1974 G Young, Archer, Kilpatrick, Cockrel, Bing, Duggan, Sheffield (démocrate)
+Minneapolis|Minneapolis|de Minneapolis|1974 G Hofstede (démocrate);1976 N Stenvig (indépendant);1978 G Hofstede, Fraser, Sayles Belton, Rybak, Hodges, Frey (démocrate)
+Jackson|Jackson|de Jackson|1974 G Davis, Danks, Ditto, Johnson, Melton, Johnson, Lumumba, Yarber, Lumumba, Horhn (démocrate)
+Kansas-City|Kansas City|de Kansas City|1974 G Wheeler (démocrate);1979.28 D Berkley (républicain);1991.28 G Cleaver, Barnes, Funkhouser, James, Lucas (démocrate)
+Billings|Billings|de Billings|1974 N Leone, Fox, Van Arsdale, Larson, Tooley, Tussing, Hanel, Cole, Nelson (sans parti)
+Omaha|Omaha|d’Omaha|1974 D Zorinsky (républicain);1975.96 G Zorinsky (passé chez les démocrates);1976.88 D Cunningham (républicain);1977.43 G Veys, Boyle, Simon, Calinger (démocrate);1989.43 D Morgan (républicain);1994.44 G Anzaldo (démocrate);1995.02 D Daub (républicain);2001.44 G Fahey, Suttle (démocrate);2013.44 D Stothert (républicaine);2025.44 G Ewing (démocrate)
+Las-Vegas|Las Vegas|de Las Vegas|1974 D Gragson (républicain);1975.45 G Briare, Lurie, Jones (démocrate);1999.45 N Goodman, Goodman (indépendant);2024.93 G Berkley (démocrate)
+Manchester-New-Hampshire|Manchester (New Hampshire)|de Manchester (New Hampshire)|1974 G Dupuis, Stanton, Beaulieu (démocrate);1984 D Shaw (républicain);1988 G Beaulieu (démocrate);1990 D Wieczorek (républicain);2000 G Baines (démocrate);2006 D Guinta, Gatsas (républicain);2018 G Craig (démocrate);2024 D Ruais (républicain)
+Newark|Newark|de Newark|1974 G Gibson, James, Booker, Quintana, Baraka (démocrate)
+Albuquerque|Albuquerque|d’Albuquerque|1974 D Vaughan, Kinney (républicain);1977.92 G Rusk (démocrate);1981.92 D Kinney (républicain);1985.92 G Schultz, Saavedra, Chávez, Baca, Chávez (démocrate);2009.92 D Berry (républicain);2017.92 G Keller (démocrate)
+Charlotte|Charlotte|de Charlotte|1974 G Belk (démocrate);1977.92 D Harris (républicain);1979.92 G Knox, Gantt (démocrate);1987.92 D Myrick, Vinroot, McCrory (républicain);2009.92 G Foxx, Kinsey, Cannon, Clodfelter, Roberts, Lyles, Harrington (démocrate)
+Fargo|Fargo|de Fargo|1974 ? ;1978.3 G Lindgren (démocrate);1994.3 ? ;2014.92 G Mahoney, Boschee (démocrate)
+Columbus|Columbus|de Columbus|1974 D Moody, Rinehart, Lashutka (républicain);2000 G Coleman, Ginther (démocrate)
+Oklahoma-City|Oklahoma City|d’Oklahoma City|1974 G Latting, Coats (démocrate);1987.28 D Norick, Humphreys, Liebmann, Cornett, Holt (républicain)
+Portland-Oregon|Portland (Oregon)|de Portland (Oregon)|1974 G Goldschmidt (démocrate);1979.68 D McCready (républicaine);1980.9 G Ivancie (démocrate);1985 N Clark (sans parti);1993 G Katz, Potter, Adams, Hales, Wheeler (démocrate);2025 N Wilson (sans parti)
+Providence|Providence|de Providence|1974 G Doorley (démocrate);1975.02 D Cianci (républicain, puis indépendant);1984.31 G Paolino (démocrate);1991.02 N Cianci (indépendant);2002.68 G Lombardi, Cicilline, Taveras, Elorza, Smiley (démocrate)
+Charleston|Charleston (Caroline du Sud)|de Charleston (Caroline du Sud)|1974 G Gaillard, Schirmer, Riley, Tecklenburg (démocrate);2024.03 D Cogswell (républicain)
+Sioux-Falls|Sioux Falls|de Sioux Falls|1974 ? ;1994.4 D Hanson, Munson (républicain);2010.37 G Huether (démocrate, puis indépendant);2018.37 D TenHaken, Erickson (républicain)
+Nashville|Nashville|de Nashville|1974 G Briley, Fulton, Boner, Bredesen, Purcell, Dean, Barry, Briley, Cooper, O’Connell (démocrate)
+Salt-Lake-City|Salt Lake City|de Salt Lake City|1974 D Garn (républicain);1974.96 N Harrison (indépendant);1976 G Wilson, DePaulis, Corradini, Anderson, Becker, Biskupski, Mendenhall (démocrate)
+Burlington|Burlington|de Burlington|1974 G Paquette (démocrate);1981.26 G Sanders (indépendant);1989.26 G Clavelle (progressiste);1993.26 D Brownell (républicain);1995.26 G Clavelle, Kiss (progressiste);2012.26 G Weinberger (démocrate);2024.25 G Mulvaney-Stanak (progressiste)
+Virginia-Beach|Virginia Beach|de Virginia Beach|1974 ? ;1976.5 G Holland (démocrate);1978.5 ? ;1982.5 D Jones (républicain);1984.5 ? ;1988.5 G Oberndorf (démocrate);2009 D Sessoms, Jones, Dyer (républicain)
+Seattle|Seattle|de Seattle|1974 G Uhlman (démocrate);1978 N Royer (indépendant);1990 G Rice, Schell, Nickels, McGinn, Murray, Burgess, Durkan, Harrell, Wilson (démocrate)
+Charleston-Virginie-Occidentale|Charleston (Virginie-Occidentale)|de Charleston (Virginie-Occidentale)|1974 G Hutchinson, Smith (démocrate);1983.5 ? ;2003.4 D Jones (républicain, puis indépendant);2019.02 G Goodwin (démocrate)
+Milwaukee|Milwaukee|de Milwaukee|1974 G Maier, Norquist, Pratt, Barrett, Johnson (démocrate)
+Cheyenne|Cheyenne|de Cheyenne|1974 G Nation (démocrate);1977 N Erickson, Schaeffer, Pando, Spiker, Kaysen (sans parti);2017 D Orr (républicaine);2021 N Collins (sans parti)`;
+export const US=R.split('\n').map(l=>{const[d,n,de,g]=l.split('|');return[d,n,de,'US',g]});
+// État de chaque ville, affiché sur la tuile
+export const ETAT=Object.fromEntries('New-York=New York;Los-Angeles=Californie;San-Diego=Californie;Chicago=Illinois;Houston=Texas;San-Antonio=Texas;Dallas=Texas;Fort-Worth=Texas;Phoenix=Arizona;Philadelphie=Pennsylvanie;Birmingham-Alabama=Alabama;Anchorage=Alaska;Little-Rock=Arkansas;Denver=Colorado;Bridgeport=Connecticut;Wilmington=Delaware;Jacksonville=Floride;Atlanta=Géorgie;Honolulu=Hawaï;Boise=Idaho;Indianapolis=Indiana;Des-Moines=Iowa;Wichita=Kansas;Louisville=Kentucky;La-Nouvelle-Orleans=Louisiane;Portland-Maine=Maine;Baltimore=Maryland;Boston=Massachusetts;Detroit=Michigan;Minneapolis=Minnesota;Jackson=Mississippi;Kansas-City=Missouri;Billings=Montana;Omaha=Nebraska;Las-Vegas=Nevada;Manchester-New-Hampshire=New Hampshire;Newark=New Jersey;Albuquerque=Nouveau-Mexique;Charlotte=Caroline du Nord;Fargo=Dakota du Nord;Columbus=Ohio;Oklahoma-City=Oklahoma;Portland-Oregon=Oregon;Providence=Rhode Island;Charleston=Caroline du Sud;Sioux-Falls=Dakota du Sud;Nashville=Tennessee;Salt-Lake-City=Utah;Burlington=Vermont;Virginia-Beach=Virginie;Seattle=Washington;Charleston-Virginie-Occidentale=Virginie-Occidentale;Milwaukee=Wisconsin;Cheyenne=Wyoming'.split(';').map(x=>x.split('=')));
+const T='<a href="https://www.researchtesseract.com/mayor-salary-by-city">Tesseract Research</a>, d’après les documents des villes';
+export const PAYUS=Object.fromEntries('Columbus=273063;Boston=250000;Detroit=240517;Atlanta=236865;Honolulu=236712;Salt-Lake-City=220235;Baltimore=217549;Nashville=209898;Denver=205991;Minneapolis=187000;Portland-Oregon=175463;Kansas-City=174000;Boise=171195;Milwaukee=169436;Louisville=163147;Albuquerque=154218;Anchorage=145392;Omaha=124645;Charlotte=57054;Virginia-Beach=30000;Oklahoma-City=24000;Phoenix=103840;Dallas=80000'.split(';').map(x=>x.split('=')).map(([k,v])=>[k,[(+v).toLocaleString('fr-FR').replace(/\s/g,'\u00a0')+'\u00a0$','par an, 2026',T]]));
+// Années écartées : publiées à zéro, recopiées de l'année d'avant ou manifestement incomplètes (voir villes/us-fusion.mjs)
+export const POLICE={'Las-Vegas':1,Charlotte:1,Louisville:1,Nashville:1};

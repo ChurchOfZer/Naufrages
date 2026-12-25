@@ -29,7 +29,7 @@ for (const [i, raw] of fs.readFileSync(FILE, 'utf8').split(/\r?\n/).entries()) {
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const MONTHS = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-const when = (t) => { const y = Math.floor(t + 1e-6), m = Math.min(11, Math.floor((t - y) * 12 + 1e-6)); return m || t % 1 > 0.01 ? `${MONTHS[m]} ${y}` : `${y}`; };
+export const when = (t) => { const y = Math.floor(t + 1e-6), m = Math.min(11, Math.floor((t - y) * 12 + 1e-6)); return m || t % 1 > 0.01 ? `${MONTHS[m]} ${y}` : `${y}`; };
 /** Neighbouring periods of the same colour, joined. */
 const joined = (list) => list.reduce((out, [a, b, c]) => { const last = out.at(-1); if (last && last[2] === c && Math.abs(last[1] - a) < 0.01) last[1] = b; else out.push([a, b, c]); return out; }, []);
 

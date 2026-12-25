@@ -1,0 +1,10 @@
+import fs from 'node:fs';import {execFileSync as X} from 'node:child_process';
+const src=fs.readFileSync('usv/a.mjs','utf8');const W=new Function('return '+src.match(/const W=(\{.*?\});/)[1])(),ST=src.match(/const ST='([^']*)'/)[1].split(' ');
+const NOT=/COUNTY$|BEACH CITY|HEIGHTS|TOWNSHIP|TOWN$|PARK|VILLAGE|GARDEN|NORTH|SOUTH|SPRINGS|FALLS CITY|SPRINGFIELD/;
+const rd=(z,f)=>X('unzip',['-p',z,f],{maxBuffer:1<<30}).toString('latin1'),names=z=>X('unzip',['-Z1',z]).toString().split(/\r?\n/);
+for(const y of process.argv.slice(2).map(Number)){const z=`us/u${y}.zip`,n=names(z),f=re=>n.find(x=>re.test(x)),pid=y>=2017,L=pid?12:14,want={};
+const FI=Object.fromEntries('AL01 AK02 AZ04 AR05 CA06 CO08 CT09 DE10 DC11 FL12 GA13 HI15 ID16 IL17 IN18 IA19 KS20 KY21 LA22 ME23 MD24 MA25 MI26 MN27 MS28 MO29 MT30 NE31 NV32 NH33 NJ34 NM35 NY36 NC37 ND38 OH39 OK40 OR41 PA42 RI44 SC45 SD46 TN47 TX48 UT49 VT50 VA51 WA53 WV54 WI55 WY56'.split(' ').map(x=>[x.slice(2),x.slice(0,2)]));
+for(const l of rd(z,f(/Fin_[PG]ID/i)).split(/\r?\n/)){const id=l.slice(0,L),nm=l.slice(L,L+64).trim(),s=pid?FI[l.slice(0,2)]:ST[+l.slice(0,2)-1];if(W[s]&&'123'.includes(l[2])&&nm.startsWith(W[s])&&(s=='VA'||s=='SD'||!NOT.test(nm)||/METRO|CITY AND COUNTY/.test(nm)))want[id]=[s,nm,l.slice(L+64,L+110).trim()]}
+const T={};for(const l of rd(z,f(/FinEst/i)).split(/\r?\n/)){const k=want[l.slice(0,L)];if(!k)continue;const c=l.slice(L,L+3).trim(),v=+l.slice(L+3,L+15);const o=T[l.slice(0,L)]??={};o[c]=(o[c]||0)+v}
+const out={};for(const id in T){const c=T[id],s=re=>Object.entries(c).filter(([k])=>re.test(k)).reduce((a,[,v])=>a+v,0);const[S0,nm,x]=want[id];(out[S0]??=[]).push({id,nm,x,tax:s(/^T\d\d/),prop:s(/^T01/),sales:s(/^T(09|1\d)/),inc:s(/^T4[01]/),exp:s(/^([EFGIJKLMNOPQRS]\d\d|X1[12]|Y0[56])$/),debt:s(/^(44T|49U|64V)$/)})}
+fs.writeFileSync(`usv/b_${y}.json`,JSON.stringify(out));const m=Object.keys(W).filter(s=>!out[s]),dup=Object.entries(out).filter(([,v])=>v.length>1).map(([s,v])=>s+':'+v.map(q=>q.nm+' '+q.exp).join('+'));console.log(y,Object.keys(out).length,'absents',m.join(' '),'| doubles',dup.join(' ; '))}
