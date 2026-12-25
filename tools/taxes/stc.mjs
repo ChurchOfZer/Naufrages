@@ -1,0 +1,3 @@
+import{book}from'../v/xl.mjs';import fs from'node:fs';const r=book('stc/STC-Historical-DB.xlsx').rows(0),h=r[0],T=h.map((c,i)=>/^T/.test(c)?i:-1).filter(i=>i>=0);const O={},Z={};
+for(const x of r.slice(2)){const y=+x[0];if(y<1974)continue;const s=x[1];let n=0,neg=[];const c=[];for(const i of T){const v=x[i];if(v==='X'||v===0||v==null)continue;if(typeof v!='number'){Z[v]=(Z[v]||0)+1;continue}if(v===-11111){Z.nd=(Z.nd||0)+1;continue}n++;c.push(h[i])}((O[s]??={})[y]=[n,c.join(' ')])}
+fs.writeFileSync('stc.json',JSON.stringify(O));console.log(T.length,Z);for(const s in O)console.log(s,Object.keys(O[s]).length,[1974,1980,1985,1990,1995,2000,2005,2010,2015,2020,2024,2025].map(y=>O[s][y]?.[0]).join(' '))

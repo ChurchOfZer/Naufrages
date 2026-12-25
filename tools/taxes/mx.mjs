@@ -1,0 +1,6 @@
+import fs from'node:fs';import{execFileSync as X}from'node:child_process';const csv=l=>{const o=[];let c='',q=0;for(const ch of l){if(ch=='"')q^=1;else if(ch==','&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o};const R={},names={};
+for(const[z,f]of[['est','estatal'],['x_efipem_cdmx','cdmx']])for(let y=1989;y<=2023;y++){let cap='',id='';let con=null,had=0;const L=X('unzip',['-p',`../loc/mx/${z}.zip`,`conjunto_de_datos/efipem_${f}_anual_tr_cifra_${y}.csv`],{maxBuffer:1<<30}).toString('utf8').split(/\r?\n/).slice(1);
+const add=n=>{(((R[id]??={})[y]??=[])).push(n);names[n]=(names[n]||0)+1};
+const flush=()=>{if(con&&!had)add(con);con=null;had=0};
+for(const l of L){const r=csv(l);if(r[3]!=id){flush();id=r[3];cap=''}if(!r[4]||r[4][0]!='I')continue;if(/^Cap/.test(r[5])){flush();cap=r[6];continue}if(cap!='Impuestos')continue;const v=+r[7];if(/^Concepto/.test(r[5])){flush();if(v>0&&!/^Accesorios|no comprendid|Rezago/i.test(r[6]))con=r[6];continue}if(/^Partida/.test(r[5])&&con&&v>0){had=1;add(r[6])}}flush()}
+fs.writeFileSync('mx.json',JSON.stringify(R));console.log(names);for(const i of Object.keys(R).sort((a,b)=>a-b))console.log(i,[1989,1995,2000,2005,2010,2015,2020,2023].map(y=>R[i][y]?.length??'-').join(' '))

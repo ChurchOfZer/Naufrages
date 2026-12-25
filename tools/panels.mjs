@@ -14,12 +14,13 @@ import { SOURCE } from './countries.mjs';
 import { chartStrip } from './politics.mjs';
 import { COMPARED, POLICE, WORLD, killedRate } from './police.mjs';
 import { MEMBER, rules } from './rules.mjs';
+import { TITLE as TAXES, country as taxList } from './taxes/texte.mjs';
 import { HELPERS as PAY, SOCIETY, TITLES as SOCIAL, charts as social, notes as socialNotes } from './social.mjs';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(TOOLS, '..');
 const FIGURES = JSON.parse(fs.readFileSync(path.join(TOOLS, 'figures.json'), 'utf8')).c;
 const FIRST = 1974, LAST = 2025, NB = '\u00A0'; // years of the pages
-const TITLES = { jour: 'Jour de libération fiscale', chomage: 'Chômage', armee: 'Dépenses militaires et de police', effectifs: 'Militaires et policiers', aide: 'Aide internationale',
+const TITLES = { jour: 'Jour de libération fiscale', taxes: TAXES, chomage: 'Chômage', armee: 'Dépenses militaires et de police', effectifs: 'Militaires et policiers', aide: 'Aide internationale',
   liberte: 'Liberté économique', omc: 'Normes imposées aux produits', foncier: 'Impôt foncier', tues: 'Personnes tuées par la police', blesses: 'Personnes blessées par la police', animaux: 'Animaux visés par la police', compare: 'Tués par la police\u00a0: comparaison', ...SOCIAL };
 export const NEW_PANELS = Object.keys(TITLES);
 
@@ -92,6 +93,8 @@ function charts(dir) {
   out.jour = { t: TITLES.jour, u: 'jour', m: 'line', d: v.partial ? `Tous ${levies} en part du PIB, reportés sur le calendrier : du 1er janvier à la veille de ce jour, le pays travaille pour l’État. Les dépenses publiées sont incomplètes : le déficit n’est donc pas compté.`
     : `Toutes les dépenses publiques, déficit compris, en part du PIB, reportées sur le calendrier : du 1er janvier à la veille de ce jour, le pays travaille pour l’État.${oil} L’autre courbe ne compte que ${v.taxesFrom === 'receipts' ? 'les recettes publiques' : levies}.`,
     s: [line('Libération fiscale', year(v.freedom), 4), ...(v.partial ? [] : [line(v.taxesFrom === 'receipts' ? 'Libération, recettes seules' : 'Libération, impôts seuls', v.taxes, 0)])] };
+  const lv = taxList(dir).chart;
+  if (lv) out.taxes = { t: TITLES.taxes, u: '', m: 'line', d: lv.d, s: lv.s.map(([name, o, colour]) => line(name, o, colour)) };
   const jobless = 'Part des actifs qui n’ont pas d’emploi et en cherchent un, en moyenne sur l’année.';
   if (has(v.jobless)) {
     const own = has(v.joblessOwn);
@@ -178,6 +181,7 @@ function notes(dir, { out, v }) {
   const example = `Le total est rapporté au PIB : 25${NB}% du PIB mènent au 2${NB}avril`, mean = `C’est une moyenne nationale, où comptent aussi les revenus peu taxés. En rapportant les seuls prélèvements au coût complet d’un salarié moyen, l’${LINK('https://www.institutmolinari.org/wp-content/uploads/2026/07/etude-fardeau-fiscal-eu-2026.pdf', 'Institut Molinari')} trouve le 22${NB}juillet 2026 pour la France.`;
   li.push(v.partial ? `<b>Jour de libération fiscale.</b> Tous les impôts sont comptés : ${taxes}. ${example}. Sur les autres pages, ce sont toutes les dépenses publiques, déficit compris. Ici, les dépenses publiées sont inférieures aux prélèvements, sans doute faute de compter la sécurité sociale : elles donneraient une date trop précoce. ${mean} Source : ${from}.`
     : `<b>Jour de libération fiscale.</b> Toutes les dépenses publiques sont comptées, qu’elles soient payées par les impôts d’aujourd’hui ou, à travers le déficit, par ceux de demain. ${example}. Une part peut aussi être payée par ${v.oil >= 5 ? 'le pétrole et le gaz, ' : ''}des redevances, des dividendes ou l’aide étrangère. Source : celle du graphique des dépenses.${Object.values(v.freedom).some((x) => x >= 100) ? ` Quand les dépenses dépassent le PIB de l’année, la courbe s’arrête au 31${NB}décembre.` : ''} L’autre courbe ne compte que ${v.taxesFrom === 'receipts' ? 'les recettes publiques' : `les prélèvements : ${taxes}`}. Source : ${from}. ${mean}`);
+  li.push(taxList(dir).note);
   if (out.chomage) li.push(`<b>Chômage.</b> ${has(v.jobless) ? `Estimation de l’OIT, reprise par la ${BANK('SL.UEM.TOTL.ZS', '', 'Banque mondiale')}. ` : ''}${has(v.joblessOwn) ? `Chiffre national : ${OWN_SOURCE[v.joblessOwnFrom]}. ` : ''}Là où presque personne ne peut vivre sans travailler, un taux bas n’est pas un signe de prospérité.`);
   else li.push('<b>Chômage : pas de graphique.</b> Aucune série annuelle n’a été trouvée.');
   const how = [];
@@ -231,11 +235,11 @@ export function render(dir, html, { out, v }) {
   const start = html.indexOf('const P=[\n') + 10, end = html.indexOf('];\n', start), lines = html.slice(start, end).trimEnd().split('\n');
   if (start < 10 || end < start || lines.some((l) => !/^\{\s*"?id"?:/.test(l))) throw new Error(`${dir}: the list of charts has changed`);
   const js = ([id, p]) => `${JSON.stringify({ id, ...p, s: 0 }).slice(0, -2)}[${p.s.map((s) => { const [name, values, ...rest] = s, a = `[${values.map((x) => x ?? 'null').join(',')}]`; return `[${JSON.stringify(name)},${p.u === 'e' ? `PCT(${a})` : a},${rest.join(',')}]`; }).join(',')}]},`;
-  const { jour, ...rest } = out, at = lines.findIndex((l) => /^\{\s*"?id"?:\s*["']impots["']/.test(l)), alone = html[end - 1] === '\n', more = Object.entries(rest).map(js).join('\n');
+  const { jour, taxes, ...rest } = out, at = lines.findIndex((l) => /^\{\s*"?id"?:\s*["']impots["']/.test(l)), alone = html[end - 1] === '\n', more = Object.entries(rest).map(js).join('\n');
   if (at < 0) throw new Error(`${dir}: no chart on taxes`);
-  // The chart of the freedom day follows the one on taxes; the others come last. Removing them gives the original file back.
+  // The freedom day and the number of taxes follow the chart on taxes; the others come last. Removing them gives the original file back.
   const body = lines.slice(0, at + 1).join('\n'), tail = lines.slice(at + 1).join('\n');
-  html = `${html.slice(0, start - 10)}${wrap((html.includes('window.DV={') ? '' : `const DV={on:0,unit:${read(dir).unit},sym:${read(dir).sym},k:v=>v,n:v=>v};`) + HELPERS + chartStrip(dir))}\n${html.slice(start - 10, start)}${body}\n${wrap(js(['jour', jour]))}\n${tail}${alone ? '\n' : ''}${wrap(`${tail.endsWith(',') ? '' : ',\n'}${more}`)}${alone ? '\n' : ''}${html.slice(end)}`;
+  html = `${html.slice(0, start - 10)}${wrap((html.includes('window.DV={') ? '' : `const DV={on:0,unit:${read(dir).unit},sym:${read(dir).sym},k:v=>v,n:v=>v};`) + HELPERS + chartStrip(dir))}\n${html.slice(start - 10, start)}${body}\n${wrap(js(['jour', jour]) + (taxes ? `\n${js(['taxes', taxes])}` : ''))}\n${tail}${alone ? '\n' : ''}${wrap(`${tail.endsWith(',') ? '' : ',\n'}${more}`)}${alone ? '\n' : ''}${html.slice(end)}`;
   html = once(html, "v==n?'n. d.':", `v==n?'n. d.':${wrap("u=='sal'?salf(v):u=='pm'?nf(v,v<10?2:v<100?1:0):u=='jour'?jour(v)+' ('+(v<100?nf(v,1)+' %':'plus de 100 %')+')':u=='note'?nf(v,2):u=='taux'?nf(v,2)+' %':u=='e'&&v&&/armee|aide|foncier/.test(PID)&&Math.abs(v)<(un.value=='g'?.095:.95)?small(v):")}`, dir);
   html = once(html, '[s,mx]=nice(', `[s,mx]=${wrap(AXIS)}nice(`, dir);
   html = once(html, 'text-anchor="end">${nf(v,v%1?', `text-anchor="end">\${${wrap("p.u=='sal'?(v>=1e6?nf(v/1e6,s<1e5?2:s<1e6?1:0)+' M':v>=1e4?nf(v/1e3)+' k':nf(v,v%1?1:0)):p.u=='jour'?MO[Math.round(v*.12)]:p.u=='taux'||p.u=='e'&&s<.5&&/armee|aide|foncier/.test(p.id)?nf(v,v?digits(s):0):")}nf(v,v%1?`, dir);
@@ -262,7 +266,7 @@ export function render(dir, html, { out, v }) {
 function csv(dir, { out, v }) {
   const folder = path.join(ROOT, dir, 'export'), file = path.join(folder, fs.readdirSync(folder).find((f) => f.endsWith('.csv')));
   const text = fs.readFileSync(file, 'utf8'), end = text.includes('\r\n') ? '\r\n' : '\n', rows = text.replace(/^\uFEFF/, '').trimEnd().split(/\r?\n/).map((l) => [...l.matchAll(/("(?:[^"]|"")*"|[^;]*)(;|$)/g)].map((m) => m[1]).slice(0, l.split(/;(?=(?:[^"]*"[^"]*")*[^"]*$)/).length));
-  const mine = /^"?(Jour de libération fiscale|Chômage|Dépenses militaires|Dépenses de police|Militaires|Policiers|Forces paramilitaires|Aide internationale|Liberté économique|Normes imposées aux produits|Impôt foncier|Personnes (tuées|blessées) par la police|Animaux visés par la police|Immigration|Habitants nés à l’étranger|Homicides|Violences|Vols et cambriolages|Crimes et délits enregistrés|Salaire des dirigeants)/;
+  const mine = /^"?(Jour de libération fiscale|Nombre d’impôts et de taxes|Chômage|Dépenses militaires|Dépenses de police|Militaires|Policiers|Forces paramilitaires|Aide internationale|Liberté économique|Normes imposées aux produits|Impôt foncier|Personnes (tuées|blessées) par la police|Animaux visés par la police|Immigration|Habitants nés à l’étranger|Homicides|Violences|Vols et cambriolages|Crimes et délits enregistrés|Salaire des dirigeants)/;
   const keep = rows[0].map((h, i) => (mine.test(h) ? -1 : i)).filter((i) => i >= 0);
   const added = Object.values(out).flatMap((p) => p.s.map((s, i) => p.u === 'jour' ? [`${p.t} : ${i || v.partial ? (v.taxesFrom === 'receipts' ? 'recettes publiques' : v.taxesOnly ? 'impôts' : 'impôts et cotisations') : 'dépenses publiques'} (% du PIB)`, i ? s[1] : s[1].map((x, n) => (x === 100 ? +v.freedom[FIRST + n].toPrecision(4) : x))] : [ `${p.t}${p.s.length > 1 || p.u === 'e' ? ` : ${s[0]}` : ''} (${{ e: '% du PIB', note: 'note sur 10', taux: '% de la valeur des logements', '': 'nombre', pm: 'pour 100 000 habitants', sal: 'par an, monnaie de la page' }[p.u] ?? p.u})`, s[1]]));
   const next = rows.map((r, n) => [...keep.map((i) => r[i]), ...added.map(([h, values]) => (n ? (values[+r[0] - FIRST] == null ? '' : String(values[+r[0] - FIRST]).replace('.', ',')) : `"${h}"`))].join(';'));

@@ -9,6 +9,7 @@
 // - laws: average of the last three known years, spread evenly over the current year;
 // - rules on products and texts on labour: last known total, plus the average of the last years (rules.mjs).
 // Below them, a line of figures that have no yearly pace: economic freedom, property tax, professional orders, people killed by the police.
+import { country as levies } from './taxes/texte.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -314,6 +315,8 @@ const last = (o) => Object.entries(o ?? {}).at(-1);
 function facts(dir) {
   const { free, heritage, land, noLandTax, orders, professions } = rules(dir), nth = (n) => `${n}<sup>${n === 1 ? 'er' : 'e'}</sup>`, k = killedRate(dir), out = [];
   const add = (title, value, text) => out.push(`<div><p class="h">${title}</p><p class="v">${value}</p><p>${text}</p></div>`);
+  const lv = levies(dir).card;
+  if (lv) add(...lv);
   if (free) add('Liberté économique, indice Fraser', `${fr(free.all[free.year], 2)}${NB}/${NB}10`, `${nth(free.rank)} sur ${free.of}, chiffres de ${free.year}`);
   if (heritage) add('Liberté économique, indice Heritage', `${fr(heritage.value, 1)}${NB}/${NB}100`, `${nth(heritage.rank)} sur ${heritage.of}, édition ${heritage.year}`);
   if (dir === 'Quebec') add('Liberté économique, indice Fraser', `${fr(QUEBEC_FREEDOM.value, 2)}${NB}/${NB}10`, 'dernier des 60 États américains et provinces canadiennes');

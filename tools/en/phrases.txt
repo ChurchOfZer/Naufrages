@@ -9259,3 +9259,243 @@ All spending, housing and construction included, without depreciation
 
 En #, une seule écriture de # milliard de couronnes gonfle le total.
 In #, a single entry of # billion kroner inflates the total
+
+Types d’impôts et de taxes
+Types of tax
+
+en #, contre # en #, douanes comprises
+in #, compared with # in #, customs duties included
+
+<b>Nombre d’impôts et de taxes.</b>
+<b>Number of taxes.</b>
+
+<a*>FMI, statistiques de finances publiques</a>.
+<a*>IMF, Government Finance Statistics</a>.
+
+Le FMI ne publie que des types d’impôts, pas la liste complète.
+The IMF only publishes types of tax, not the full list.
+
+Ne sont pas comptés : les cotisations sociales, les amendes et les remboursements.
+Social security contributions, fines and refunds are not counted.
+
+La courbe commence après le dernier grand changement de détail de la source.
+The curve starts after the last major change in the level of detail of the source.
+
+Nombre d’impôts et de taxes
+Number of taxes
+
+Nombre de types d’impôts : droits de douane, TVA, taxe sur l’alcool…
+Number of types of tax: customs duties, VAT, alcohol tax…
+
+Chaque type peut en réunir plusieurs ; le vrai nombre est donc plus élevé.
+Each type may group several taxes, so the real number is higher.
+
+Une hausse peut aussi venir d’une liste devenue plus détaillée.
+A rise may also come from a list that has become more detailed.
+
+Impôts et taxes différents
+Different taxes
+
+<a*>OCDE, statistiques des recettes publiques</a>.
+<a*>OECD, Revenue Statistics</a>.
+
+Les petites taxes locales y sont souvent réunies en une ligne : le vrai nombre est plus élevé.
+Small local taxes are often grouped on one line there: the real number is higher.
+
+Impôts, taxes, droits de douane et contributions obligatoires, de l’État aux communes.
+Taxes, customs duties and compulsory levies, from central government down to municipalities.
+
+Chaque impôt compte pour un, petit ou grand, dès qu’il rapporte de l’argent dans l’année.
+Each tax counts as one, small or large, as soon as it brings in money during the year.
+
+en #, autant qu’en #, douanes comprises
+in #, same as in #, customs duties included
+
+en #, contre # en #
+in #, compared with # in #
+
+<a*>Commission européenne, liste nationale des impôts</a>, édition # ; <a*>OCDE, statistiques des recettes publiques</a>.
+<a*>European Commission, National Tax List</a>, # edition; <a*>OECD, Revenue Statistics</a>.
+
+Les droits de douane ne sont pas détaillés dans cette liste.
+Customs duties are not shown separately in this list.
+
+Impôts, taxes et contributions obligatoires, de l’État aux communes.
+Taxes and compulsory levies, from central government down to municipalities.
+
+Les deux listes ne découpent pas les impôts de la même façon.
+The two lists do not split up taxes in the same way.
+
+Liste de la Commission européenne
+European Commission list
+
+Liste de l’OCDE
+OECD list
+
+<b>Nombre d’impôts et de taxes : pas de chiffre.</b>
+<b>Number of taxes: no figure.</b>
+
+Aucune liste publique des impôts de ce pays n’a été trouvée.
+No public list of this country’s taxes was found.
+
+<a*>Commission européenne, liste nationale des impôts</a>, édition #.
+<a*>European Commission, National Tax List</a>, # edition.
+
+<a*>Statistiques du PP, comptes du Trésor</a>.
+<a*>Statistics PP, Treasury accounts</a>.
+
+# du PP et # des municipalités, en #, sans les impôts fédéraux
+# levied by PP and # by municipalities, in #, federal taxes excluded
+
+<a*>Statistique PP, tableau #-#-#</a>, depuis #.
+<a*>Statistics PP, table #-#-#</a>, since #.
+
+Ce sont des catégories : une ligne peut réunir plusieurs petites taxes.
+These are categories: one line may group several small taxes.
+
+Types d’impôts et de taxes perçus par le PP et par ses municipalités.
+Types of tax levied by PP and by its municipalities.
+
+Les impôts fédéraux et les droits de douane, perçus par Ottawa, s’y ajoutent : voir la page PP.
+Federal taxes and customs duties, levied by Ottawa, come on top: see the PP page.
+
+en #, douanes comprises
+in #, customs duties included
+
+<b>Nombre d’impôts et de taxes : pas de graphique.</b>
+<b>Number of taxes: no chart.</b>
+
+Liste du <a*>ministère des Finances de PP</a>, taxe de santé sur le tabac comprise, taxes abolies exclues.
+List of the <a*>Ministry of Finance of PP</a>, including the health surcharge on tobacco, excluding abolished taxes.
+
+Les chiffres année par année n’étaient pas accessibles.
+Year-by-year figures were not accessible.
+
+en #, autant qu’en #
+in #, same as in #
+
+Impôts différents
+Different taxes
+
+<a*>INEGI</a>, chapitre « impôts » des finances publiques, # à #.
+<a*>INEGI</a>, “taxes” chapter of the public finance data, # to #.
+
+Les droits, redevances et amendes ne sont pas comptés.
+Fees, charges and fines are not counted.
+
+Les petits impôts sont parfois réunis sous « autres ».
+Small taxes are sometimes grouped under “other”.
+
+Impôts que perçoit l’État : salaires, hôtels, loteries, véhicules…
+Taxes levied by the state: payroll, hotels, lotteries, vehicles…
+
+Impôts que perçoit la ville : salaires, hôtels, loteries, véhicules…
+Taxes levied by the city: payroll, hotels, lotteries, vehicles…
+
+Les droits de douane, la TVA et l’impôt sur le revenu sont fédéraux : voir la page PP.
+Customs duties, VAT and income tax are federal: see the PP page.
+
+<a*>Bureau du recensement, impôts des États</a>.
+<a*>Census Bureau, State Tax Collections</a>.
+
+Un type peut réunir plusieurs taxes : le vrai nombre est plus élevé.
+One type may group several taxes: the real number is higher.
+
+Types d’impôts que perçoit l’État, sur les # que suit le recensement : revenu, ventes, essence, tabac, alcool, permis…
+Types of tax levied by the state, out of the # tracked by the Census Bureau: income, sales, fuel, tobacco, alcohol, licenses…
+
+Types d’impôts que perçoit la ville, sur les # que suit le recensement : revenu, ventes, essence, tabac, alcool, permis…
+Types of tax levied by the city, out of the # tracked by the Census Bureau: income, sales, fuel, tobacco, alcohol, licenses…
+
+Les droits de douane sont fédéraux : voir la page PP.
+Customs duties are federal: see the PP page.
+
+# de la province et # des municipalités, en #
+# levied by the province and # by municipalities, in #
+
+# du territoire et # des municipalités, en #
+# levied by the territory and # by municipalities, in #
+
+Les cotisations sociales ne sont pas comptées.
+Social security contributions are not counted.
+
+Province
+Province
+
+Types d’impôts et de taxes perçus sur place : revenu, ventes, essence, tabac, foncier, permis…
+Types of tax levied locally: income, sales, fuel, tobacco, property, licences…
+
+Les impôts fédéraux et les droits de douane s’y ajoutent : voir la page PP.
+Federal taxes and customs duties come on top: see the PP page.
+
+<a*>Bureau du recensement</a>, depuis # : avant, la liste était moins détaillée.
+<a*>Census Bureau</a>, since #: before that, the list was less detailed.
+
+Aucune liste publique des impôts de cette ville n’a été trouvée.
+No public list of this city’s taxes was found.
+
+Impôts locaux dans le pays
+Local taxes in the country
+
+<a*>OCDE, statistiques des recettes publiques</a>, niveau local, qui comprend parfois les régions.
+<a*>OECD, Revenue Statistics</a>, local level, which sometimes includes the regions.
+
+La liste propre à la ville n’a pas été trouvée.
+No list specific to the city was found.
+
+Les petites taxes y sont souvent réunies en une ligne.
+Small taxes are often grouped on one line there.
+
+Impôts et taxes que perçoivent les collectivités locales du pays, pas seulement cette ville.
+Taxes levied by the country’s local authorities, not only by this city.
+
+La ville n’en perçoit parfois qu’une partie.
+The city sometimes levies only some of them.
+
+<a*>Bureau du recensement des PP</a>, depuis # : avant, la liste était moins détaillée.
+<a*>PP Census Bureau</a>, since #: before that, the list was less detailed.
+
+Ceux du comté, de l’État et du pays s’y ajoutent.
+Those of the county, the state and the country come on top.
+
+Types d’impôts que perçoit la ville : foncier, ventes, hôtels, permis…
+Types of tax levied by the city: property, sales, hotels, licenses…
+
+<a*>Statistics Netherlands (CBS)</a>, budgets des communes, depuis #.
+<a*>Statistics Netherlands (CBS)</a>, municipal budgets, since #.
+
+Ceux de la province et de l’État s’y ajoutent.
+Those of the province and the state come on top.
+
+Taxes prévues au budget de la ville : foncier, séjour, égouts, déchets, voie publique…
+Taxes planned in the city budget: property, tourists, sewers, waste, use of public space…
+
+<a*>Balances comptables des communes</a>, ministère des Finances, # à #.
+<a*>Municipal accounting balances</a>, French Ministry of Finance, # to #.
+
+Les années suivantes n’étaient pas accessibles.
+Later years were not accessible.
+
+Ceux de la métropole, du département, de la région et de l’État s’y ajoutent.
+Those of the metropolitan authority, the department, the region and the state come on top.
+
+Impôts et taxes que perçoit la ville : foncier, séjour, publicité, électricité, spectacles, droits de place…
+Taxes levied by the city: property, tourists, advertising, electricity, shows, market pitches…
+
+Les taxes foncières et d’habitation comptent pour une seule ligne.
+Property and residence taxes count as a single line.
+
+<a*>Siconfi</a>, Trésor national du PP, depuis # : avant, les comptes étaient présentés autrement.
+<a*>Siconfi</a>, National Treasury of PP, since #: before that, the accounts were laid out differently.
+
+Ceux de l’État et du pays s’y ajoutent.
+Those of the state and the country come on top.
+
+Impôts, taxes et contributions que perçoit la ville : foncier, services, ventes d’immeubles, éclairage public…
+Taxes and levies collected by the city: property, services, property sales, street lighting…
+
+La liste de chaque ville n’existe pas sous une forme comparable.
+There is no comparable list for each city.
+
+Types d’impôts et de taxes que perçoivent les municipalités de la province, pas seulement cette ville : foncier, permis, mutations immobilières…
+Types of tax levied by the municipalities of the province, not only by this city: property, licences, property transfers…

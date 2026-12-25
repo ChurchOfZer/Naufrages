@@ -9,7 +9,8 @@ const norm=t=>t.replace(/ (de l’État|du District|de la province|du territoire
 const x1=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:v>=9.95?0:1,maximumFractionDigits:v>=9.95?0:1});
 const pts=a=>a.map((v,i)=>v==null?null:[1974.5+i,v]).filter(Boolean),last=a=>a.at(-1);
 // Dépenses publiques : sur chaque tuile, après la dette ; l'année est écrite quand le chiffre est ancien.
-const depenses=c=>{const L=c.cards.filter(q=>!/^(Toutes les dépenses|Dépenses)/.test(q[0])),old=c.cards.find(q=>/^(Toutes les dépenses|Dépenses)/.test(q[0])),d=c.dep??(old?[old[0].replace(/^(Toutes les dépenses|Dépenses)/,'Dépenses publiques'),...old.slice(1)]:['Dépenses publiques','non trouvées','']);let i=L.findLastIndex(q=>/^(Dette|Avec les coll)/.test(q[0]))+1;L.splice(i,0,d);return L};
+// Le nombre d’impôts reste sur les pages : d’un pays à l’autre, il n’est pas compté de la même façon.
+const depenses=c=>{const L=c.cards.filter(q=>!/^(Toutes les dépenses|Dépenses|Types d’impôts|Impôts (et taxes )?différents|Impôts locaux dans)/.test(q[0])),old=c.cards.find(q=>/^(Toutes les dépenses|Dépenses)/.test(q[0])),d=c.dep??(old?[old[0].replace(/^(Toutes les dépenses|Dépenses)/,'Dépenses publiques'),...old.slice(1)]:['Dépenses publiques','non trouvées','']);let i=L.findLastIndex(q=>/^(Dette|Avec les coll)/.test(q[0]))+1;L.splice(i,0,d);return L};
 // Courbes d'une tuile : la première, les dépenses si elles n'y sont pas déjà, puis l'économie ou les impôts.
 // Repère des trois chiffres que le sommaire du ZIP reprend (pdf.js) : dette, dépenses, impôts
 const F1=(c,i)=>{const k=[['q',/^Dette/],['s',/^Dépenses/],['t',/^Impôts/]].find(([,re])=>c.cards.findIndex(z=>re.test(z[0]))==i);return k?` data-f="${k[0]}"`:''};

@@ -34,6 +34,8 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `tools/pay.txt` | Yearly pay of heads of state, ministers, members of parliament, regional presidents and senior officials, typed by hand with its source. |
 | `tools/society.mjs` | Gathers immigration, crime and pay into `tools/society.json`. The header says which files to download. |
 | `tools/social.mjs` | The charts and notes made from `society.json`, used by `panels.mjs`. |
+| `tools/taxes.json` | Number of taxes per year, for every country, state, province and city. Written by `tools/taxes/assembler.mjs`. |
+| `tools/taxes/texte.mjs` | The figure, chart and note on the number of taxes, for the three kinds of pages. |
 | `tools/panels.mjs` | Adds the charts made from `figures.json`, `rules.json`, `society.json` and `police.mjs`, their notes and their CSV columns to every country page. |
 | `tools/master.mjs` | Writes the master page from the country pages. |
 | `tools/map.json` | Outlines of the two maps, drawn from [Natural Earth](https://www.naturalearthdata.com/) (public domain). Crimea is drawn as part of Ukraine and Somaliland as part of Somalia; Kashmir is divided along the line of control. |
@@ -172,6 +174,16 @@ node tools/retour.mjs
 - `tools/local/compteur.mjs` writes the debt counter of these pages: latest known debt, plus the median yearly change of the last five known years, spread over each second. It stands still when the latest figure is older than 2021 or when the debt would soon reach zero, and says so when no figure was found. Mexican states only publish what they pay to creditors: their counter shows that instead.
 - `tools/ecrire.mjs` writes a file and tries again for five seconds when Windows locks it.
 - Apart from these counters, nothing is estimated. A city needs at least four years of data. The cities still missing are listed at the bottom of the Cities page (`tools/local/portails.mjs`). French cities stop in 2017, except their debt, taken up to 2025 from the Journal du Net (same ministry; 2000–2017 checked identical), Portuguese ones in 2020, Finnish ones in 2022; Moscow and Saint Petersburg come from the Russian Wikipedia and could not be checked at the source.
+
+## Number of taxes
+
+A tax counts as one, whatever its size, in each year in which it brings in money. Customs and excise duties are counted; social contributions, fines, refunds and transfers between administrations are not. `tools/taxes/` holds the scripts, which expect a working folder with the raw files:
+
+- Countries (`pays.mjs`): National Tax List of the European Commission, OECD Revenue Statistics (detailed national lists), otherwise the IMF, which only gives types of tax. Greenland: Statistics Greenland. Taiwan: list of its Ministry of Finance, one year only. No list was found for Libya, Djibouti, Eritrea, Brunei, Syria, Turkmenistan, Haiti, the Cayman Islands and Monaco.
+- States and provinces: Census Bureau (26 types), Statistics Canada 36-10-0450, INEGI.
+- Cities: Census Bureau from 2007, accounts of French municipalities 2010–2017 (class 73 and 1022x of the M14 chart of accounts), Siconfi from 2019, CBS. Canadian cities show the municipalities of their province, the others the local taxes of their country (OECD). Nothing for Accra, Abuja, Bombay, Buenos Aires, Moscow, Nuuk and Saint Petersburg.
+- A jump of at least 5 taxes and 30 % means that the source changed its level of detail: the curve starts after it. A sharp fall in the last years (incomplete figures) is removed.
+- The numbers are not comparable between countries, so the main pages do not sort by them.
 
 ## English version
 
