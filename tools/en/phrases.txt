@@ -9127,3 +9127,135 @@ Provincial public spending
 
 Dépenses publiques du territoire
 Territorial public spending
+
+Cent cinquante-six grandes villes et capitales, regroupées par pays : dette municipale, impôts et taxes de la ville, dépenses, criminalité et salaire du maire, année par année.
+One hundred and fifty-six major cities and capitals, grouped by country: city debt, city taxes, spending, crime and mayor’s pay, year by year
+
+Asie et Océanie : Séoul, Busan, Incheon, Istanbul, Ankara, Novossibirsk, Delhi, Bangalore.
+Asia and Oceania: Seoul, Busan, Incheon, Istanbul, Ankara, Novosibirsk, Delhi, Bangalore
+
+Dépenses : <a*>Administration du territoire</a>, # à #.
+Spending: <a*>Territory administration</a>, # to #
+
+Les années suivantes n’y sont que des prévisions : elles ne sont pas reprises.
+Later years are only forecasts there: they are left out
+
+Aucune série d’impôts trouvée.
+No tax series found
+
+Dépenses réelles du territoire, investissements compris.
+Actual spending of the territory, investment included
+
+versés de MM # à MM #
+paid from MM # to MM #
+
+<a*>Comptes vérifiés de la ville</a>, exercices de MM à MM, # à #.
+<a*>Audited accounts of the city</a>, financial years from MM to MM, # to #
+
+<a*>Rapport annuel de la ville</a>.
+<a*>Annual report of the city</a>
+
+Emprunts en cours et loyers de longue durée encore à payer, au # MM.
+Outstanding loans and long-term leases still to be paid, at # MM
+
+Dépenses : <a*>comptes transmis par la ville</a>, # à #.
+Spending: <a*>accounts sent in by the city</a>, # to #
+
+Toutes les charges de l’année, par domaine, sans les mouvements de réserves.
+All expenses of the year, by field, without transfers to reserves
+
+Les années avant # suivaient d’autres règles comptables : elles ne sont pas reprises.
+The years before # followed other accounting rules: they are left out
+
+Dette : <a*>Ministère espagnol des Finances</a>, depuis #.
+Debt: <a*>Spanish Ministry of Finance</a>, since #
+
+Impôts et dépenses : <a*>données ouvertes de la ville</a>, # à #.
+Taxes and spending: <a*>open data of the city</a>, # to #
+
+Impôts et dépenses : <a*>comptes des collectivités</a>, même ministère, # à #.
+Taxes and spending: <a*>local government accounts</a>, same ministry, # to #
+
+Impôts directs et indirects : foncier, véhicules, plus-values, travaux, et la part des impôts nationaux reversée à la ville.
+Direct and indirect taxes: property, vehicles, capital gains, building works, and the share of national taxes passed on to the city
+
+Dépenses engagées dans l’année, investissements compris, sans les remboursements d’emprunts.
+Spending committed in the year, investment included, without loan repayments
+
+Dette : <a*>Administration des finances de Berlin</a>, depuis #.
+Debt: <a*>Berlin finance department</a>, since #
+
+Impôts et dépenses : <a*>Office statistique de Berlin et du Brandebourg</a>, # à #.
+Taxes and spending: <a*>Statistical Office of Berlin and Brandenburg</a>, # to #
+
+Impôts et prélèvements qui reviennent à la ville, part des impôts nationaux comprise.
+Taxes and levies that go to the city, including its share of national taxes
+
+Toutes les dépenses du budget, investissements compris, sans les opérations financières.
+All budget spending, investment included, without financial transactions
+
+Berlin est à la fois une ville et un État fédéré : la police, l’enseignement et la justice y sont compris.
+Berlin is both a city and a federal state: police, education and courts are included
+
+Dette : <a*>Secrétariat des finances de Bogota</a>, # à #, montants arrondis à # milliards de pesos.
+Debt: <a*>Bogotá finance department</a>, # to #, amounts rounded to # billion pesos
+
+Impôts et dépenses : <a*>Département national de la planification</a>, # à #.
+Taxes and spending: <a*>National Planning Department</a>, # to #
+
+Impôts perçus par la ville : activité des entreprises, foncier, véhicules et autres.
+Taxes collected by the city: business activity, property, vehicles and others
+
+<a*>Budgets et comptes de la ville de Charleroi</a> : dépenses de # à #, dette et impôts de # à #.
+<a*>Budgets and accounts of the City of Charleroi</a>: spending from # to #, debt and taxes from # to #
+
+Dettes à plus d’un an, en fin d’année.
+Debts due in more than one year, at year end
+
+Elles comprennent les prêts de la Région pour payer les pensions : # millions d’euros reçus de # à #.
+They include the Region’s loans to pay for pensions: # million euros received from # to #
+
+Dépenses ordinaires de l’année, sans les investissements.
+Ordinary spending of the year, without investment
+
+Dépenses de fonctionnement nettes, amortissement compris : les recettes des services en sont déjà déduites.
+Net operating spending, depreciation included: income from services is already deducted
+
+<a*>Comptes de la ville de Liège</a>, # à #.
+<a*>Accounts of the City of Liège</a>, # to #
+
+Les comptes plus anciens ne sont plus en ligne.
+Older accounts are no longer online
+
+<a*>L’Avenir</a>.
+<a*>L’Avenir</a>
+
+Dépenses ordinaires engagées dans l’année, sans les investissements.
+Ordinary spending committed in the year, without investment
+
+par an environ, #
+a year, approximately, #
+
+<a*>Rapports annuels de la ville</a>, exercices de MM à MM, # à #.
+<a*>Annual reports of the city</a>, financial years from MM to MM, # to #
+
+Emprunts de la ville, au # MM.
+City loans, at # MM
+
+Elle n’en avait aucun en MM #.
+It had none in MM #
+
+<a*>InDaily</a>.
+<a*>InDaily</a>
+
+Impôt foncier et redevance des déchets.
+Property tax and waste charge
+
+Dépenses de fonctionnement, amortissement compris, sans les sociétés de la ville.
+Operating spending, depreciation included, without the city’s companies
+
+Toutes les dépenses, logements et construction compris, sans l’amortissement.
+All spending, housing and construction included, without depreciation
+
+En #, une seule écriture de # milliard de couronnes gonfle le total.
+In #, a single entry of # billion kroner inflates the total

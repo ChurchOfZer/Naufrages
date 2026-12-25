@@ -36,3 +36,5 @@ Object.assign(PLACE, table(`Hambourg=Hamburg|Cologne|Francfort=Frankfurt|Le Cap=
 Object.assign(POLITICS, table(`(PCCh)=(Communist Party)`));
 Object.assign(POLITICS, table(`(PZPR, parti communiste)=(PZPR, Communist Party)|(Solidarité)=(Solidarity)|(Union de la liberté)=(Freedom Union)|Marcinkiewicz par intérim=acting mayor Marcinkiewicz|(nommés sous le régime communiste)=(appointed under the Communist regime)|(sans parti ou petits partis)=(no party or small parties)|(commissaire nommé)=(appointed commissioner)|(PO ensuite)=(later PO)`));
 OFFICE.Ministre = 'Minister';
+Object.assign(PLACE, table(`Adélaïde=Adelaide|Melbourne|Liège|Charleroi`));
+Object.assign(POLITICS, table(`(ancien chef du Parti libéral)=(former Liberal Party leader)|(proche du Parti travailliste)=(close to the Labor Party)|(ancien candidat libéral)=(former Liberal candidate)`));
