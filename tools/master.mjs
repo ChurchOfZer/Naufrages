@@ -35,6 +35,7 @@ const NO_CLOCK = { Argentine: 'monnaie trop instable', Zimbabwe: 'monnaie trop i
 
 const num = (s) => parseFloat(s.replace(',', '.'));
 
+const odd = [];
 function country(dir) {
   const html = fs.readFileSync(path.join(ROOT, dir, 'index.html'), 'utf8');
   const name = html.match(/<title>(.+?) 1974/)[1];
@@ -60,18 +61,28 @@ function country(dir) {
   // The chart must be the one of this page: its last values are those of the headline ("multipliée par 4,1, l’économie par 3,7").
   const told = [...headline.matchAll(/par (?:près de )?([\d,]+)/g)].map((q) => Math.abs(Math.log(num(q[1]))));
   for (const [, v] of [label(SERIES[key].label), label(/^PIB/)]) if (!told.some((t) => Math.abs(t - Math.abs(Math.log(num(v)))) < 0.12)) throw new Error(`${dir}: "${headline}" but the chart says × ${v}`);
-  return { dir, name, since, key, main: curve(SERIES[key].colour), pib: curve(PIB), mainLabel: label(SERIES[key].label), pibLabel: label(/^PIB/), ...clocks(dir), more: indicators(dir) };
+  return { dir, name, since, key, main: curve(SERIES[key].colour), pib: curve(PIB), mainLabel: label(SERIES[key].label), pibLabel: label(/^PIB/), pinkLabel: label(SERIES.depenses.label), ...clocks(dir), more: indicators(dir) };
 }
 
 // Québec keeps its full page, listed with the provinces (tools/local/portails.mjs), not with the countries.
 const list = Object.keys(PAGES).filter((d) => d !== 'Quebec').map(country).sort((p, q) => p.name.localeCompare(q.name, 'fr'));
 for (const c of list) if (!c.debt && !NO_CLOCK[c.dir]) throw new Error(`${c.dir}: no debt clock and no reason given`);
 
+// Curve of public spending, without inflation: its share of GDP times the GDP curve, 1 in the first year. A tile whose first curve is already the spending has no second one.
+// Checked against the curve of the page itself (export/site-svg/comparaison.svg) wherever it draws the same series.
+for (const c of list) {
+  if (c.key === 'depenses') continue;
+  const o = c.more.spending, pts = c.pib.map(([t, v]) => [t, o[Math.floor(t + 0.01)] > 0 ? v * o[Math.floor(t + 0.01)] : null]).filter((p) => p[1]);
+  if (pts.length < 4) continue;
+  c.spent = pts.map(([t, v]) => [t, v / pts[0][1]]); c.spentFrom = Math.floor(pts[0][0] + 0.01);
+  if (c.pinkLabel) { const mine = c.spent.at(-1)[1], page = num(c.pinkLabel[1]); if (Math.abs(Math.log(mine / page)) > 0.12) odd.push(`${c.name} ${mine.toFixed(2)} / ${page}`); }
+}
+
 // Tiles
-const all = list.flatMap((c) => [...c.main, ...c.pib].map((p) => p[1]));
+const all = list.flatMap((c) => [...c.main, ...c.pib, ...(c.spent ?? [])].map((p) => p[1]));
 // A few curves plunge far below the others: they leave the frame, and the note above the tiles says so.
 const FLOOR = 0.22;
-const below = list.filter((c) => [...c.main, ...c.pib].some((p) => p[1] < FLOOR)).map((c) => c.name);
+const below = list.filter((c) => [...c.main, ...c.pib, ...(c.spent ?? [])].some((p) => p[1] < FLOOR)).map((c) => c.name);
 const lo = Math.log2(Math.max(FLOOR, Math.min(...all))), hi = Math.log2(Math.max(...all)) + 0.15;
 const W = 510, H = 150;
 // Room for 2026, the current year of the line of governments.
@@ -179,11 +190,13 @@ const facts = (c) => ALWAYS.map((k) => by[k]).map((k, n) => {
 }).join('');
 // Long names may be cut here when a tile is narrow.
 const HYPHENS = ['Papoua|sie', 'Domini|caine', 'Christo|phe', 'Grena|dines', 'Micro|nésie', 'Guaté|mala', 'Nica|ragua', 'Afgha|nistan', 'Kirghi|zistan', 'Ouzbé|kistan', 'Tadji|kistan', 'Turkmé|nistan', 'Azer|baïdjan', 'Bangla|desh', 'Biélo|russie', 'Herzé|govine', 'Indo|nésie', 'Kazakh|stan', 'Liechten|stein', 'Luxem|bourg', 'Macé|doine', 'Mauri|tanie', 'Mozam|bique', 'Mada|gascar', 'Monté|négro', 'Philip|pines', 'Thaï|lande', 'Zim|babwe'];
+const times = (v) => v.toLocaleString('fr-FR', v < 0.95 ? { maximumFractionDigits: 2 } : { minimumFractionDigits: v >= 9.95 ? 0 : 1, maximumFractionDigits: v >= 9.95 ? 0 : 1 });
+const spent = (c) => { if (!c.spent) return ''; const [t, v] = c.spent.at(-1), end = Math.floor(t + 0.01); return `<li><i class="depenses"></i><span>${SERIES.depenses.name}${c.spentFrom > c.since ? ` (depuis ${c.spentFrom})` : end < 2025 ? ` (${end})` : ''}</span><b>×${NB}${times(v)}</b></li>`; };
 const cell = (c) => {
   const until = c.mainLabel[2]; // "(2024)" when the series stops early
   return `<li class="c"${keys(c)}><h2><a href="${c.dir}/">${flag(c.dir, 18, '')}<span>${HYPHENS.reduce((n, h) => n.replace(h.replace('|', ''), h.replace('|', '&shy;')), c.name)}</span>${regime(c.dir) ? crown(18, `Pas une démocratie : ${regime(c.dir)}`) : ''}</a></h2><span class="y">depuis ${c.since}</span>
-<svg viewBox="0 0 ${W} ${TOTAL}" preserveAspectRatio="none" aria-hidden="true"><use href="#gr"/><path class="pib" d="${line(c.pib)}"/><path class="${c.key}" d="${line(c.main)}"/>${strip(c.dir, (t) => +x(t), H + STRIP.gap, STRIP.height)}</svg>
-<ul class="k"><li><i class="${c.key}"></i><span>${SERIES[c.key].name}${until ? ` ${until}` : ''}</span><b>×${NB}${c.mainLabel[1]}</b></li><li><i class="pib"></i><span>Économie (PIB)</span><b>×${NB}${c.pibLabel[1]}</b></li><li class="po"><i></i><span>Au pouvoir : ${reign(c.dir)}</span></li>${facts(c)}</ul>
+<svg viewBox="0 0 ${W} ${TOTAL}" preserveAspectRatio="none" aria-hidden="true"><use href="#gr"/><path class="pib" d="${line(c.pib)}"/>${c.spent ? `<path class="depenses" d="${line(c.spent)}"/>` : ''}<path class="${c.key}" d="${line(c.main)}"/>${strip(c.dir, (t) => +x(t), H + STRIP.gap, STRIP.height)}</svg>
+<ul class="k"><li><i class="${c.key}"></i><span>${SERIES[c.key].name}${until ? ` ${until}` : ''}</span><b>×${NB}${c.mainLabel[1]}</b></li>${spent(c)}<li><i class="pib"></i><span>Économie (PIB)</span><b>×${NB}${c.pibLabel[1]}</b></li><li class="po"><i></i><span>Au pouvoir : ${reign(c.dir)}</span></li>${facts(c)}</ul>
 ${clock(c)}</li>`;
 };
 
@@ -333,5 +346,7 @@ m.addEventListener('pointerleave',off)}
 </script><script src="devises.js?v=${VERSION}" defer></script><script>${pdfButton('')}</script></body></html>
 `;
 write(path.join(ROOT, 'index.html'), html);
+if (odd.length) console.log(`Spending curve unlike the page: ${odd.join(', ')}`);
+console.log(`Spending curve: ${list.filter((c) => c.spent).length} added, ${list.filter((c) => c.key === 'depenses').length} already there; none: ${list.filter((c) => !c.spent && c.key !== 'depenses').map((c) => c.name).join(', ')}; later start: ${list.filter((c) => c.spentFrom > c.since).map((c) => `${c.name} ${c.spentFrom}/${c.since}`).join(', ')}`);
 console.log(`index.html: ${list.length} pages, ${html.length} characters, curves from ${Math.min(...all).toFixed(2)} to ${Math.max(...all).toFixed(1)}`);
 if (process.argv.includes('--list')) for (const c of list) console.log(c.name, c.key, c.since, c.mainLabel.join(' '), '| PIB', c.pibLabel[1], '| fin', c.main.at(-1)[0].toFixed(1), c.main.at(-1)[1].toFixed(2), c.pib.at(-1)[1].toFixed(2));

@@ -8,7 +8,7 @@ Live at **https://www.libertarien.net/Naufrages/**
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The master page, NAUFRAGES: a world map and a map of Europe with a link to each country, the list of the debts that are falling, then one tile per country with its flag, a small chart with the line of governments below it, the debt/GDP ratio, inflation, unemployment, tax freedom day and a live debt clock. One menu sorts the tiles by any of 34 figures, in either direction, another converts all the clocks, and one button downloads every page as PDF in a ZIP file. Written by `tools/master.mjs`. |
+| `index.html` | The master page, NAUFRAGES: a world map and a map of Europe with a link to each country, the list of the debts that are falling, then one tile per country with its flag, a small chart (debt, public spending, GDP) with the line of governments below it, the debt/GDP ratio, inflation, unemployment, tax freedom day and a live debt clock. One menu sorts the tiles by any of 34 figures, in either direction, another converts all the clocks, and one button downloads every page as PDF in a ZIP file. Written by `tools/master.mjs`. |
 | `<Country>/index.html` | The country page: interactive charts, a currency menu, a PDF button, the full data table, definitions and sources. Apart from the flag, the currency menu and the PDF button it is one self-contained file, with no build step. |
 | `<Country>/export/` | The same charts as images (`site-1600x900`, `site-svg`, `reseaux-1080x1350`, `apercu-lien-1200x630`), the data as CSV, a standalone copy of the page and texts for social media. The charts added by `tools/panels.mjs` are in the CSV and the standalone copy, not in the images. |
 | `apercu.png` | The picture social networks show under a link to the main page: a snapshot of its top. |
@@ -150,7 +150,7 @@ A crown marks the countries that are not democracies: the "electoral autocracies
 
 ## PDF files
 
-Nothing is stored on the server: `pdf.js` loads the page in a hidden frame, stops its counters at the moment of the click, and turns text and charts into a vector PDF in the currency, unit and year shown on screen. The ZIP file holds one PDF per page and four summary tables, in the order and currency chosen on the master page. This needs a web server: it does not work on pages opened from the disk.
+Nothing is stored on the server: `pdf.js` loads the page in a hidden frame, stops its counters at the moment of the click, and turns text and charts into a vector PDF in the currency, unit and year shown on screen. The ZIP file holds one PDF per page and four summary tables, in the order and currency chosen on the master page. The North America and Cities pages have the same button: their ZIP file holds the PDF of each of their pages and one summary table. This needs a web server: it does not work on pages opened from the disk.
 
 ## North America and Cities
 

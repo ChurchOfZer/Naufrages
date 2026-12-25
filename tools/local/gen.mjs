@@ -95,7 +95,7 @@ export function emit(u,{o={},P,I,N,cards,df,gdp,cur,sym,K,de,city}){
  t=t.replace(/<a class="lt"[^>]*>[^<]*<\/a>/,`<a class="lt" href="../">${city?'Toutes les villes':'Toute l’Amérique du Nord'}</a>`);rep('<body>',`<body>${topBar('../../')}`);rep('</body>',`<script>${PS}</script><script>${pdfButton('../../')}</script></body>`);
  if(/@@|NaN|undefined/.test(t.replace(/undefined'/g,'')))throw Error(u.dir+': reste une marque ou NaN');
  const D=path.join(ROOT,dir);fs.mkdirSync(D,{recursive:true});write(path.join(D,'index.html'),t);
- return{dir:u.dir,name:u.fr,k:K,h1,base,main:II[0],gdp:city?II[1]:II.at(-1),cards,gov:gov?dir:null,pol:gov?POLITICS[dir].gouvernement:null}}
+ return{dir:u.dir,name:u.fr,k:K,h1,base,main:II[0],gdp:city?II[1]:II.at(-1),spent:II.find(q=>/^Dépenses/.test(q[0]))??null,cards,gov:gov?dir:null,pol:gov?POLITICS[dir].gouvernement:null}}
 const AB='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');function abbr(u){return AB[+u.c-1]}
 export const ALL=[...US,...CAN,...MEX];
 if(process.argv[1]?.endsWith('gen.mjs')){const L=ALL.map(page);fs.writeFileSync(path.join(HERE,'resume.json'),JSON.stringify(L));for(const l of L)console.log(l.name.padEnd(28),l.h1)}

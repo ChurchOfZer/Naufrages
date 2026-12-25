@@ -1,4 +1,4 @@
-// Makes the PDF of a country page or, on the master page, a ZIP with the PDF of every page. Loaded on the first click.
+// Makes the PDF of a country page or, on the three main pages, a ZIP with the PDF of every page. Loaded on the first click.
 // Nothing is sent anywhere: the browser loads the page in a hidden frame, freezes its counters at the moment of the click
 // and turns text and charts into vector PDF. Fonts: polices/ (Inter and Source Serif 4, SIL Open Font License).
 (() => {
@@ -506,6 +506,53 @@
     }
   }
 
+  // Curves and line of governments of a tile, on the row of a table.
+  function mini(doc, e) {
+    for (const p of e.querySelectorAll('svg:not(.cr) path')) {
+      doc.color(p.classList.contains('pib') ? [122, 134, 141] : p.classList.contains('impots') ? [242, 166, 0] : p.classList.contains('depenses') ? [238, 127, 172] : [37, 125, 224], 1);
+      doc.op('q 0.8 w 1 j');
+      doc.op(`${n2(L + 146)} ${n2(H - doc.y - 2)} 50 11.5 re W n`);
+      doc.path(p.getAttribute('d'), L + 146, doc.y - 9.500, 50 / 510, 11.5 / 150);
+      doc.op('S Q');
+    }
+    // Line of governments
+    for (const q of e.querySelectorAll('svg:not(.cr) rect')) { const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((k) => +q.getAttribute(k)); doc.rect(L + 146 + x * 50 / 510, doc.y + 2.200 + (y - 156) / 9 * 1.600, w * 50 / 510, h / 9 * 1.600, rgb(getComputedStyle(q).fill)); }
+  }
+
+  // Table of the states and provinces, or of the cities, in the order shown on their page.
+  async function local(t) {
+    const doc = new Doc(await loadFonts()), when = moment(t), title = document.querySelector('header .s').textContent, cols = [R - 160, R - 80, R];
+    top(doc, SITE);
+    doc.text(L, 76, 'Naufrages', 's', 30);
+    doc.text(L, 96, title, 's', 14, RED);
+    doc.y = doc.put(doc.wrap([{ s: `Page of ${when.full}. `, f: 'b', color: INK }, { s: place() === 'villes' ? '' : 'Debt, spending and taxes are in % of GDP. ' }, { s: 'Latest known figure of each page; its year is in the PDF of the page. The curves show, adjusted for inflation, debt in blue, public spending in pink, taxes in yellow and GDP in grey. Below, the political colour since 1974: red for left, yellow for centre, blue for right, grey for non-party or not found.' }], WIDE, 8.5), L, 116, 8.5, 12) + 14;
+    const head = (name) => {
+      doc.text(L, doc.y, name, 'b', 10);
+      ['Debt', 'Spending', 'Taxes'].forEach((s, i) => doc.text(cols[i], doc.y, s, 'b', 8, INK, 1));
+      doc.y += 5;
+      doc.line(L, doc.y, R, doc.y, INK, 1);
+      doc.y += 12;
+    };
+    for (const u of document.querySelectorAll('.l')) {
+      const name = u.closest('section').querySelector('h2 span').textContent;
+      if (doc.y > BOTTOM - 45) { doc.add(); doc.y = 48; }
+      head(name);
+      for (const e of u.children) {
+        if (doc.y > BOTTOM) { doc.add(); doc.y = 48; head(name); }
+        const a = e.querySelector('h2 a'), w = doc.text(L, doc.y, a.textContent, 'b', 8.5);
+        doc.page.links.push([L, doc.y - 9, w, 12, new URL(a.href).href.replace(BASE.href, SITE)]);
+        mini(doc, e);
+        ['q', 's', 't'].forEach((k, i) => doc.text(cols[i], doc.y, e.querySelector(`[data-f=${k}] b`)?.textContent ?? '–', 'r', 8.5, INK, 1));
+        doc.line(L, doc.y + 4.2, R, doc.y + 4.2, GRID, 0.4);
+        doc.y += 14;
+      }
+      doc.y += 14;
+    }
+    footers(doc, `Naufrages. Page of ${when.full}.`, SITE);
+    return { name: `naufrages-0-${place()}-${when.file}.pdf`, data: await doc.bytes(`Naufrages: ${title}`, `Page of ${when.full}`, new Date(t)) };
+  }
+  const place = () => location.pathname.split('/').filter((s) => s && s !== 'index.html').pop().toLowerCase();
+
   // Table of all countries, in the order and currency shown on the master page.
   async function overview(t) {
     const doc = new Doc(await loadFonts()), when = moment(t), now = Date.now;
@@ -519,7 +566,7 @@
     top(doc, SITE);
     doc.text(L, 76, 'Naufrages', 's', 30);
     doc.text(L, 96, document.querySelector('header .s').textContent, 's', 14, RED);
-    doc.y = doc.put(doc.wrap([{ s: `Counters read on ${when.full}. ` , f: 'b', color: INK }, { s: `These are estimates: the latest known amount, extended at the pace of the last year.${` ${document.getElementById('so').textContent}`.trimEnd()} The curves show debt (or, failing that, taxes or spending) and, in grey, GDP, adjusted for inflation. Below, the colour of the government since 1974: red for left, yellow for centre, blue for right, grey for non-party. The crown marks countries that are not democracies according to the V-Dem institute.` }], WIDE, 8.5), L, 116, 8.5, 12) + 10;
+    doc.y = doc.put(doc.wrap([{ s: `Counters read on ${when.full}. ` , f: 'b', color: INK }, { s: `These are estimates: the latest known amount, extended at the pace of the last year.${` ${document.getElementById('so').textContent}`.trimEnd()} The curves show, adjusted for inflation, debt (or, failing that, taxes), public spending in pink and GDP in grey. Below, the colour of the government since 1974: red for left, yellow for centre, blue for right, grey for non-party. The crown marks countries that are not democracies according to the V-Dem institute.` }], WIDE, 8.5), L, 116, 8.5, 12) + 10;
     // The year of most countries goes into the heading; the others show theirs.
     const cols = [L, L + 190, L + 372, L + 446, R];
     const head = () => {
@@ -540,15 +587,7 @@
       const label = `${sorted && !c.e.classList.contains('x') ? `${++rank}. ` : ''}${c.name}`, w = doc.text(L, doc.y, label, 'b', 8.5);
       doc.page.links.push([L, doc.y - 9, w, 12, new URL(c.href).href.replace(BASE.href, SITE)]);
       if (c.crown) doc.crown(L + w + 5, doc.y - 7.500, 9);
-      for (const p of c.e.querySelectorAll('svg:not(.cr) path')) {
-        doc.color(p.classList.contains('pib') ? [122, 134, 141] : p.classList.contains('impots') ? [242, 166, 0] : p.classList.contains('depenses') ? [238, 127, 172] : [37, 125, 224], 1);
-        doc.op('q 0.8 w 1 j');
-        doc.op(`${n2(L + 146)} ${n2(H - doc.y - 2)} 50 11.5 re W n`);
-        doc.path(p.getAttribute('d'), L + 146, doc.y - 9.500, 50 / 510, 11.5 / 150);
-        doc.op('S Q');
-      }
-      // Line of governments
-      for (const q of c.e.querySelectorAll('svg:not(.cr) rect')) { const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((k) => +q.getAttribute(k)); doc.rect(L + 146 + x * 50 / 510, doc.y + 2.200 + (y - 156) / 9 * 1.600, w * 50 / 510, h / 9 * 1.600, rgb(getComputedStyle(q).fill)); }
+      mini(doc, c.e);
       doc.text(cols[2], doc.y, c.debt, c.none ? 'r' : 'b', 8.5, c.none ? MUT : c.tint, 1);
       doc.text(cols[3], doc.y, `${c.old ? `${c.old} ` : ''}${c.ratio}`, 'r', 8.5, INK, 1);
       doc.text(cols[4], doc.y, `${c.year ? `${c.year} ` : ''}${c.inflation}`, 'r', 8.5, INK, 1);
@@ -601,7 +640,7 @@
         if (only) return [file];
         save(new Blob([file.data], { type: 'application/pdf' }), file.name);
       } else {
-        const first = await overview(t), dirs = [...all.querySelectorAll('h2 a')].map((a) => a.getAttribute('href')).sort(), files = [];
+        const first = await (window.TRI ? overview : local)(t), dirs = [...document.querySelectorAll('.l h2 a')].map((a) => a.getAttribute('href')).sort(), files = [];
         let next = 0, done = 0;
         button.textContent = `Preparing: 0 / ${dirs.length}`;
         await Promise.all([...Array(4)].map(async () => {
@@ -613,7 +652,7 @@
         }));
         files.unshift(first);
         if (only) return files;
-        save(zip(files, t), `naufrages-${moment(t).file}.zip`);
+        save(zip(files, t), `naufrages-${window.TRI ? '' : `${place()}-`}${moment(t).file}.zip`);
       }
       button.textContent = label;
     } catch (e) {

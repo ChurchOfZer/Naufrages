@@ -9112,3 +9112,18 @@ No result
 
 Les sceptiques peuvent s’amuser à chercher où l’État et son administration améliorent la vie des gens, et à chercher où voter a la moindre influence « positive ».
 Sceptics can have fun looking for where the State and its administration improve people’s lives, and for where voting has the slightest “positive” influence
+
+Dépenses publiques (depuis #)
+Public spending (since #)
+
+Dépenses publiques de l’État
+State public spending
+
+Dépenses publiques du District
+District public spending
+
+Dépenses publiques de la province
+Provincial public spending
+
+Dépenses publiques du territoire
+Territorial public spending
