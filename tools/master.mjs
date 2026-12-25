@@ -7,6 +7,7 @@
 // tools/map.json holds the outlines of the two maps, drawn from Natural Earth (public domain).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { write } from './ecrire.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES, clocks } from './clocks.mjs';
@@ -326,6 +327,6 @@ const r=m.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,w=tip.off
 m.addEventListener('pointerleave',off)}
 </script><script src="devises.js?v=${VERSION}" defer></script><script>${pdfButton('')}</script></body></html>
 `;
-fs.writeFileSync(path.join(ROOT, 'index.html'), html);
+write(path.join(ROOT, 'index.html'), html);
 console.log(`index.html: ${list.length} pages, ${html.length} characters, curves from ${Math.min(...all).toFixed(2)} to ${Math.max(...all).toFixed(1)}`);
 if (process.argv.includes('--list')) for (const c of list) console.log(c.name, c.key, c.since, c.mainLabel.join(' '), '| PIB', c.pibLabel[1], '| fin', c.main.at(-1)[0].toFixed(1), c.main.at(-1)[1].toFixed(2), c.pib.at(-1)[1].toFixed(2));

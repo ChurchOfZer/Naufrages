@@ -8800,3 +8800,198 @@ Figure at zero, copied from the year before or clearly incomplete in the source:
 
 Chiffre nul, recopié de l’année d’avant ou manifestement incomplet dans la source : dette #, # ; impôts #, #-#
 Figure at zero, copied from the year before or clearly incomplete in the source: debt #, #; taxes #, #-#
+
+Versé aux créanciers de l’État depuis le #<sup>er</sup> MM <span>(estimation)</span>
+Paid to the state’s creditors since # MM <span>(estimate)</span>
+
+Dette de l’État à cet instant <span>(estimation)</span>
+State debt right now <span>(estimate)</span>
+
+Dette de la province à cet instant <span>(estimation)</span>
+Provincial debt right now <span>(estimate)</span>
+
+Dette du District à cet instant <span>(estimation)</span>
+District debt right now <span>(estimate)</span>
+
+Dette du territoire à cet instant <span>(estimation)</span>
+Territorial debt right now <span>(estimate)</span>
+
+Dette de la ville à cet instant <span>(estimation)</span>
+City debt right now <span>(estimate)</span>
+
+Dette intérieure du territoire à cet instant <span>(estimation)</span>
+Domestic debt of the territory right now <span>(estimate)</span>
+
+<b>Compteur.</b>
+Counter
+
+Estimation : dernière dette connue, plus la variation annuelle médiane des cinq dernières années connues, répartie sur chaque seconde.
+Estimate: latest known debt, plus the median yearly change of the last five known years, spread over each second
+
+La médiane écarte les années exceptionnelles.
+The median leaves out exceptional years
+
+<b>Montant inconnu</b>
+Amount unknown
+
+Le montant total de la dette n’est pas publié dans cette source, ni un versement récent aux créanciers : pas de compteur.
+Neither the total debt nor a recent payment to creditors is published in this source: no counter
+
+Aucun chiffre public trouvé pour cette ville : pas de compteur plutôt qu’un chiffre inventé.
+No public figure found for this city: no counter rather than an invented figure
+
+C’est le dernier chiffre trouvé, trop ancien pour estimer la dette d’aujourd’hui : le compteur n’avance donc pas.
+This is the latest figure found, too old to estimate today’s debt, so the counter does not move
+
+La dette baisse si vite qu’elle serait bientôt nulle à ce rythme : le compteur n’avance donc pas.
+The debt is falling so fast that it would soon reach zero at this pace, so the counter does not move
+
+Le budget n’a plus de dette.
+The budget has no debt left
+
+Au # MM #.
+On # MM #
+
+<span>Ministre</span>
+<span>Minister</span>
+
+<a*>Bureau national de statistique du PP</a> et <a*>Office de gestion de la dette</a>.
+<a*>National Bureau of Statistics of PP</a> and <a*>Debt Management Office</a>
+
+Le montant de # est provisoire et vient de la presse.
+The amount for # is provisional and comes from the press
+
+Abuja n’a pas de maire : un ministre nommé par le président dirige le territoire.
+Abuja has no mayor: a minister appointed by the president runs the territory
+
+Dette intérieure du territoire de la capitale, au # MM.
+Domestic debt of the capital territory, on # MM
+
+La dette extérieure n’y est pas : environ # millions de dollars en #.
+Foreign debt is not included: about # million dollars in #
+
+<a*>Ministère des Finances du PP</a>, budgets de la ville, montants réels de # à #.
+<a*>Ministry of Finance of PP</a>, city budgets, actual amounts from # to #
+
+Le maire y est nommé par le président du pays.
+The mayor is appointed by the country’s president
+
+Recettes propres de la ville : impôt foncier, licences, redevances et loyers.
+The city’s own revenue: property tax, licences, fees and rents
+
+En # et #, plusieurs quartiers sont devenus des communes séparées : les montants baissent d’un coup.
+In # and #, several districts became separate municipalities: the amounts drop all at once
+
+Dette de # à # : <a*>Journal du Net</a>, d’après le même ministère.
+Debt from # to #: <a*>Journal du Net</a>, from the same ministry
+
+Les impôts et les dépenses de ces années ne sont pas encore ajoutés.
+Taxes and spending for those years are not added yet
+
+Dette : <a*>même ministère</a>, encours de MM # à MM #.
+Debt: <a*>same ministry</a>, amounts outstanding from MM # to MM #
+
+Emprunts et autres dettes de la ville, au # MM.
+The city’s borrowing and other debts, on # MM
+
+Emprunts et autres dettes à long terme du Grand Londres au # MM, sans ceux des transports (Transport for London) ni des arrondissements.
+Borrowing and other long-term debts of Greater London on # MM, without those of Transport for London or the boroughs
+
+<a*>Trésor national d’PP</a>, comptes vérifiés, # à #.
+<a*>National Treasury of PP</a>, audited accounts, # to #
+
+Exercices de MM à MM ; l’année indiquée est celle de la fin.
+Fiscal years from MM to MM; the year shown is the one in which they end
+
+Les dépenses changent de classement en #.
+Spending is classified differently from #
+
+Emprunts à court et à long terme, au # MM.
+Short- and long-term borrowing, on # MM
+
+Emprunts à court et à long terme de la métropole de Mangaung, au # MM.
+Short- and long-term borrowing of the Mangaung metropolitan municipality, on # MM
+
+Emprunts à court et à long terme de la métropole de Tshwane, au # MM.
+Short- and long-term borrowing of the Tshwane metropolitan municipality, on # MM
+
+Dépenses de fonctionnement, achats d’eau et d’électricité et amortissement compris.
+Operating spending, including water and electricity purchases and depreciation
+
+Les années # et # n’y sont pas.
+The years # and # are missing from it
+
+<a*>Institut statistique du Nord</a>, annuaires de Hambourg, # à #.
+<a*>Statistical Office North</a>, Hamburg yearbooks, # to #
+
+Depuis # : <a*>rapports financiers de la ville</a>.
+Since #: <a*>the city’s financial reports</a>
+
+Aucune série d’impôts trouvée sous une forme exploitable.
+No tax series found in a usable form
+
+En #, la dette d’un organisme de financement est comptée pour la première fois : # milliard d’euros.
+In #, the debt of a financing body is counted for the first time: # billion euros
+
+La série s’arrête en # : la ville a changé de comptabilité.
+The series stops in #: the city changed its accounting system
+
+<a*>Bureau de la planification et du budget d’PP</a>, # à #.
+<a*>Planning and Budget Office of PP</a>, # to #
+
+Impôts perçus par le département, qui fait office de commune : surtout le foncier et les véhicules.
+Taxes collected by the department, which acts as the municipality: mostly on property and vehicles
+
+De # à #, Nuuk a remboursé la moitié de sa dette à long terme.
+From # to #, Nuuk repaid half of its long-term debt
+
+De # à #, Nuuk a remboursé la moitié de sa dette à long terme
+From # to #, Nuuk repaid half of its long-term debt
+
+<a*>Statistique du PP</a>, commune de Sermersooq, dont Nuuk est la ville principale, # à #.
+<a*>Statistics PP</a>, municipality of Sermersooq, of which Nuuk is the main town, # to #
+
+Aucune série de dépenses trouvée sous une forme comparable.
+No spending series found in a comparable form
+
+Prix du PIB du PP, faute d’un indice récent du PP.
+GDP prices of PP, as there is no recent index for PP
+
+Dette à long terme de la commune, en fin d’année.
+Long-term debt of the municipality, at year end
+
+Impôts des habitants et des sociétés.
+Taxes on residents and companies
+
+Le classement a changé en #.
+The classification changed in #
+
+Depuis #, les impôts de Santiago sont restés stables.
+Since #, Santiago’s taxes have remained stable
+
+Depuis #, les impôts de Santiago sont restés stables
+Since #, Santiago’s taxes have remained stable
+
+<a*>Bibliothèque du Congrès du PP</a>, d’après le système national d’information municipale, # à #.
+<a*>Library of Congress of PP</a>, from the national municipal information system, # to #
+
+Seulement la commune du centre, pas toute l’agglomération.
+Only the central municipality, not the whole urban area
+
+Part de l’impôt foncier qui reste à la commune.
+Share of property tax kept by the municipality
+
+Cent quarante-neuf grandes villes et capitales, regroupées par pays : dette municipale, impôts et taxes de la ville, dépenses, criminalité et salaire du maire, année par année.
+One hundred and forty-nine large cities and capitals, grouped by country: city debt, city taxes, spending, crime and the mayor’s pay, year by year
+
+Europe : Varsovie, Cracovie, Wrocław, Anvers, Copenhague, Aarhus, Athènes, Thessalonique, Budapest, Bucarest, Sofia, Kiev, Zagreb, Dublin, Vilnius et les capitales plus petites.
+Europe: Warsaw, Kraków, Wrocław, Antwerp, Copenhagen, Aarhus, Athens, Thessaloniki, Budapest, Bucharest, Sofia, Kyiv, Zagreb, Dublin, Vilnius and the smaller capitals
+
+Amérique du Sud : Asunción, Caracas, Georgetown, La Paz, Lima, Paramaribo, Quito.
+South America: Asunción, Caracas, Georgetown, La Paz, Lima, Paramaribo, Quito
+
+Afrique : toutes les capitales sauf Abuja, Accra et les trois capitales d’PP.
+Africa: every capital except Abuja, Accra and the three capitals of PP
+
+Dépenses (#)
+Spending (#)

@@ -1,7 +1,7 @@
 // Écrit Amerique-du-Nord/index.html et Villes/index.html, à partir de resume.json et resume-villes.json.
 //   node tools/local/gen.mjs && node tools/local/villes.mjs && node tools/master.mjs && node tools/local/portails.mjs
 import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';
-import{POLITICS,strip,share}from'../politics.mjs';import{topBar,flag}from'../currency.mjs';import{switcher}from'./commutateur.mjs';
+import{POLITICS,strip,share}from'../politics.mjs';import{topBar,flag}from'../currency.mjs';import{write}from'../ecrire.mjs';import{switcher}from'./commutateur.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.join(HERE,'../..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),NB='\u00a0';
 const home=rd('index.html'),STYLE=home.match(/<style>([\s\S]*?)<\/style>/)[1],OG=home.match(/<meta property="og:image"[\s\S]*?summary_large_image">/)?.[0]??'';
 const num=s=>{const m=s.replace(/[\s\u00a0\u202f]/g,'').match(/-?\d+(,\d+)?/);return m?+m[0].replace(',','.'):null};
@@ -55,7 +55,7 @@ s.onchange=apply;b.onclick=()=>{up=!up;apply()};if(s.value)apply()}
 </script></body></html>
 `.replace('@@SORTS',[...sorts].map(([k,n])=>`<option value="${k}">${n}</option>`).join(''));
  if(/NaN|undefined|@@/.test(html))throw Error(dir+' : '+html.match(/.{60}(NaN|undefined|@@).{40}/)?.[0]);
- fs.writeFileSync(path.join(ROOT,dir,'index.html'),html);console.log(dir,items.length,'pages',html.length,'signes ; tris :',[...sorts.values()].join(', '))}
+ write(path.join(ROOT,dir,'index.html'),html);console.log(dir,items.length,'pages',html.length,'signes ; tris :',[...sorts.values()].join(', '))}
 
 const R=JSON.parse(fs.readFileSync(path.join(HERE,'resume.json'),'utf8')).map(c=>({...c,g:c.k,href:c.dir+'/'}));
 // Le Québec a déjà sa page complète
@@ -67,8 +67,8 @@ build({dir:'Amerique-du-Nord',title:'NAUFRAGES : États, provinces et territoire
  note:'Les chiffres viennent des instituts officiels de chaque pays et ne se comparent pas d’un pays à l’autre. Ce qui manque n’a pas été trouvé dans une source publique ; rien n’est estimé. Le Québec a une page complète, avec les autres pays.',
  groups:[{k:'US',name:'États-Unis',flag:'Etats-Unis',count:n=>'50 États et le district de Columbia'},{k:'CA',name:'Canada',flag:'Canada',count:n=>'10 provinces et 3 territoires'},{k:'MX',name:'Mexique',flag:'Mexique',count:n=>'31 États et la ville de Mexico'}]});
 const V=JSON.parse(fs.readFileSync(path.join(HERE,'resume-villes.json'),'utf8')).map(c=>({...c,g:c.k,href:c.dir+'/'}));
-const F={US:'Etats-Unis',CA:'Canada',BR:'Bresil',FR:'France',UK:'Royaume-Uni',ES:'Espagne',SE:'Suede',NO:'Norvege',CZ:'Tchequie',NL:'Pays-Bas',CH:'Suisse',DE:'Allemagne',IT:'Italie',AU:'Australie',IN:'Inde',AR:'Argentine',CO:'Colombie',JP:'Japon',RU:'Russie',BE:'Belgique',PT:'Portugal',FI:'Finlande',AT:'Autriche',LV:'Lettonie',EE:'Estonie',SK:'Slovaquie',SI:'Slovenie',IS:'Islande'};
+const F={US:'Etats-Unis',CA:'Canada',BR:'Bresil',FR:'France',UK:'Royaume-Uni',ES:'Espagne',SE:'Suede',NO:'Norvege',CZ:'Tchequie',NL:'Pays-Bas',CH:'Suisse',DE:'Allemagne',IT:'Italie',AU:'Australie',IN:'Inde',AR:'Argentine',CO:'Colombie',JP:'Japon',RU:'Russie',BE:'Belgique',PT:'Portugal',FI:'Finlande',AT:'Autriche',LV:'Lettonie',EE:'Estonie',SK:'Slovaquie',SI:'Slovenie',IS:'Islande',ZA:'Afrique-du-Sud',GH:'Ghana',NG:'Nigeria',GL:'Groenland',UY:'Uruguay',CL:'Chili'};
 build({dir:'Villes',title:'NAUFRAGES : grandes villes et capitales',h:'Villes',verb:'du maire ou du conseil',items:V,
- lede:`${({34:'Trente-quatre',75:'Soixante-quinze',94:'Quatre-vingt-quatorze',138:'Cent trente-huit'})[V.length]??V.length} grandes villes et capitales, regroupées par pays : dette municipale, impôts et taxes de la ville, dépenses, criminalité et salaire du maire, année par année.`,
- note:'La période varie avec ce que chaque pays publie. Rien n’est estimé. Manquent encore, faute de série publique trouvée. Canada : Calgary, Fredericton, Charlottetown, Saint-Jean de Terre-Neuve. Europe : Hambourg, Varsovie, Cracovie, Wrocław, Anvers, Copenhague, Aarhus, Athènes, Thessalonique, Budapest, Bucarest, Sofia, Kiev, Zagreb, Dublin, Vilnius et les capitales plus petites. Asie et Océanie : Séoul, Busan, Incheon, Istanbul, Ankara, Novossibirsk, Delhi, Bangalore, Melbourne. Amérique du Sud : les capitales autres que Buenos Aires, Bogota et Brasilia.',
+ lede:`${({34:'Trente-quatre',75:'Soixante-quinze',94:'Quatre-vingt-quatorze',138:'Cent trente-huit',149:'Cent quarante-neuf'})[V.length]??V.length} grandes villes et capitales, regroupées par pays : dette municipale, impôts et taxes de la ville, dépenses, criminalité et salaire du maire, année par année.`,
+ note:'La période varie avec ce que chaque pays publie. Rien n’est estimé. Manquent encore, faute de série publique trouvée. Canada : Calgary, Fredericton, Charlottetown, Saint-Jean de Terre-Neuve. Europe : Varsovie, Cracovie, Wrocław, Anvers, Copenhague, Aarhus, Athènes, Thessalonique, Budapest, Bucarest, Sofia, Kiev, Zagreb, Dublin, Vilnius et les capitales plus petites. Asie et Océanie : Séoul, Busan, Incheon, Istanbul, Ankara, Novossibirsk, Delhi, Bangalore, Melbourne. Amérique du Sud : Asunción, Caracas, Georgetown, La Paz, Lima, Paramaribo, Quito. Afrique : toutes les capitales sauf Abuja, Accra et les trois capitales d’Afrique du Sud.',
  groups:Object.keys(F).map(k=>({k,name:V.find(c=>c.k==k).pays,flag:F[k],count:n=>`${n} ville${n>1?'s':''}`})).sort((a,b)=>a.name.localeCompare(b.name,'fr'))});

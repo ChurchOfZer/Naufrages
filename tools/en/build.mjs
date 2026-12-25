@@ -52,6 +52,7 @@ const fill = (en, v, src) => {
 
 // ---- Texts made by a rule
 const SIGNS = new Set(fs.readFileSync(path.join(ROOT, 'devises.js'), 'utf8').match(/"[A-Z]{3}":\["[^"]*","[^"]*","[^"]*"/g).map((s) => JSON.parse(`[${s.split('[')[1]}]`)[2]));
+for (const s of ['cedis', 'nairas']) SIGNS.add(s); // only written in full, on the pages of Accra and Abuja
 for (const s of ['$', 'kr', 'K', 'BD', 'MVR', 'AFN', 'pesos']) SIGNS.add(s);
 const sign = (s) => SIGN[s] ?? s;
 // €275 bn, but AFN 275 bn.
@@ -97,9 +98,9 @@ const side = (s) => s.split(/(<[^>]*>)/).map((p) => {
 const politics = (s) => {
   if (/[^.\s]{2}\. (Ce|La|Le|Les|L’|Un|Une|Aucun|Pas|Avant|Au|En|Depuis) /.test(s)) return null;
   const stop = s.endsWith('.') && !/\b[A-Z]\.$/.test(s) ? '.' : '', t = stop ? s.slice(0, -1) : s;
-  let m = t.match(/^(Gouvernement|Chambre|Sénat|Maire|Conseil|Exécutif|Gouverneur|Premier ministre|Parlement|Assemblée|Chef de la ville), ([^:]*?) – ([^:]*?) : ([\s\S]*)$/);
+  let m = t.match(/^(Gouvernement|Chambre|Sénat|Maire|Conseil|Exécutif|Gouverneur|Premier ministre|Parlement|Assemblée|Chef de la ville|Ministre), ([^:]*?) – ([^:]*?) : ([\s\S]*)$/);
   if (m) return `${OFFICE[m[1]]}, ${date(m[2])} – ${date(m[3])}: ${side(m[4])}${stop}`;
-  m = t.match(/^(Gouvernement|Chambre|Sénat|Maire|Conseil|Exécutif|Gouverneur|Premier ministre|Parlement|Assemblée|Chef de la ville) actuel(?:le)? : ([\s\S]*?)(?:, depuis ((?:[\p{L}.]+ )?\d+))?$/u);
+  m = t.match(/^(Gouvernement|Chambre|Sénat|Maire|Conseil|Exécutif|Gouverneur|Premier ministre|Parlement|Assemblée|Chef de la ville|Ministre) actuel(?:le)? : ([\s\S]*?)(?:, depuis ((?:[\p{L}.]+ )?\d+))?$/u);
   if (m) return `Current ${OFFICE[m[1]].toLowerCase()}: ${side(m[2])}${m[3] ? `, since ${date(m[3])}` : ''}${stop}`;
   m = t.match(/^Aujourd’hui : ([\s\S]*?)(?: ; ce camp gouverne depuis ([^;,]*))?$/);
   if (m) return `Today: ${side(m[1]).replace(/since (\p{L}+\.?)/gu, (x, w) => `since ${month(w) ?? w}`)}${m[2] ? `; this side has governed since ${date(m[2])}` : ''}${stop}`;
@@ -119,7 +120,15 @@ const list = (s) => {
   return `${e.slice(0, -1).join(', ')} and ${e.at(-1)}`;
 };
 const NUM = '[−+-]?\\d[\\d\\s\\u00a0\\u202f]*(?:,\\d+)?';
+const PER = { seconde: 'second', jour: 'day' };
+const plenty = (n, s) => { const c = amount(s.replace(/\u00a0/g, ' ').replace(/^(milliard|million) /, '$1s ')); return c && `${number(n)} ${c}`; };
 const rules = [
+  // The debt counter of the states, provinces and cities (tools/local/compteur.mjs)
+  [/^([+−-]) <span>([\d\s\u00a0\u202f,]+?)[\s\u00a0](\D+?)<\/span> par (seconde|jour), rythme médian de (\d+) à (\d+)\.$/, (m) => `${m[1]} <span>${money(m[3], number(m[2]))}</span> per ${PER[m[4]]}, the median pace of ${m[5]} to ${m[6]}.`],
+  [/^<span>([\d\s\u00a0\u202f,]+?)[\s\u00a0](\D+?)<\/span> par (seconde|jour), intérêts et remboursements, d’après la médiane de (\d+) à (\d+)\.$/, (m) => `<span>${money(m[2], number(m[1]))}</span> per ${PER[m[3]]}, interest and repayments, from the median of ${m[4]} to ${m[5]}.`],
+  [/^Dernier chiffre connu : ([\d\s\u00a0\u202f,]+?)[\s\u00a0](\D+?), (fin|à la fin de l’exercice|au (\d+) (\p{L}+)) (\d+)\.$/u, (m) => { const c = plenty(m[1], m[2]); return c && `Latest known figure: ${c}, ${m[4] ? `on ${m[4]} ${month(m[5])} ${m[6]}` : `end of ${m[3] === 'fin' ? '' : 'fiscal year '}${m[6]}`}.`; }],
+  [/^([\d\s\u00a0\u202f,]+?)[\s\u00a0]((?:milliards?|millions?) \D+)$/, (m) => plenty(m[1], m[2])],
+  [/^Fin (\d{4})\.$/, (m) => `End of ${m[1]}.`],
   [/^(.+?) (\d{4}[–-]\d{4}) en parallèle$/, (m) => `${up(bare(place(m[1])))} ${m[2]} in parallel`],
   [/^NAUFRAGES : ([^:]+?)(, \d{4}[–-]\d{4})?$/, (m) => (known.has(m[1]) || PLACE[m[1]] || m[1] === self || m[1] === bare(self) || local() ? `NAUFRAGES: ${bare(place(m[1]))}${m[2] ?? ''}` : null)],
   [/^(en % )?du PIB (?:de la |de l’|du |des |de |d’)(.+?)(?:, (exercice )?([\d–-]+))?$/, (m) => (known.has(m[2]) || PLACE[m[2]] || LOCAL.length && local() ? `${m[1] ? 'as a % ' : ''}of ${poss(place(m[2]))} GDP${m[4] ? `, ${m[3] ? 'fiscal year ' : ''}${m[4]}` : ''}` : null)],
@@ -132,7 +141,7 @@ const rules = [
   [/^<b>PIB et (.+) de (\d{4})\.<\/b>$/, (m) => { const c = currency(m[1]); return c && `<b>GDP and ${m[2]} ${c}.</b>`; }],
   [/^Dernier chiffre connu : (<span[^>]*>)([\d\s\u00a0\u202f,]+?)[\s\u00a0](\D+?)<\/span>, fin (?:(\p{L}+\.?) )?([\d–-]+)\.(<span[^>]*><\/span>)?$/u, (m) => { const c = amount(m[3].replace(/\u00a0/g, ' ')); return c && `Latest known figure: ${m[1]}${number(m[2])} ${c}</span>, end of ${m[4] ? `${month(m[4])} ` : ''}${m[5]}.${m[6] ?? ''}`; }],
   [/^([+−-]) (<span[^>]*>)([\d\s\u00a0\u202f,]+?)[\s\u00a0](\D+?)<\/span> par seconde, au rythme (de ([\d–-]+)|du dernier exercice)\.$/, (m) => `${m[1]} ${m[2]}${money(m[4], number(m[3]))}</span> per second, at the pace of ${m[6] ?? 'the last fiscal year'}.`],
-  [/^([\d\s\u00a0\u202f,]+)<span>[\s\u00a0]?([^<]+)<\/span>$/, (m) => (SIGNS.has(m[2].trim()) ? `<span>${money(m[2].trim(), '')}</span>${number(m[1])}` : null)],
+  [/^([\d\s\u00a0\u202f,]+)<span>[\s\u00a0]?([^<]+)<\/span>$/, (m) => (SIGNS.has(m[2].trim()) ? local() && /^1/.test(money(m[2].trim(), '1')) ? `${number(m[1])}<span>${money(m[2].trim(), '')}</span>` : `<span>${money(m[2].trim(), '')}</span>${number(m[1])}` : null)],
   [new RegExp(`^(${NUM})[\\s\\u00a0](?:(000 Md|Md|M)[\\s\\u00a0])?(\\D+)$`), (m) => (SIGNS.has(m[3].trim()) ? money(m[3].trim(), `${number(m[1])}${{ Md: '\u00a0bn', M: '\u00a0m', '000 Md': '\u00a0tn' }[m[2]] ?? ''}`) : null)],
   [/^(.+)$/, (m) => (known.has(m[1].replace(/&shy;|\u00ad/g, '')) || PLACE[m[1]] && (local() || PORTALS.includes(page)) ? /&shy;/.test(m[1]) && place(m[1]) === m[1].replace(/&shy;/g, '') ? m[1] : bare(place(m[1])) : null)],
   [/^([\d\s\u00a0\u202f]+) (normes?|textes?|lois?|pages?|personnes?|arrivées?)$/, (m) => { const n = number(m[1]), w = WORD[m[2].replace(/s$/, '')]; return `${n} ${n === '1' ? w : w === 'person' ? 'people' : `${w}s`}`; }],

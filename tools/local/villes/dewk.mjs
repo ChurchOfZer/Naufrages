@@ -1,0 +1,5 @@
+import fs from 'node:fs';const W='https://www.wegweiser-kommune.de/data-api/rest/export/';
+const sp=t=>{const R=[[]];let c='',q=0;for(const x of t){if(x=='"')q^=1;else if(x==';'&&!q){R.at(-1).push(c);c=''}else if(x=='\n'&&!q){R.at(-1).push(c);c='';R.push([])}else c+=x}return R};
+const num=s=>/^-?[\d.]+(,\d+)?$/.test(s.trim())?+s.trim().replace(/\./g,'').replace(',','.'):null;const O={};
+await Promise.all(["koeln","frankfurt-am-main","hamburg","duesseldorf","leipzig","stuttgart"].map(async c=>{const T=await Promise.all(['finanzen','demografische-entwicklung'].map(q=>fetch(W+q+'+'+c+'+2006-2024+tabelle.csv?charset=UTF-8').then(r=>r.text())));const o=O[c]={};for(const t of T){const R=sp(t),h=R.find(r=>/Indikatoren/.test(r[0]));if(!h){console.log(c,t.slice(0,200));continue}const y=h.slice(1).map(x=>/\d{4}/.exec(x)[0]);for(const r of R)if(/^(Bev.lkerung \(|Verschuldung im Kern|Steuereinnahmen|Personalausz|Auszahlungen lfd|Zins)/.test(r[0]))o[r[0]]=Object.fromEntries(y.map((k,i)=>[k,num(r[i+1]||'')]))}}));
+fs.writeFileSync('de2/dewk.json',JSON.stringify(O));for(const c in O)for(const k in O[c])console.log(c,k,JSON.stringify(O[c][k]));
