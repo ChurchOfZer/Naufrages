@@ -10,8 +10,11 @@
   const me = document.currentScript, root = document.documentElement;
   const live = /(^|\.)libertarien\.net$/.test(location.hostname), home = live ? '' : 'https://www.libertarien.net';
   const NB = '\u00a0';
-  const LINKS = [['/', 'Accueil'], ['/QuizLiberal/', 'Quiz'], ['/TaxerVoler/', `Taxer${NB}=${NB}Voler${NB}?`], ['/Naufrages/', 'Naufrages'], ['/librairie', 'Librairie'], ['/blog', 'Blog'],
+  const LINKS = [['/', 'Accueil'], ['/QuizLiberal/', 'Quiz'], [null, 'Conversations'], ['/Naufrages/', 'Naufrages'], ['/librairie', 'Librairie'], ['/blog', 'Blog'],
     ['/wiki', 'Wiki'], ['/memes', `Mèmes${NB}Libres`], ['/liens', 'Liens'], ['/membres', 'Membres']];
+
+  // The « Conversations » menu: this page is always online; the others come from /api/flows (see the end).
+  const TALKS = [{ title: "Taxer = Voler ?", url: '/TaxerVoler/' }];
 
   // The light or dark choice made at the bottom of libertarien.net.
   try { const t = localStorage.getItem('mdl-theme'); if (t === 'light' || t === 'dark') root.dataset.theme = t; } catch { /* storage unavailable */ }
@@ -51,6 +54,10 @@ a{color:inherit;text-decoration:none}svg{flex:none;display:block}
 .logo{display:flex;align-items:center;gap:10px;font:700 15px/1.25 "Bricolage Grotesque Variable","IBM Plex Sans","Segoe UI",system-ui,sans-serif;white-space:nowrap}.logo span{display:none}
 .full{display:none;margin-left:8px;align-items:center}
 .item{border-radius:8px;padding:8px 12px;font-size:15px;line-height:24px;color:var(--muted);white-space:nowrap;transition:color .15s,background-color .15s}.item:hover{color:var(--ink)}.item[aria-current]{background:var(--sunken);color:var(--ink)}
+.talks{position:relative}.talks>button{display:flex;width:100%;align-items:center;gap:4px;border:0;background:none;font-family:inherit;font-weight:inherit;cursor:pointer}.talks>button[aria-expanded=true]{background:var(--sunken);color:var(--ink)}
+.talks>button svg{transition:transform .15s}.talks>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.talks ul{list-style:none;margin:0 0 0 12px;padding:0 0 0 8px;border-left:1px solid var(--line)}.talks li a{display:block;border-radius:8px;padding:8px 12px;font-size:14px;line-height:20px}.talks li a:hover,.talks li a[aria-current]{background:var(--sunken)}
+.full .talks ul{position:absolute;left:0;top:48px;width:288px;max-height:70vh;overflow:auto;margin:0;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 20px 25px -5px #0002,0 8px 10px -6px #0002}
 .end{margin-left:auto;display:flex;align-items:center;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 15px/1 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;white-space:nowrap;cursor:pointer}.btn:hover{background:var(--sunken)}
 .go{background:var(--primary);color:#fff}.go:hover{background:var(--hover)}.in{display:none}.menu{width:40px;padding:0}
@@ -62,7 +69,10 @@ a{color:inherit;text-decoration:none}svg{flex:none;display:block}
 @media(min-width:72rem){.logo br{display:inline}.full{display:flex}.full .item{padding:8px 6px}.menu,.list{display:none}}
 @media(prefers-reduced-motion:reduce){.item{transition:none}}`;
 
-  const item = ([href, label]) => `<a class="item" href="${home}${href}"${href !== '/' && location.pathname.startsWith(href) ? ' aria-current="page"' : ''}>${label}</a>`;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const here = (href) => (href !== '/' && location.pathname.startsWith(href) ? ' aria-current="page"' : '');
+  const talks = (list) => list.map((t) => `<li><a href="${home}${esc(t.url)}"${here(t.url)}>${esc(t.title).replace(/ ([?!:;=])/g, `${NB}$1`)}</a></li>`).join('');
+  const item = ([href, label]) => href === null ? `<div class="talks"><button class="item" type="button" aria-expanded="false"${TALKS.some((t) => here(t.url)) ? ' aria-current="true"' : ''}>${label}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul hidden>${talks(TALKS)}</ul></div>` : `<a class="item" href="${home}${href}"${here(href)}>${label}</a>`;
   const bar = document.createElement('mdl-barre'), $ = (s) => shadow.querySelector(s), shadow = bar.attachShadow({ mode: 'open' });
   shadow.innerHTML = `<style>${STYLE}</style><header class="top"><div class="page row">
 <a class="logo" href="${home}/" aria-label="Mouvement des Libertariens, accueil">${LOGO}<span>Mouvement<br> des Libertariens</span></a>
@@ -79,6 +89,20 @@ a{color:inherit;text-decoration:none}svg{flex:none;display:block}
   };
   button.onclick = () => toggle(list.hidden);
   bar.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) { toggle(false); button.focus(); } });
+
+  // The « Conversations » menu closes on a click or a focus elsewhere, and on Escape.
+  const menus = [...shadow.querySelectorAll('.talks')];
+  const show = (menu, open) => { menu.querySelector('ul').hidden = !open; menu.querySelector('button').setAttribute('aria-expanded', open); };
+  for (const menu of menus) {
+    const opener = menu.querySelector('button'), isOpen = () => !menu.querySelector('ul').hidden;
+    opener.onclick = () => show(menu, !isOpen());
+    menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) show(menu, false); });
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { e.stopPropagation(); show(menu, false); opener.focus(); } });
+    document.addEventListener('mousedown', (e) => { if (!e.composedPath().includes(menu)) show(menu, false); });
+  }
+  if (live) fetch('/api/flows', { headers: { Accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).then((r) => {
+    if (r?.flows?.length) for (const menu of menus) menu.querySelector('ul').innerHTML = talks(r.flows);
+  }).catch(() => {});
 
   const old = document.querySelector('[data-barre-remplace]');
   if (old) old.replaceWith(bar); else me.after(bar);
