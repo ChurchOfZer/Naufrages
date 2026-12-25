@@ -367,7 +367,8 @@ function preview(dir, html) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphique. ${headline}.">
-<meta name="twitter:card" content="summary_large_image"><!--/clocks-->`;
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><!--/clocks-->`;
 }
 
 function once(text, from, to, where) {
