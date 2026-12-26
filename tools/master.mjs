@@ -245,6 +245,7 @@ const html = `<!DOCTYPE html>
 <meta property="og:url" content="https://www.libertarien.net/Naufrages/">${picture}
 <link rel="canonical" href="https://www.libertarien.net/Naufrages/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/partager.js?v=1" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
 <style>
 /* Same colours, fonts and red block as the country pages. */
@@ -306,7 +307,7 @@ ${SEARCH_CSS}
 <header><a class="lt" href="https://www.libertarien.net/">Libertarien.net</a><h1>NAUFRAGES</h1>
 <p class="s">La magie de la démocratie</p>
 ${switcher('', '')}
-<p>${some} pays, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure. Les sceptiques peuvent s’amuser à chercher où l’État et son administration améliorent la vie des gens, et à chercher où voter a la moindre influence « positive ».</p></header>
+<p>${some} pays, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure. Les sceptiques peuvent s’amuser à chercher où l’État et son administration améliorent la vie des gens, et à chercher où voter a la moindre influence « positive ».</p><mdl-partage style="margin-top:14px"></mdl-partage></header>
 <div class="m">${map('world', 'Carte du monde. Les mêmes liens sont dans la liste qui suit.')}
 ${map('europe', 'Carte de l’Europe. Les mêmes liens sont dans la liste qui suit.')}<span class="tip" aria-hidden="true"></span></div>
 <p class="n">Chaque courbe part de 1 l’année indiquée, hors inflation. L’échelle est la même pour tous : chaque ligne horizontale marque un doublement. ${below.length ? `Quelques courbes sortent du cadre par le bas : ${below.join(', ')}. ` : ''}La définition de la dette varie d’un pays à l’autre. Le nombre d’impôts aussi : le total n’est connu que là où quelqu’un les a comptés un par un ; ailleurs, « au moins » signale une liste officielle qui réunit plusieurs taxes en une ligne. Les compteurs sont des estimations : le dernier montant connu, prolongé au rythme de la dernière année.</p>
