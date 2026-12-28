@@ -15,7 +15,6 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `devises.js` | The currency menu and its exchange rates, shared by all pages. Without it, pages still work in their own currency. |
 | `pdf.js` | Makes the PDF files in the visitor’s browser, when a PDF button is used. |
 | `/partager.js` | The row « Partager » of the main page. The file is not here: it is `V2/web/public/partager.js`, shared by the whole site. |
-| `barre.js` | The top bar of libertarien.net, shown on every page. Written by hand after `Header` in `V2/web/src/components/Layout.jsx`: change the links in both. TaxerVoler has a copy of this file (`site/barre.js`): keep them identical. |
 | `polices/` | The fonts embedded in the PDF files, Inter and Source Serif 4, cut down to the characters needed, and those of the top bar, IBM Plex Sans and Bricolage Grotesque (SIL Open Font License, see `polices/LICENCE.txt`). |
 | `drapeaux/` | One flag per page, in its real proportions, from [country-flags](https://github.com/hampusborgos/country-flags) and Wikimedia Commons (public domain). |
 | `tools/rates.mjs` | Downloads the exchange rates into `devises.js`. |
@@ -203,7 +202,7 @@ The switch is a plain link between the two copies of the same page. All links st
 - `tools/en/names.mjs`: countries, places, currencies, parties and people. `tools/en/scripts.mjs`: replacements in `devises.js` and `pdf.js`; the command stops if one is no longer found.
 - Figures are never translated by hand: they come from the French page, with English separators and the currency sign first.
 - The picture for social networks: `node tools/preview.mjs en`, then the command above.
-- The top bar of the site (`barre.js`) is shared with libertarien.net and stays in French.
+- The top bar, on every page, is the one of libertarien.net: `/barre`, from the MDL project (`web/barre.js`, links in `web/menu.json`). Nothing to change here when the menu changes. It stays in French. Opened from the disk, the pages have no bar.
 
 ## Publishing
 
