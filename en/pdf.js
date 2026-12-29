@@ -471,8 +471,8 @@
         }
         y += 4;
       }
-      footers(doc, `Naufrages: ${name}. Page and counters of ${when.full}.`, link);
-      return { name: `naufrages-${name.normalize("NFD").replace(/[^A-Za-z]+/g, "-").replace(/^-|-$/g, "").toLowerCase()}-${when.file}.pdf`, data: await doc.bytes(`Naufrages: ${name}, 1974–2025`, `Counters read on ${when.full}`, new Date(t)) };
+      footers(doc, `Shipwrecks: ${name}. Page and counters of ${when.full}.`, link);
+      return { name: `shipwrecks-${name.normalize("NFD").replace(/[^A-Za-z]+/g, "-").replace(/^-|-$/g, "").toLowerCase()}-${when.file}.pdf`, data: await doc.bytes(`Shipwrecks: ${name}, 1974–2025`, `Counters read on ${when.full}`, new Date(t)) };
     } finally { f.remove(); }
   }
 
@@ -523,7 +523,7 @@
   async function local(t) {
     const doc = new Doc(await loadFonts()), when = moment(t), title = document.querySelector('header .s').textContent, cols = [R - 160, R - 80, R];
     top(doc, SITE);
-    doc.text(L, 76, 'Naufrages', 's', 30);
+    doc.text(L, 76, 'Shipwrecks', 's', 30);
     doc.text(L, 96, title, 's', 14, RED);
     doc.y = doc.put(doc.wrap([{ s: `Page of ${when.full}. `, f: 'b', color: INK }, { s: place() === 'villes' ? '' : 'Debt, spending and taxes are in % of GDP. ' }, { s: 'Latest known figure of each page; its year is in the PDF of the page. The curves show, adjusted for inflation, debt in blue, public spending in pink, taxes in yellow and GDP in grey. Below, the political colour since 1974: red for left, yellow for centre, blue for right, grey for non-party or not found.' }], WIDE, 8.5), L, 116, 8.5, 12) + 14;
     const head = (name) => {
@@ -548,8 +548,8 @@
       }
       doc.y += 14;
     }
-    footers(doc, `Naufrages. Page of ${when.full}.`, SITE);
-    return { name: `naufrages-0-${place()}-${when.file}.pdf`, data: await doc.bytes(`Naufrages: ${title}`, `Page of ${when.full}`, new Date(t)) };
+    footers(doc, `Shipwrecks. Page of ${when.full}.`, SITE);
+    return { name: `shipwrecks-0-${place()}-${when.file}.pdf`, data: await doc.bytes(`Shipwrecks: ${title}`, `Page of ${when.full}`, new Date(t)) };
   }
   const place = () => location.pathname.split('/').filter((s) => s && s !== 'index.html').pop().toLowerCase();
 
@@ -564,7 +564,7 @@
       return { e, name: e.querySelector('h2 span').textContent.replace(/\u00ad/g, ''), crown: !!e.querySelector('h2 .cr'), href: e.querySelector('h2 a').href, since: e.querySelector('.y').textContent, debt: debt ? debt.textContent : 'no counter', none: !debt, tint: tint(debt), ratio: q[2].textContent, old: q[1].textContent.match(/\(\d+\)/)?.[0], inflation: i[2].textContent, year: i[1].textContent.match(/\(\d+\)/)?.[0] };
     });
     top(doc, SITE);
-    doc.text(L, 76, 'Naufrages', 's', 30);
+    doc.text(L, 76, 'Shipwrecks', 's', 30);
     doc.text(L, 96, document.querySelector('header .s').textContent, 's', 14, RED);
     doc.y = doc.put(doc.wrap([{ s: `Counters read on ${when.full}. ` , f: 'b', color: INK }, { s: `These are estimates: the latest known amount, extended at the pace of the last year.${` ${document.getElementById('so').textContent}`.trimEnd()} The curves show, adjusted for inflation, debt (or, failing that, taxes), public spending in pink and GDP in grey. Below, the colour of the government since 1974: red for left, yellow for centre, blue for right, grey for non-party. The crown marks countries that are not democracies according to the V-Dem institute.` }], WIDE, 8.5), L, 116, 8.5, 12) + 10;
     // The year of most countries goes into the heading; the others show theirs.
@@ -595,8 +595,8 @@
       doc.y += row;
     }
     for (const table of TABLES) more(doc, tiles, { K, show, val, year, sorted }, table);
-    footers(doc, `Naufrages. Counters of ${when.full}.`, SITE);
-    return { name: `naufrages-0-all-countries-${when.file}.pdf`, data: await doc.bytes('Naufrages: all countries', `Counters read on ${when.full}`, new Date(t)) };
+    footers(doc, `Shipwrecks. Counters of ${when.full}.`, SITE);
+    return { name: `shipwrecks-0-all-countries-${when.file}.pdf`, data: await doc.bytes('Shipwrecks: all countries', `Counters read on ${when.full}`, new Date(t)) };
   }
 
   // ---- ZIP without compression: the PDF files are already compressed.
@@ -652,7 +652,7 @@
         }));
         files.unshift(first);
         if (only) return files;
-        save(zip(files, t), `naufrages-${window.TRI ? '' : `${place()}-`}${moment(t).file}.zip`);
+        save(zip(files, t), `shipwrecks-${window.TRI ? '' : `${place()}-`}${moment(t).file}.zip`);
       }
       button.textContent = label;
     } catch (e) {

@@ -130,7 +130,7 @@ const rules = [
   [/^([\d\s\u00a0\u202f,]+?)[\s\u00a0]((?:milliards?|millions?) \D+)$/, (m) => plenty(m[1], m[2])],
   [/^Fin (\d{4})\.$/, (m) => `End of ${m[1]}.`],
   [/^(.+?) (\d{4}[–-]\d{4}) en parallèle$/, (m) => `${up(bare(place(m[1])))} ${m[2]} in parallel`],
-  [/^NAUFRAGES : ([^:]+?)(, \d{4}[–-]\d{4})?$/, (m) => (known.has(m[1]) || PLACE[m[1]] || m[1] === self || m[1] === bare(self) || local() ? `NAUFRAGES: ${bare(place(m[1]))}${m[2] ?? ''}` : null)],
+  [/^NAUFRAGES : ([^:]+?)(, \d{4}[–-]\d{4})?$/, (m) => (known.has(m[1]) || PLACE[m[1]] || m[1] === self || m[1] === bare(self) || local() ? `SHIPWRECKS: ${bare(place(m[1]))}${m[2] ?? ''}` : null)],
   [/^(en % )?du PIB (?:de la |de l’|du |des |de |d’)(.+?)(?:, (exercice )?([\d–-]+))?$/, (m) => (known.has(m[2]) || PLACE[m[2]] || LOCAL.length && local() ? `${m[1] ? 'as a % ' : ''}of ${poss(place(m[2]))} GDP${m[4] ? `, ${m[3] ? 'fiscal year ' : ''}${m[4]}` : ''}` : null)],
   [/^Lois et règlements (?:de la |de l’|du |des |de |d’)(.+)$/, (m) => `Laws and regulations of ${place(m[1])}`],
   [/^en (.+) de (\d{4})$/, (m) => { const c = currency(m[1]); return c && `in ${m[2]} ${c}`; }],
@@ -305,7 +305,7 @@ const tidy = (fr, dir) => {
   h = h.replace(/>(G\+D|G|D)<\/button>/g, (m, l) => `>${{ G: 'L', D: 'R', 'G+D': 'L+R' }[l]}</button>`);
   h = h.replace(/<a ([^>]*)href="https:\/\/(?:www\.)?libertarien\.net\/Naufrages\//g, `<a $1href="${SITE}en/`);
   h = h.replace(/(<link rel="canonical" href="|<meta property="og:url" content=")https:\/\/www\.libertarien\.net\/Naufrages\//g, `$1${SITE}en/`);
-  h = h.replace(/(<meta property="og:image" content=")[^"]*/, (m, a) => `${a}${SITE}en/apercu.png?v=${PREVIEW}`).replace(/(<meta property="og:image:alt" content=")[^"]*/, '$1Top of the NAUFRAGES page: the title, the introduction and the maps of the world and Europe.');
+  h = h.replace(/(<meta property="og:image" content=")[^"]*/, (m, a) => `${a}${SITE}en/apercu.png?v=${PREVIEW}`).replace(/(<meta property="og:image:alt" content=")[^"]*/, '$1Top of the SHIPWRECKS page: the title, the introduction and the maps of the world and Europe.');
   h = h.replace(/<\/title>/, '</title>\n<meta property="og:locale" content="en_GB">');
   return h;
 };

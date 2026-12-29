@@ -196,13 +196,15 @@ A tax counts as one, whatever its size, in each year in which it brings in money
 node tools/en/build.mjs            # add --check to write nothing
 ```
 
+The English name of the site is SHIPWRECKS; the addresses keep `Naufrages`.
+
 The switch is a plain link between the two copies of the same page. All links stay in the language being read, so the choice made on the main page follows the reader.
 
 - `tools/en/phrases.txt`: pairs of sentences, French then English. `#` stands for a number and `<a*>` for a link. If the command lists an untranslated sentence, add its pair there.
 - `tools/en/names.mjs`: countries, places, currencies, parties and people. `tools/en/scripts.mjs`: replacements in `devises.js` and `pdf.js`; the command stops if one is no longer found.
 - Figures are never translated by hand: they come from the French page, with English separators and the currency sign first.
 - The picture for social networks: `node tools/preview.mjs en`, then the command above.
-- The top bar, on every page, is the one of libertarien.net: `/barre`, from the MDL project (`web/barre.js`, links in `web/menu.json`). Nothing to change here when the menu changes. It stays in French. Opened from the disk, the pages have no bar.
+- The top bar, on every page, is the one of libertarien.net: `/barre`, from the MDL project (`web/barre.js`, links in `web/menu.json`). Nothing to change here when the menu changes. Its Fr/En switch replaces the one of the pages, which it hides. Opened from the disk, the pages have no bar.
 
 ## Publishing
 

@@ -5250,7 +5250,7 @@ nakfa
 nakfa
 
 <a*>Naufrages</a><a*>Libertarien.net</a>
-<a*>Naufrages</a><a*>Libertarien.net</a>
+<a*>Shipwrecks</a><a*>Libertarien.net</a>
 
 nés à l’étranger
 foreign-born
@@ -7416,22 +7416,22 @@ zloty
 zloty
 
 haut de la page NAUFRAGES : le titre, l’introduction et les cartes du monde et de l’Europe
-Top of the NAUFRAGES page: the title, the introduction and the maps of the world and Europe
+Top of the SHIPWRECKS page: the title, the introduction and the maps of the world and Europe
 
 dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, couleur politique, armée, police, aide internationale et liberté économique de cent quatre-vingt-dix-sept pays et du PP, année par année, de # à #
 Public debt, taxes, government spending, public employees, product rules, inflation, unemployment, immigration, crime, leaders’ pay, political colour, military, police, international aid and economic freedom of one hundred and ninety-seven countries and PP, year by year, from # to #
 
 NAUFRAGES : cent quatre-vingt-dix-sept pays et le PP, #–#
-NAUFRAGES: one hundred and ninety-seven countries and PP, #–#
+SHIPWRECKS: one hundred and ninety-seven countries and PP, #–#
 
 NAUFRAGES : la magie de la démocratie
-NAUFRAGES: the magic of democracy
+SHIPWRECKS: the magic of democracy
 
 la magie de la démocratie
 The magic of democracy
 
 NAUFRAGES
-NAUFRAGES
+SHIPWRECKS
 
 choisir la page
 Choose the page
@@ -7827,13 +7827,13 @@ le PP, la PP, l’PP et la PP ne déclarent pas la leur à l’OCDE
 PP, PP, PP and PP do not report theirs to the OECD
 
 NAUFRAGES : États, provinces et territoires d’Amérique du Nord
-NAUFRAGES: states, provinces and territories of North America
+SHIPWRECKS: states, provinces and territories of North America
 
 les États des PP et du PP, les provinces et territoires du PP : dette, impôts, dépenses, taxes locales, agents publics, obligations écrites dans les lois et règlements, criminalité et salaire des élus
 The states of PP and PP, the provinces and territories of PP: debt, taxes, spending, local taxes, public employees, obligations written in laws and regulations, crime and pay of elected officials
 
 NAUFRAGES : Amérique du Nord
-NAUFRAGES: North America
+SHIPWRECKS: North America
 
 amérique du Nord
 North America
@@ -7926,13 +7926,13 @@ homicides, nombre
 Homicides, number
 
 NAUFRAGES : grandes villes et capitales
-NAUFRAGES: large cities and capitals
+SHIPWRECKS: large cities and capitals
 
 trente-quatre grandes villes et capitales, regroupées par pays : dette municipale, impôts et taxes de la ville, dépenses, criminalité et salaire du maire, année par année
 Thirty-four large cities and capitals, grouped by country: municipal debt, city taxes, spending, crime and the mayor’s salary, year by year
 
 NAUFRAGES : Villes
-NAUFRAGES: Cities
+SHIPWRECKS: Cities
 
 villes
 Cities
@@ -9063,7 +9063,7 @@ dette publique, impôts, dépenses de l’État, agents publics, normes, inflati
 Public debt, taxes, government spending, public employees, product rules, inflation, unemployment, immigration, crime, leaders’ pay, political colour, military, police, international aid and economic freedom of one hundred and ninety-seven countries, year by year, from # to #
 
 NAUFRAGES : cent quatre-vingt-dix-sept pays, #–#
-NAUFRAGES: one hundred and ninety-seven countries, #–#
+SHIPWRECKS: one hundred and ninety-seven countries, #–#
 
 cent quatre-vingt-dix-sept pays, de # à # : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale
 One hundred and ninety-seven countries, from # to #: public debt, taxes, government spending, public employees, product rules, inflation, unemployment, immigration, crime, leaders’ pay, military, police and international aid
