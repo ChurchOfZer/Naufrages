@@ -9703,3 +9703,72 @@ Full count: <a*>Presidential Committee on Tax Reforms</a>: official taxes of the
 
 La réforme en vigueur depuis # veut les ramener à moins de dix ; aucun nouveau décompte n’a été trouvé.
 The reform in force since # aims to cut them to fewer than ten; no new count was found.
+
+Fédéral : impôt sur le revenu, impôt des sociétés, retenue sur les non-résidents, impôt minimum mondial, TPS, droits de douane, droits d’accise sur la bière, sur le vin, sur les spiritueux, sur le tabac, sur le cannabis, sur le vapotage, taxe d’accise sur les carburants, sur les véhicules énergivores, sur les climatiseurs d’auto, sur les primes d’assurance, taxe de luxe, droit de sécurité aérienne, assurance-emploi.
+Federal: income tax, corporation tax, withholding tax on non-residents, global minimum tax, GST, customs duties, excise duties on beer, on wine, on spirits, on tobacco, on cannabis, on vaping, excise tax on fuel, on fuel-inefficient vehicles, on car air conditioners, on insurance premiums, luxury tax, air security charge, employment insurance.
+
+PP : impôt sur le revenu, impôt des sociétés, impôt minier, TVQ, taxe sur les carburants, impôt sur le tabac, taxe sur les boissons alcooliques, droit sur le cannabis, droit sur le vapotage, taxe sur l’hébergement, taxe sur les primes d’assurance, droit sur les pneus neufs, taxe sur les réseaux de gaz, d’électricité et de télécoms, taxe compensatoire des institutions financières, taxe scolaire, droits d’immatriculation, droit sur les véhicules de luxe, droit annuel sur les grosses cylindrées, droit d’acquisition sur les grosses cylindrées, droits du permis de conduire, contribution des automobilistes au transport en commun, quotes-parts des distributeurs d’énergie, droits d’émission de gaz à effet de serre, redevance sur l’eau, redevance sur l’élimination des déchets, redevance sur les sols contaminés, droits annuels des industries polluantes, régime de rentes, assurance parentale, Fonds des services de santé, accidents du travail, normes du travail, formation de la main-d’œuvre, assurance médicaments.
+PP: income tax, corporation tax, mining tax, QST, fuel tax, tobacco tax, tax on alcoholic drinks, cannabis duty, vaping duty, lodging tax, tax on insurance premiums, duty on new tyres, tax on gas, electricity and telecom networks, compensation tax on financial institutions, school tax, vehicle registration duties, duty on luxury vehicles, yearly duty on large engines, purchase duty on large engines, driving licence duties, motorists’ contribution to public transport, levies on energy distributors, greenhouse gas emission allowances, water levy, levy on waste disposal, levy on contaminated soil, yearly duties on polluting industries, Quebec Pension Plan, parental insurance, Health Services Fund, workplace accidents, labour standards, workforce training, drug insurance.
+
+Municipalités (aucune ne les perçoit toutes) : taxe foncière générale, taxe pour l’eau, taxe pour la voirie, taxe pour le transport régional, taxe pour les dettes des anciennes villes, taxe d’arrondissement pour les services, taxe d’arrondissement pour les investissements, taxes d’améliorations locales, taxe sur les terrains vagues, taxe sur les stationnements, taxe d’occupation du domaine public, droits de mutation, taxe pour le #-#-#, taxe sur l’immatriculation, taxe d’affaires, droits sur les carrières et sablières, redevances de développement, taxe sur le chauffage au mazout, redevance sur les produits à usage unique, redevance sur les terres agricoles non cultivées.
+Municipalities (none levies them all): general property tax, water tax, road tax, regional transport tax, tax for the debts of former cities, borough tax for services, borough tax for investments, local improvement taxes, tax on vacant land, tax on parking lots, tax on occupying public land, transfer duties, #-#-# tax, vehicle registration tax, business tax, duties on quarries and sand pits, development charges, tax on oil heating, levy on single-use products, levy on unfarmed agricultural land.
+
+en #, cotisations sociales comprises : les # perçus au PP et # qui n’existent que dans d’autres provinces.
+in #, social contributions included: the # levied in PP and # found only in other provinces.
+
+En comptant à part ceux de chaque province et territoire : au moins #
+Counting those of each province and territory separately: at least #
+
+Décompte : les prélèvements du PP sont nommés un par un sur <a*>sa page</a>.
+Count: the levies of PP are named one by one on <a*>its page</a>.
+
+S’y ajoutent le régime de pensions du PP, les droits d’homologation des successions, la taxe sur le capital et le prélèvement sur les paris mutuels.
+Added to these are the PP Pension Plan, probate fees, the capital tax and the levy on pari-mutuel betting.
+
+Autres provinces : <a*>Statistique PP, tableau #-#-#</a>, où une ligne peut réunir plusieurs petites taxes.
+Other provinces: <a*>Statistics PP, table #-#-#</a>, where one line may group several small taxes.
+
+en # : # fédéraux, # du PP et # des municipalités, cotisations sociales comprises
+in #: # federal, # from PP and # municipal, social contributions included
+
+Liste vérifiée une taxe à la fois.
+List checked one tax at a time.
+
+Ne sont pas comptés : les permis, les tarifs, les écofrais, les amendes et les taxes abolies, comme celle sur les services numériques.
+Not counted: permits, fees for services, eco-fees, fines and abolished taxes, such as the one on digital services.
+
+Sources : <a*>Université de Sherbrooke, inventaire #</a> ; <a*>ministère des Finances du PP, écofiscalité #</a> ; <a*>comptes publics #-#</a> ; <a*>Agence du revenu du PP</a> ; <a*>Ville de Montréal</a> ; <a*>Raymond Chabot Grant Thornton, cotisations #</a>.
+Sources: <a*>Université de Sherbrooke, # inventory</a>; <a*>Finance Ministry of PP, green taxes #</a>; <a*>public accounts #-#</a>; <a*>Revenue Agency of PP</a>; <a*>City of Montreal</a>; <a*>Raymond Chabot Grant Thornton, # contributions</a>.
+
+Courbe : <a*>Statistique PP, tableau #-#-#</a>, depuis #.
+Curve: <a*>Statistics PP, table #-#-#</a>, since #.
+
+Ces catégories montrent l’évolution, pas le total : elles réunissent plusieurs taxes en une ligne, sans les impôts fédéraux ni les cotisations sociales.
+These categories show the trend, not the total: they group several taxes on one line, without federal taxes or social contributions.
+
+en #, contre # en #, sans les impôts fédéraux et locaux
+in #, compared with # in #, without federal and local taxes
+
+en #, autant qu’en #, sans les impôts fédéraux et locaux
+in #, the same as in #, without federal and local taxes
+
+en #, contre # en #, sans les impôts fédéraux
+in #, compared with # in #, without federal taxes
+
+en #, autant qu’en #, sans les impôts fédéraux
+in #, the same as in #, without federal taxes
+
+# de la province et # des municipalités, en #, sans les impôts fédéraux et les cotisations sociales
+# provincial and # municipal, in #, without federal taxes and social contributions
+
+# du territoire et # des municipalités, en #, sans les impôts fédéraux et les cotisations sociales
+# territorial and # municipal, in #, without federal taxes and social contributions
+
+perçus par la Ville en #, sans ceux du PP ni du fédéral
+levied by the City in #, without those of PP and the federal government
+
+Décompte : <a*>Ville de Montréal, types de taxes</a>, et les droits de mutation.
+Count: <a*>City of Montreal, types of taxes</a>, and transfer duties.
+
+Son nombre d’impôts est donc plus élevé : il comprend les impôts fédéraux et les cotisations sociales, que les autres provinces et les États ne comptent pas.
+Its number of taxes is therefore higher: it includes federal taxes and social contributions, which the other provinces and the states do not count.

@@ -1,10 +1,12 @@
 // Textes, chiffre du haut et graphique « Nombre d'impôts et de taxes », pour les trois sortes de pages.
 import fs from 'node:fs';
 import { FULL as COUNTED } from './complets.mjs';
+import { QC, ELSEWHERE, NOTE as QCNOTE, MONTREAL } from './quebec.mjs';
 export const TAXES = JSON.parse(fs.readFileSync(new URL('../taxes.json', import.meta.url), 'utf8'));
-const CA = TAXES.countries.Canada.lv, [CAY, CAF, CAP, CAL, CAS] = CA;
-export const FULL = { ...COUNTED, Canada: { n: CAF + CAP + CAL, y: CAY, min: true, text: `en ${CAY} : ${CAF} fédéraux, ${CAP} des provinces et ${CAL} des municipalités, cotisations sociales comprises. En comptant à part ceux de chaque province et territoire : ${CAF + CAS + CAL}`,
-  note: `<a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610045001">Statistique Canada, tableau 36-10-0450</a>, et les deux régimes publics de retraite. Un type d’impôt perçu par plusieurs provinces compte une fois. Une ligne peut réunir plusieurs petites taxes.` } };
+// Canada : prélèvements du Québec et ceux qui n'existent qu'ailleurs ; puis tous, province par province (les 12 autres d'après Statistique Canada).
+const CAS = TAXES.countries.Canada.lv[4], CAN = QC.n + ELSEWHERE, CAT = QC.n + 2 + CAS;
+export const FULL = { ...COUNTED, Canada: { n: CAN, y: QC.y, min: true, text: `en ${QC.y}, cotisations sociales comprises : les ${QC.n} perçus au Québec et ${ELSEWHERE} qui n’existent que dans d’autres provinces. En comptant à part ceux de chaque province et territoire : au moins ${CAT}`,
+  note: `les prélèvements du Québec sont nommés un par un sur <a href="../Quebec/">sa page</a>. S’y ajoutent le régime de pensions du Canada, les droits d’homologation des successions, la taxe sur le capital et le prélèvement sur les paris mutuels. Autres provinces : <a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610045001">Statistique Canada, tableau 36-10-0450</a>, où une ligne peut réunir plusieurs petites taxes.` }, Quebec: QC };
 export const TITLE = 'Nombre d’impôts et de taxes';
 const NB = '\u00A0', LINK = (u, t) => `<a href="${u}">${t}</a>`, last = (o) => { const y = Object.keys(o).at(-1); return [o[y], y]; }, first = (o) => Object.keys(o)[0];
 const REV = LINK('https://www.oecd.org/en/data/datasets/global-revenue-statistics-database.html', 'OCDE, statistiques des recettes publiques');
@@ -32,9 +34,9 @@ export function country(dir) {
   const t = TAXES.countries[dir];
   if (!t) return { card: null, chart: null, note: `<b>${TITLE} : pas de chiffre.</b> Aucune liste publique des impôts de ce pays n’a été trouvée.` };
   if (dir === 'Quebec') return {
-    card: ['Impôts et taxes différents', `${last(t.qc)[0] + last(t.qcl)[0]}`, `${last(t.qc)[0]} du Québec et ${last(t.qcl)[0]} des municipalités, en ${last(t.qc)[1]}, sans les impôts fédéraux`],
-    chart: { d: `Types d’impôts et de taxes perçus par le Québec et par ses municipalités. ${RULE} Les impôts fédéraux et les droits de douane, perçus par Ottawa, s’y ajoutent : voir la page Canada.`, s: [['Québec', t.qc, 1], ['Municipalités', t.qcl, 2]] },
-    note: `<b>${TITLE}.</b> ${LINK('https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610045001', 'Statistique Canada, tableau 36-10-0450')}, depuis 2007. Ce sont des catégories : une ligne peut réunir plusieurs petites taxes. ${NOT}` };
+    card: ['Impôts et taxes différents', `au moins ${QC.n}`, `en ${QC.y} : ${QC.fed} fédéraux, ${QC.prov} du Québec et ${QC.local} des municipalités, cotisations sociales comprises`],
+    chart: { d: `Types d’impôts et de taxes perçus par le Québec et par ses municipalités. ${RULE} Ces catégories montrent l’évolution, pas le total : elles réunissent plusieurs taxes en une ligne, sans les impôts fédéraux ni les cotisations sociales. Le décompte le plus complet est d’au moins ${QC.n}.`, s: [['Québec', t.qc, 1], ['Municipalités', t.qcl, 2]] },
+    note: `<b>${TITLE}.</b> ${QCNOTE} Courbe : ${LINK('https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610045001', 'Statistique Canada, tableau 36-10-0450')}, depuis 2007.` };
   if (t.tw) return { card: ['Impôts et taxes différents', `${t.tw[2024]}`, 'en 2024, douanes comprises'], chart: null,
     note: `<b>${TITLE} : pas de graphique.</b> Liste du ${LINK('https://data.gov.tw/en/datasets/6741', 'ministère des Finances de Taïwan')}, taxe de santé sur le tabac comprise, taxes abolies exclues. Les chiffres année par année n’étaient pas accessibles.` };
   const main = longest(t), full = FULL[dir], types = !!t.imf, customs = t.customs ? ', douanes comprises' : '';
@@ -48,13 +50,13 @@ export function country(dir) {
 /** États, provinces : même forme. */
 export function region(dir, K, de) {
   const t = TAXES.regions[dir]; if (!t) return null; const [n, y] = last(t.n);
-  if (K === 'US') return { card: ['Types d’impôts et de taxes', `${n}`, evolve(t.n)],
+  if (K === 'US') return { card: ['Types d’impôts et de taxes', `au moins ${n}`, `${evolve(t.n)}, sans les impôts fédéraux${dir === 'District-de-Columbia' ? '' : ' et locaux'}`],
     chart: { d: `Types d’impôts que perçoit ${dir === 'District-de-Columbia' ? 'la ville' : 'l’État'}, sur les ${dir === 'District-de-Columbia' ? 25 : 26} que suit le recensement : revenu, ventes, essence, tabac, alcool, permis… ${RULE} Les droits de douane sont fédéraux : voir la page États-Unis.`, s: [['Types d’impôts et de taxes', t.n, 1]] },
     note: `<b>${TITLE}.</b> ${dir === 'District-de-Columbia' ? `${LINK('https://www.census.gov/programs-surveys/gov-finances.html', 'Bureau du recensement')}, depuis 2007 : avant, la liste était moins détaillée.` : `${LINK('https://www.census.gov/programs-surveys/stc.html', 'Bureau du recensement, impôts des États')}.`} Un type peut réunir plusieurs taxes : le vrai nombre est plus élevé.` };
-  if (K === 'CA') return { card: ['Types d’impôts et de taxes', `${n + last(t.l)[0]}`, `${n} ${/Yukon|Nunavut|Territoires/.test(dir) ? 'du territoire' : 'de la province'} et ${last(t.l)[0]} des municipalités, en ${y}`],
+  if (K === 'CA') return { card: ['Types d’impôts et de taxes', `au moins ${n + last(t.l)[0]}`, `${n} ${/Yukon|Nunavut|Territoires/.test(dir) ? 'du territoire' : 'de la province'} et ${last(t.l)[0]} des municipalités, en ${y}, sans les impôts fédéraux et les cotisations sociales`],
     chart: { d: `Types d’impôts et de taxes perçus sur place : revenu, ventes, essence, tabac, foncier, permis… ${RULE} Les impôts fédéraux et les droits de douane s’y ajoutent : voir la page Canada.`, s: [[/Yukon|Nunavut|Territoires/.test(dir) ? 'Territoire' : 'Province', t.n, 1], ['Municipalités', t.l, 2]] },
     note: `<b>${TITLE}.</b> ${LINK('https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610045001', 'Statistique Canada, tableau 36-10-0450')}, depuis 2007. Un type peut réunir plusieurs taxes : le vrai nombre est plus élevé. Les cotisations sociales ne sont pas comptées.` };
-  return { card: ['Impôts différents', `${n}`, `${evolve(t.n)}`],
+  return { card: ['Impôts différents', `au moins ${n}`, `${evolve(t.n)}, sans les impôts fédéraux${dir === 'Mexico-(ville)' ? '' : ' et locaux'}`],
     chart: { d: `Impôts que perçoit ${dir === 'Mexico-(ville)' ? 'la ville' : 'l’État'} : salaires, hôtels, loteries, véhicules… ${RULE} Les droits de douane, la TVA et l’impôt sur le revenu sont fédéraux : voir la page Mexique.`, s: [['Impôts', t.n, 1]] },
     note: `<b>${TITLE}.</b> ${LINK('https://www.inegi.org.mx/programas/finanzas/', 'INEGI')}, chapitre « impôts » des finances publiques, 1989 à 2023. Les droits, redevances et amendes ne sont pas comptés. Les petits impôts sont parfois réunis sous « autres ».` };
 }
@@ -72,5 +74,6 @@ export function city(dir) {
   const t = TAXES.cities[dir];
   if (!t) return { card: null, chart: null, note: `<b>${TITLE} : pas de chiffre.</b> Aucune liste publique des impôts de cette ville n’a été trouvée.` };
   const [title, d, source] = CITY[t.s];
-  return { card: [title, `${last(t.n)[0]}`, evolve(t.n)], chart: several(t.n) ? { d: `${d} ${RULE}`, s: [[title, t.n, 1]] } : null, note: `<b>${TITLE}.</b> ${source}` };
+  if (dir === 'Montreal') return { card: ['Impôts et taxes différents', `au moins ${MONTREAL.n}`, MONTREAL.text], chart: { d: `${d} ${RULE}`, s: [[title, t.n, 1]] }, note: `<b>${TITLE}.</b> Décompte : ${MONTREAL.note} Courbe : ${source}` };
+  return { card: [title, `au moins ${last(t.n)[0]}`, evolve(t.n)], chart: several(t.n) ? { d: `${d} ${RULE}`, s: [[title, t.n, 1]] } : null, note: `<b>${TITLE}.</b> ${source}` };
 }
