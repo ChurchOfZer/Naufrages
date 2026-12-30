@@ -6,6 +6,7 @@
 // Everything is read from the country pages: headline, comparison chart (export/site-svg/comparaison.svg) and CSV.
 // tools/map.json holds the outlines of the two maps, drawn from Natural Earth (public domain).
 import { tile as taxTile } from './taxes/texte.mjs';
+import { dutyTile } from './taxes/obligations.mjs';
 import crypto from 'node:crypto';
 import { SEARCH_CSS, SEARCH_SCRIPT, SEARCH_STATUS, searchField } from './recherche.mjs';
 import fs from 'node:fs';
@@ -186,7 +187,7 @@ const keys = (c) => CRITERIA.filter((k) => k.values[c.dir] != null).map((k) => `
 /** Figures shown whatever the order; the page adds the one the tiles are sorted by. */
 const ALWAYS = ['q', 's', 'i', 'c', 'j'];
 // Number of taxes: shown, but not sorted by, as countries do not count them in the same way.
-const taxCount = (c) => { const [name, v] = taxTile(c.dir); return `<li><i></i><span>${name}</span><b>${v}</b></li>`; };
+const taxCount = (c) => { return [taxTile(c.dir), dutyTile(c.dir)].filter(Boolean).map(([name, v]) => `<li><i></i><span>${name}</span><b>${v}</b></li>`).join(''); };
 const facts = (c) => ALWAYS.map((k) => by[k]).map((k, n) => {
   const old = k.values[c.dir] == null && (k.key === 'q' ? c.ratio?.at(-1) : k.key === 's' ? latest(c.more.spending)?.toReversed() : null), v = old ? old[1] : k.values[c.dir], year = old ? old[0] : k.years[c.dir];
   return `<li${n ? '' : ' class="q"'} data-f="${k.key}"><i></i><span>${k.name}${v != null && year !== k.usual ? ` (${year})` : ''}${k.key === 'i' && c.dir === 'Monaco' ? ' (France)' : ''}</span><b>${v != null ? show(v, k.unit) : c.dir === 'Monaco' && k.key === 'q' ? 'pas de dette' : k.key === 'q' ? 'non publiée' : k.key === 's' ? 'non publiées' : 'non publié'}</b></li>`;

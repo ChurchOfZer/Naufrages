@@ -2,7 +2,7 @@
 //   node tools/local/gen.mjs
 import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';
 import{US,CAN,MEX}from'./names.mjs';import{GOV,CA as PCA,MX as PMX}from'./polloc.mjs';
-import{POLITICS,timeline,chartStrip,SCRIPT as PS,when}from'../politics.mjs';import{topBar,pdfButton,CSS as CCSS}from'../currency.mjs';import{write}from'../ecrire.mjs';import{debtClock,serviceClock}from'./compteur.mjs';import{TITLE,city as cityTaxes,region}from'../taxes/texte.mjs';
+import{POLITICS,timeline,chartStrip,SCRIPT as PS,when}from'../politics.mjs';import{topBar,pdfButton,CSS as CCSS}from'../currency.mjs';import{write}from'../ecrire.mjs';import{debtClock,serviceClock}from'./compteur.mjs';import{TITLE,city as cityTaxes,region}from'../taxes/texte.mjs';import{regionDuties}from'../taxes/obligations.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.join(HERE,'../..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const O=JSON.parse(rd('tools/local/regions.json')),TPL=rd('tools/local/gabarit.html').replace(/\r/g,''),STYLE=rd('Etats-Unis/index.html').match(/<style>([\s\S]*?)<\/style>/)[1];
 export const nf0=(v,d)=>nf(v,d);
@@ -58,6 +58,7 @@ export function page(u){
 export function emit(u,{o={},P,I,N,cards,df,gdp,cur,sym,K,de,city}){
  // Nombre d’impôts : chiffre du haut, courbe après celle des impôts, note
  const lv=city?cityTaxes(u.dir):region(u.dir,K,de);if(lv){if(lv.card)cards.push(lv.card);if(lv.chart)P.splice(P.findLastIndex(p=>/^(impots|locaux|recettes)$/.test(p.id))+1,0,{id:'taxes',t:TITLE,u:'nombre',m:'line',s:lv.chart.s.map(([t,v,c])=>[t,Y.map(y=>v[y]??null),c]),d:lv.chart.d});N.splice(1,0,lv.note)}
+ const du=city?null:regionDuties(u.dir,K);if(du){cards.push(...du.cards);N.splice(2,0,du.note)}
  for(const p of P)for(const s of p.s)if(!has(s[1]))s.drop=1;for(const p of P)p.s=p.s.filter(s=>!s.drop).map(s=>s.slice(0,3));
  // Base : première année où toutes les courbes du graphique principal existent
  if(!city)I.push([`PIB`,gdp,0]);const cand=Y.findIndex((y,i)=>df[i]!=null&&I.every(q=>q[1][i]>0)),b=cand;

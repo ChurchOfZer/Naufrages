@@ -15,6 +15,7 @@ import { chartStrip } from './politics.mjs';
 import { COMPARED, POLICE, WORLD, killedRate } from './police.mjs';
 import { MEMBER, rules } from './rules.mjs';
 import { TITLE as TAXES, country as taxList } from './taxes/texte.mjs';
+import { duties } from './taxes/obligations.mjs';
 import { HELPERS as PAY, SOCIETY, TITLES as SOCIAL, charts as social, notes as socialNotes } from './social.mjs';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(TOOLS, '..');
@@ -182,6 +183,7 @@ function notes(dir, { out, v }) {
   li.push(v.partial ? `<b>Jour de libération fiscale.</b> Tous les impôts sont comptés : ${taxes}. ${example}. Sur les autres pages, ce sont toutes les dépenses publiques, déficit compris. Ici, les dépenses publiées sont inférieures aux prélèvements, sans doute faute de compter la sécurité sociale : elles donneraient une date trop précoce. ${mean} Source : ${from}.`
     : `<b>Jour de libération fiscale.</b> Toutes les dépenses publiques sont comptées, qu’elles soient payées par les impôts d’aujourd’hui ou, à travers le déficit, par ceux de demain. ${example}. Une part peut aussi être payée par ${v.oil >= 5 ? 'le pétrole et le gaz, ' : ''}des redevances, des dividendes ou l’aide étrangère. Source : celle du graphique des dépenses.${Object.values(v.freedom).some((x) => x >= 100) ? ` Quand les dépenses dépassent le PIB de l’année, la courbe s’arrête au 31${NB}décembre.` : ''} L’autre courbe ne compte que ${v.taxesFrom === 'receipts' ? 'les recettes publiques' : `les prélèvements : ${taxes}`}. Source : ${from}. ${mean}`);
   li.push(taxList(dir).note);
+  li.push(duties(dir).note);
   if (out.chomage) li.push(`<b>Chômage.</b> ${has(v.jobless) ? `Estimation de l’OIT, reprise par la ${BANK('SL.UEM.TOTL.ZS', '', 'Banque mondiale')}. ` : ''}${has(v.joblessOwn) ? `Chiffre national : ${OWN_SOURCE[v.joblessOwnFrom]}. ` : ''}Là où presque personne ne peut vivre sans travailler, un taux bas n’est pas un signe de prospérité.`);
   else li.push('<b>Chômage : pas de graphique.</b> Aucune série annuelle n’a été trouvée.');
   const how = [];

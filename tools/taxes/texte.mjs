@@ -1,12 +1,13 @@
 // Textes, chiffre du haut et graphique « Nombre d'impôts et de taxes », pour les trois sortes de pages.
 import fs from 'node:fs';
 import { FULL as COUNTED } from './complets.mjs';
-import { QC, ELSEWHERE, NOTE as QCNOTE, MONTREAL } from './quebec.mjs';
+import { QC, ELSEWHERE, OTHERS, NOTE as QCNOTE, MONTREAL } from './quebec.mjs';
+import { PROVINCES } from './provinces.mjs';
 export const TAXES = JSON.parse(fs.readFileSync(new URL('../taxes.json', import.meta.url), 'utf8'));
-// Canada : prélèvements du Québec et ceux qui n'existent qu'ailleurs ; puis tous, province par province (les 12 autres d'après Statistique Canada).
-const CAS = TAXES.countries.Canada.lv[4], CAN = QC.n + ELSEWHERE, CAT = QC.n + 2 + CAS;
+// Canada : prélèvements du Québec et ceux qui n'existent qu'ailleurs ; puis tous, province par province (l'Ontario, la Colombie-Britannique et l'Alberta d'après provinces.mjs, les 9 autres d'après Statistique Canada).
+const CAS = TAXES.countries.Canada.lv[4], CAN = QC.n + ELSEWHERE, CAT = QC.n + 2 + CAS + Object.entries(PROVINCES).reduce((s, [d, p]) => s + p.prov.length + p.local.length - ['n', 'l'].reduce((a, k) => a + Object.values(TAXES.regions[d][k]).at(-1), 0), 0);
 export const FULL = { ...COUNTED, Canada: { n: CAN, y: QC.y, min: true, text: `en ${QC.y}, cotisations sociales comprises : les ${QC.n} perçus au Québec et ${ELSEWHERE} qui n’existent que dans d’autres provinces. En comptant à part ceux de chaque province et territoire : au moins ${CAT}`,
-  note: `les prélèvements du Québec sont nommés un par un sur <a href="../Quebec/">sa page</a>. S’y ajoutent le régime de pensions du Canada, les droits d’homologation des successions, la taxe sur le capital et le prélèvement sur les paris mutuels. Autres provinces : <a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610045001">Statistique Canada, tableau 36-10-0450</a>, où une ligne peut réunir plusieurs petites taxes.` }, Quebec: QC };
+  note: `les prélèvements du Québec sont nommés un par un sur <a href="../Quebec/">sa page</a>. Ailleurs seulement : ${OTHERS.join(', ')}. Listes par province : <a href="../Amerique-du-Nord/Ontario/">Ontario</a>, <a href="../Amerique-du-Nord/Colombie-Britannique/">Colombie-Britannique</a>, <a href="../Amerique-du-Nord/Alberta/">Alberta</a>. Autres provinces : <a href="https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610045001">Statistique Canada, tableau 36-10-0450</a>, où une ligne peut réunir plusieurs petites taxes.` }, Quebec: QC };
 export const TITLE = 'Nombre d’impôts et de taxes';
 const NB = '\u00A0', LINK = (u, t) => `<a href="${u}">${t}</a>`, last = (o) => { const y = Object.keys(o).at(-1); return [o[y], y]; }, first = (o) => Object.keys(o)[0];
 const REV = LINK('https://www.oecd.org/en/data/datasets/global-revenue-statistics-database.html', 'OCDE, statistiques des recettes publiques');
@@ -53,6 +54,10 @@ export function region(dir, K, de) {
   if (K === 'US') return { card: ['Types d’impôts et de taxes', `au moins ${n}`, `${evolve(t.n)}, sans les impôts fédéraux${dir === 'District-de-Columbia' ? '' : ' et locaux'}`],
     chart: { d: `Types d’impôts que perçoit ${dir === 'District-de-Columbia' ? 'la ville' : 'l’État'}, sur les ${dir === 'District-de-Columbia' ? 25 : 26} que suit le recensement : revenu, ventes, essence, tabac, alcool, permis… ${RULE} Les droits de douane sont fédéraux : voir la page États-Unis.`, s: [['Types d’impôts et de taxes', t.n, 1]] },
     note: `<b>${TITLE}.</b> ${dir === 'District-de-Columbia' ? `${LINK('https://www.census.gov/programs-surveys/gov-finances.html', 'Bureau du recensement')}, depuis 2007 : avant, la liste était moins détaillée.` : `${LINK('https://www.census.gov/programs-surveys/stc.html', 'Bureau du recensement, impôts des États')}.`} Un type peut réunir plusieurs taxes : le vrai nombre est plus élevé.` };
+  const p = PROVINCES[dir];
+  if (p) return { card: ['Impôts et taxes différents', `au moins ${p.n}`, p.text],
+    chart: { d: `Types d’impôts et de taxes perçus par la province et par ses municipalités. ${RULE} Ces catégories montrent l’évolution, pas le total : elles réunissent plusieurs taxes en une ligne, sans les impôts fédéraux ni les cotisations sociales. Le décompte le plus complet est d’au moins ${p.n}.`, s: [['Province', t.n, 1], ['Municipalités', t.l, 2]] },
+    note: `<b>${TITLE}.</b> ${p.note}` };
   if (K === 'CA') return { card: ['Types d’impôts et de taxes', `au moins ${n + last(t.l)[0]}`, `${n} ${/Yukon|Nunavut|Territoires/.test(dir) ? 'du territoire' : 'de la province'} et ${last(t.l)[0]} des municipalités, en ${y}, sans les impôts fédéraux et les cotisations sociales`],
     chart: { d: `Types d’impôts et de taxes perçus sur place : revenu, ventes, essence, tabac, foncier, permis… ${RULE} Les impôts fédéraux et les droits de douane s’y ajoutent : voir la page Canada.`, s: [[/Yukon|Nunavut|Territoires/.test(dir) ? 'Territoire' : 'Province', t.n, 1], ['Municipalités', t.l, 2]] },
     note: `<b>${TITLE}.</b> ${LINK('https://www150.statcan.gc.ca/t1/tbl1/fr/tv.action?pid=3610045001', 'Statistique Canada, tableau 36-10-0450')}, depuis 2007. Un type peut réunir plusieurs taxes : le vrai nombre est plus élevé. Les cotisations sociales ne sont pas comptées.` };

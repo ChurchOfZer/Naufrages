@@ -9772,3 +9772,180 @@ Count: <a*>City of Montreal, types of taxes</a>, and transfer duties.
 
 Son nombre d’impôts est donc plus élevé : il comprend les impôts fédéraux et les cotisations sociales, que les autres provinces et les États ne comptent pas.
 Its number of taxes is therefore higher: it includes federal taxes and social contributions, which the other provinces and the states do not count.
+
+Fédéral : impôt sur le revenu, impôt des sociétés, retenue sur les non-résidents, impôt minimum mondial, TPS, droits de douane, droits d’accise sur la bière, sur le vin, sur les spiritueux, sur le tabac, sur le cannabis, sur le vapotage, taxe d’accise sur les carburants, sur les véhicules énergivores, sur les climatiseurs d’auto, sur les primes d’assurance, taxe de luxe, droit de sécurité aérienne, assurance-emploi, régime de pensions du PP.
+Federal: income tax, corporation tax, withholding tax on non-residents, global minimum tax, GST, customs duties, excise duties on beer, on wine, on spirits, on tobacco, on cannabis, on vaping, excise tax on fuel, on fuel-inefficient vehicles, on car air conditioners, on insurance premiums, luxury tax, air security charge, employment insurance, PP Pension Plan.
+
+Ailleurs seulement : régime de pensions du PP, homologation des successions, taxe sur le capital, paris mutuels, contribution-santé de l’Ontario, spéculation des non-résidents, revente rapide de logements, location de véhicules, exploitation forestière, terrains miniers, taxe foncière rurale, taxe scolaire additionnelle, police, spéculation et logements vacants, puits orphelins, régulateur de l’énergie, centres de données, voitures électriques, droits miniers privés, soins payés par les assureurs auto, logements vacants des villes, panneaux publicitaires, zones commerciales, matériel de forage, revitalisation, énergie propre, taxe spéciale des municipalités.
+Elsewhere only: PP Pension Plan, probate fees, capital tax, pari-mutuel betting, Ontario health premium, non-resident speculation, home flipping, vehicle rental, logging, mineral land, rural property tax, additional school tax, police, speculation and vacancy, orphan wells, energy regulator, data centres, electric vehicles, private mineral rights, health care paid by car insurers, city vacant home taxes, billboards, business areas, drilling equipment, revitalization, clean energy, special municipal tax.
+
+Province : impôt sur le revenu, contribution-santé, impôt des sociétés, part provinciale de la TVH, taxe de vente sur l’assurance, taxe de vente sur les véhicules d’occasion, taxe sur les primes d’assurance, impôt-santé des employeurs, taxe sur l’essence, taxe sur les autres carburants, taxe sur le tabac, taxe sur l’alcool, droit sur le cannabis, droit sur le vapotage, droits de cession immobilière, impôt sur la spéculation des non-résidents, impôt foncier scolaire, impôt foncier des territoires sans municipalité, impôt minier, impôt sur l’administration des successions, taxe sur les paris aux courses, droits d’immatriculation, droits du permis de conduire, accidents du travail, redevance sur l’eau, redevance sur l’eau embouteillée, droits d’émission de gaz à effet de serre.
+Province: income tax, health premium, corporation tax, provincial part of the HST, retail sales tax on insurance, retail sales tax on used vehicles, insurance premium tax, employer health tax, gasoline tax, tax on other fuels, tobacco tax, alcohol tax, cannabis duty, vaping duty, land transfer tax, non-resident speculation tax, education property tax, property tax in areas without a municipality, mining tax, estate administration tax, race tracks tax, vehicle registration duties, driving licence duties, workplace accidents, water charge, bottled water charge, greenhouse gas emission charges.
+
+Municipalités (aucune ne les perçoit toutes) : taxe foncière générale, taxe de séjour, taxe sur les logements vacants, droits de cession immobilière de Toronto, impôt de Toronto sur la spéculation des non-résidents, taxe sur les panneaux publicitaires, redevances d’aménagement, taxes d’améliorations locales, taxe des zones commerciales.
+Municipalities (none levies them all): general property tax, accommodation tax, vacant home tax, Toronto land transfer tax, Toronto non-resident speculation tax, billboard tax, development charges, local improvement taxes, business area levy.
+
+Province : impôt sur le revenu, impôt des sociétés, taxe sur la revente rapide de logements, impôt-santé des employeurs, droits de cession immobilière, droits de cession des acheteurs étrangers, taxe de vente, taxe sur la location de véhicules, taxe sur le tabac, taxe sur les carburants, droit sur le cannabis, taxe sur l’exploitation forestière, taxe sur les terrains miniers, impôt minier, taxe sur les primes d’assurance, taxe foncière rurale, taxe scolaire, taxe scolaire additionnelle, taxe pour la police, taxe sur la spéculation et les logements vacants, droits d’homologation des successions, droits d’immatriculation, droits du permis de conduire, accidents du travail, droits d’émission de gaz à effet de serre, taxe pour les puits orphelins, redevance du régulateur de l’énergie, redevance sur l’eau.
+Province: income tax, corporation tax, home flipping tax, employer health tax, property transfer tax, transfer tax on foreign buyers, sales tax, vehicle rental tax, tobacco tax, fuel tax, cannabis duty, logging tax, mineral land tax, mining tax, insurance premium tax, rural property tax, school tax, additional school tax, police tax, speculation and vacancy tax, probate fees, vehicle registration duties, driving licence duties, workplace accidents, greenhouse gas emission charges, orphan well tax, energy regulator levy, water charge.
+
+Municipalités (aucune ne les perçoit toutes) : taxe foncière générale, taxe à la parcelle, taxe de services locaux, taxe des hôpitaux régionaux, taxe pour l’évaluation foncière, taxe de l’Autorité financière municipale, taxe de séjour, taxe de Vancouver sur les logements vacants, taxe foncière des transports de Vancouver, taxe sur les stationnements, taxe sur l’essence de Vancouver, taxe sur l’essence de Victoria, redevances d’aménagement.
+Municipalities (none levies them all): general property tax, parcel tax, local service tax, regional hospital tax, property assessment tax, Municipal Finance Authority tax, accommodation tax, Vancouver empty homes tax, Vancouver transport property tax, parking tax, Vancouver gasoline tax, Victoria gasoline tax, development charges.
+
+Province : impôt sur le revenu, impôt des sociétés, redevance sur les centres de données, taxe sur les carburants, taxe sur le tabac, taxe sur le vapotage, droit sur le cannabis, taxe de séjour, taxe sur les primes d’assurance, impôt foncier scolaire, taxe sur les voitures électriques, taxe sur les droits miniers privés, taxe pour le #-#-#, remboursement des soins par les assureurs auto, droits d’immatriculation, droits du permis de conduire, accidents du travail, droits d’émission de gaz à effet de serre, redevance pour les puits orphelins.
+Province: income tax, corporation tax, data centre levy, fuel tax, tobacco tax, vaping tax, cannabis duty, tourism levy, insurance premium tax, education property tax, electric vehicle tax, tax on private mineral rights, #-#-# levy, health costs repaid by car insurers, vehicle registration duties, driving licence duties, workplace accidents, greenhouse gas emission charges, orphan well levy.
+
+Municipalités (aucune ne les perçoit toutes) : taxe foncière générale, taxe d’affaires, taxe des zones commerciales, redevance de revitalisation, taxe spéciale, taxe sur le matériel de forage, taxe pour l’énergie propre, taxe d’améliorations locales, redevance sur les granulats, redevances d’aménagement.
+Municipalities (none levies them all): general property tax, business tax, business area tax, revitalization levy, special tax, drilling equipment tax, clean energy tax, local improvement tax, gravel levy, development charges.
+
+Démarches obligatoires
+Mandatory procedures
+
+PP, Ontario, Colombie-Britannique et Alberta : le nombre d’impôts comprend les impôts fédéraux et les cotisations sociales.
+PP, Ontario, British Columbia and Alberta: the number of taxes includes federal taxes and social contributions.
+
+Il ne se compare pas à celui des autres provinces et des États, qui ne les comptent pas.
+It cannot be compared with that of the other provinces and the states, which leave them out.
+
+Permis et tarifs
+Permits and fees
+
+Permis, droits et tarifs
+Permits, duties and fees
+
+Formalités pour les entreprises
+Formalities for businesses
+
+plus de #
+over #
+
+en # : # pour créer une entreprise, # pour construire un entrepôt et # pour enregistrer un immeuble.
+in #: # to start a business, # to build a warehouse and # to register a property.
+
+S’y ajoutent # paiements d’impôts par an
+Plus # tax payments a year
+
+<b>Permis, tarifs et obligations.</b>
+<b>Permits, fees and obligations.</b>
+
+Démarches : <a*>Banque mondiale, Doing Business</a>, même entreprise type partout.
+Procedures: <a*>World Bank, Doing Business</a>, same model company everywhere.
+
+La Banque mondiale a arrêté cette série en #, après des erreurs trouvées pour la PP, l’PP, les PP et l’PP.
+The World Bank ended this series in #, after errors were found for PP, PP, the PP and PP.
+
+Aucun compte complet des permis et des tarifs n’a été trouvé.
+No full count of permits and fees was found.
+
+Aucun compte public n’a été trouvé pour ce pays.
+No public count was found for this country.
+
+dans les lois et règlements fédéraux, #
+in federal laws and regulations, #
+
+Compté par <a*>QuantGov</a>.
+Counted by <a*>QuantGov</a>.
+
+Les règles des États s’y ajoutent.
+State rules come on top.
+
+Permis et tarifs fédéraux
+Federal permits and fees
+
+fixés par une loi, un règlement ou un avis, en #-#
+set by a law, a regulation or a notice, in #-#
+
+Listes par province : <a*>Ontario</a>, <a*>Colombie-Britannique</a>, <a*>Alberta</a>.
+Lists by province: <a*>Ontario</a>, <a*>British Columbia</a>, <a*>Alberta</a>.
+
+Tarifs : <a*>Secrétariat du Conseil du Trésor</a>, # en tout, dont # prix de l’Office national du film, laissés de côté.
+Fees: <a*>Treasury Board Secretariat</a>, # in all, including # National Film Board prices, left out here.
+
+Compté par la <a*>Fédération canadienne de l’entreprise indépendante</a>.
+Counted by the <a*>Canadian Federation of Independent Business</a>.
+
+dans les règlements fédéraux, #
+in federal regulations, #
+
+Compté par <a*>le Mercatus Center</a>.
+Counted by <a*>the Mercatus Center</a>.
+
+Les lois fédérales et les règles des États s’y ajoutent.
+Federal laws and state rules come on top.
+
+Autorisations administratives
+Administrative authorisations
+
+selon le gouvernement, en #
+according to the government, in #
+
+Autorisations et # formulaires Cerfa : <a*>ministère de l’Économie</a>.
+Authorisations and # official “Cerfa” forms: <a*>Ministry of the Economy</a>.
+
+dans les lois nationales, #
+in national laws, #
+
+Compté par <a*>QuantGov</a>, sans les règlements ni les lois des États.
+Counted by <a*>QuantGov</a>, without regulations or state laws.
+
+nommés par le gouvernement pour #-#
+named by the government for #-#
+
+permis, enregistrements et rapports, en #-#
+permits, registrations and reports, in #-#
+
+Les permis et les tarifs sont comptés à part.
+Permits and fees are counted separately.
+
+Ne sont pas comptés : les écofrais, les amendes et les taxes abolies, comme celle sur les services numériques.
+Not counted: eco-fees, fines and abolished taxes, such as the one on digital services.
+
+Tarifs : <a*>ministère des Finances du PP</a> ; une ligne peut en réunir plusieurs, et ceux des villes n’y sont pas.
+Fees: <a*>Finance Ministry of PP</a>; one line may group several, and city fees are not included.
+
+Formalités : <a*>ministère de l’Économie</a>.
+Formalities: <a*>Ministry of the Economy</a>.
+
+S’y ajoutent des paiements exigés par la loi mais versés à d’autres organismes : écofrais, assurance auto, cotisations des ordres professionnels.
+The law also requires payments made to other bodies: eco-fees, car insurance, professional order dues.
+
+dans les lois, #
+in laws, #
+
+Compté par <a*>QuantGov</a>, sans les règlements.
+Counted by <a*>QuantGov</a>, without regulations.
+
+Aucun compte public n’a été trouvé pour cet État.
+No public count was found for this state.
+
+Aucun compte des permis et des tarifs n’a été trouvé pour cet État.
+No count of permits and fees was found for this state.
+
+en # : # fédéraux, # de la province et # des municipalités, cotisations sociales comprises
+in #: # federal, # provincial and # municipal, social contributions included
+
+en # : # fédéraux, # de l’Ontario et # des municipalités, cotisations sociales comprises
+in #: # federal, # from Ontario and # municipal, social contributions included
+
+Aucune liste publique de ses permis et tarifs n’a été trouvée.
+No published list of the province’s permits and fees was found.
+
+Types d’impôts et de taxes perçus par la province et par ses municipalités.
+Types of taxes levied by the province and its municipalities.
+
+Aucun compte public n’a été trouvé pour ce territoire.
+No public count was found for this territory.
+
+perçus par la province, en #-#
+levied by the province, in #-#
+
+Permis et tarifs : <a*>Bureau de la responsabilité financière de l’Ontario</a>, liste complète, sans ceux des villes.
+Permits and fees: <a*>Financial Accountability Office of Ontario</a>, full list, without city fees.
+
+Sources : <a*>gouvernement de l’Alberta</a> ; <a*>loi sur les municipalités</a> ; <a*>Orphan Well Association</a> ; <a*>Statistique PP, tableau #-#-#</a>, qui donne aussi la courbe, depuis #.
+Sources: <a*>Government of Alberta</a>; <a*>Municipal Government Act</a>; <a*>Orphan Well Association</a>; <a*>Statistics PP, table #-#-#</a>, which also gives the curve, since #.
+
+Sources : <a*>ministère des Finances de Colombie-Britannique, revue #</a> ; <a*>taxes locales</a> ; <a*>TransLink</a> ; <a*>Ville de Vancouver</a> ; <a*>Statistique PP, tableau #-#-#</a>, qui donne aussi la courbe, depuis #.
+Sources: <a*>British Columbia Ministry of Finance, # review</a>; <a*>local taxes</a>; <a*>TransLink</a>; <a*>City of Vancouver</a>; <a*>Statistics PP, table #-#-#</a>, which also gives the curve, since #.
+
+Sources : <a*>ministère des Finances de l’Ontario</a> ; <a*>Ville de Toronto</a> ; <a*>règlement sur l’eau</a> ; <a*>Statistique PP, tableau #-#-#</a>, qui donne aussi la courbe, depuis #.
+Sources: <a*>Ontario Ministry of Finance</a>; <a*>City of Toronto</a>; <a*>water regulation</a>; <a*>Statistics PP, table #-#-#</a>, which also gives the curve, since #.
