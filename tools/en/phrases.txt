@@ -9595,3 +9595,111 @@ The full count follows each tax in force; the other list groups several on one l
 
 Décompte complet
 Full count
+
+en #, contre # en #, douanes et cotisations sociales comprises
+in #, compared with # in #, customs duties and social contributions included
+
+en #, contre # en #, douanes et cotisations sociales comprises.
+in #, compared with # in #, customs duties and social contributions included.
+
+en #, autant qu’en #, douanes et cotisations sociales comprises
+in #, the same as in #, customs duties and social contributions included
+
+Les cotisations sociales sont comprises : un régime compte pour un.
+Social contributions are included: one scheme counts as one.
+
+Ne sont pas comptés : les amendes et les remboursements.
+Fines and refunds are not counted.
+
+Ces listes ne comptent pas les amendes et les remboursements, ni les cotisations sociales pour la liste européenne.
+These lists leave out fines and refunds; the European one also leaves out social contributions.
+
+Ces listes ne comptent pas les amendes et les remboursements.
+These lists leave out fines and refunds.
+
+Ces listes ne comptent pas les amendes et les remboursements, ni les cotisations sociales.
+These lists leave out fines, refunds and social contributions.
+
+Le décompte complet est d’environ #, en #.
+The full count is about #, in #.
+
+Le décompte complet est d’environ #.
+The full count is about #.
+
+Le décompte le plus complet est d’au moins #.
+The fullest count is at least #.
+
+Décompte : <a*>Tax Policy Associates</a>, à partir de la liste européenne ; les petites taxes peuvent y manquer.
+Count: <a*>Tax Policy Associates</a>, from the European list; small taxes may be missing.
+
+en # : # fédéraux, # des provinces et # des municipalités, cotisations sociales comprises.
+in #: # federal, # provincial and # municipal, social contributions included.
+
+En comptant à part ceux de chaque province et territoire : #
+Counting those of each province and territory separately: #
+
+En comptant à part ceux de chaque État : #
+Counting those of each state separately: #
+
+Décompte : <a*>Statistique PP, tableau #-#-#</a>, et les deux régimes publics de retraite.
+Count: <a*>Statistics PP, table #-#-#</a>, and the two public pension plans.
+
+Un type d’impôt perçu par plusieurs provinces compte une fois.
+A type of tax levied by several provinces counts once.
+
+Une ligne peut réunir plusieurs petites taxes.
+One line may group several small taxes.
+
+Listes officielles : <a*>Commission européenne, liste nationale des impôts</a>, édition #.
+Official lists: <a*>European Commission, National Tax List</a>, # edition.
+
+Avec les redevances administratives, la fédération des entreprises en recense #
+With administrative fees, the business federation lists #
+
+Le nombre de #, qui comprend des redevances administratives, vient de la <a*>Fédération des entreprises du PP</a>.
+The figure of #, which includes administrative fees, comes from the <a*>Business Federation of the PP</a>.
+
+en # : # impôts nationaux, # impôts locaux et # autres prélèvements prévus par la loi, sans les cotisations sociales
+in #: # national taxes, # local taxes and # other charges set by law, without social contributions
+
+Décompte complet : <a*># impôts nationaux et locaux</a>, et <a*># prélèvements (« budamgeum ») dans le rapport annuel du gouvernement</a> : tabac, électricité, environnement, billets d’avion…
+Full count: <a*># national and local taxes</a>, and <a*># charges (“budamgeum”) in the government’s yearly report</a>: tobacco, electricity, environment, plane tickets…
+
+Impôts de chaque État et de la capitale : <a*>Bureau du recensement</a>, additionnés d’une page d’État à l’autre.
+Taxes of each state and of the capital: <a*>Census Bureau</a>, added up from the state pages.
+
+Impôts de chaque État : <a*>INEGI</a>, additionnés d’une page d’État à l’autre.
+Taxes of each state: <a*>INEGI</a>, added up from the state pages.
+
+Une <a*>liste tirée du budget grec de #</a> a # lignes, mais certaines sont des acomptes du même impôt.
+A <a*>list taken from the # Greek budget</a> has # lines, but some are advance payments of the same tax.
+
+Le cabinet hongrois <a*>Jalsovszky</a>, qui réunit les impôts proches, en compte # en #.
+The Hungarian law firm <a*>Jalsovszky</a>, which groups similar taxes, counts # in #.
+
+Un <a*>inventaire italien</a> plus détaillé a # lignes en #, dont # taxes abolies et # à venir.
+A more detailed <a*>Italian inventory</a> has # lines in #, including # abolished taxes and # yet to come.
+
+en #, sans les cotisations sociales
+in #, without social contributions
+
+Décompte complet : <a*>Cabinet Ayusawa</a>.
+Full count: <a*>Ayusawa accounting firm</a>.
+
+Les taxes propres à certaines villes, comme celle sur les nuits d’hôtel, s’y ajoutent.
+Taxes specific to some cities, such as the one on hotel nights, come on top.
+
+dans un recensement de # : # impôts nationaux, # droits de douane, # taxes locales et # taxes affectées à des organismes
+in a # survey: # national taxes, # customs duties, # local taxes and # taxes earmarked for public bodies
+
+Décompte : <a*>Oxfam, analyse du système fiscal marocain</a>, d’après le Conseil économique, social et environnemental ; l’étude précise que la liste est incomplète.
+Count: <a*>Oxfam, analysis of the Moroccan tax system</a>, based on the Economic, Social and Environmental Council; the list is stated to be incomplete.
+
+en #, selon la commission chargée de la réforme fiscale
+in #, according to the commission in charge of tax reform
+
+Décompte complet : <a*>Commission présidentielle sur la réforme fiscale</a> : impôts officiels du pays, des États et des communes.
+Full count: <a*>Presidential Committee on Tax Reforms</a>: official taxes of the country, states and municipalities.
+
+La réforme en vigueur depuis # veut les ramener à moins de dix ; aucun nouveau décompte n’a été trouvé.
+The reform in force since # aims to cut them to fewer than ten; no new count was found.

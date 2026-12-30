@@ -25,6 +25,7 @@ for (const dir of Object.keys(SOURCE)) {
   if (c.eu) r.eu = n(c.eu[1]);
   if (o && Object.keys(o).length && (c.eu || !i || tail(o).length >= tail(i).length || tail(o).length >= 10)) r.oecd = n(o);
   if (!r.eu && !r.oecd) r.imf = n(i);
+  if (r.oecd && Object.values(o).some((l) => l.some((x) => /^§§|^§cotisations/.test(x)))) r.soc = 1;
   const names = tail(c.eu ? c.eu[1] : r.oecd ? o : i);
   if (r.imf ? names.some((x) => /^115/.test(x)) : names.some((x) => CUSTOMS.test(x))) r.customs = 1;
 }
@@ -36,9 +37,18 @@ US.forEach((u, i) => { regions[u.dir] = u.c === '09' ? { n: J('dc.json') } : { n
 const LEAF = { P: [4, 5, 6, 12, 13, 14, 15, 16, 17, 21, 26, 27, 31, 40, 41, 42, 43, 44, 45, 46, 51, 52, 148], L: [14, 15, 19, 20, 21, 26, 27, 41, 42, 44, 45, 46] }, ca = J('ca.json'), EN = { 'Prince Edward Island': 'Prince Edward Island' };
 const can = (en, level) => { const o = {}; for (const [k, v] of Object.entries(ca[en][level])) { const id = +k.split(' ')[0]; if (LEAF[level].includes(id)) for (const y in v) if (v[y] > 0) o[y] = (o[y] || 0) + 1; } return o; };
 for (const u of CAN) regions[u.dir] = { n: can(u.en, 'P'), l: can(u.en, 'L') };
+// Canada, États-Unis, Mexique : impôts de l'État fédéral, types d'impôts des provinces et des communes (chaque type compte une fois), et total en comptant à part ceux de chaque province ou État.
+const types = (level) => new Set(CAN.flatMap((u) => Object.entries(ca[u.en][level]).filter(([k, v]) => LEAF[level].includes(+k.split(' ')[0]) && Object.values(v).at(-1) > 0).map(([k]) => +k.split(' ')[0]))).size;
+// 9 : assurance-emploi ; s'y ajoutent les deux régimes publics de retraite (Canada et Québec), que ce tableau ne compte pas
+const FED = [4, 6, 7, 9, 21, 23, 25, 29, 31, 35, 36, 46, 147], fed = Object.entries(ca.Canada.F).filter(([k, v]) => FED.includes(+k.split(' ')[0]) && Object.values(v).at(-1) > 0).length;
+const lastYear = +Object.keys(Object.values(ca.Canada.F)[0]).at(-1), sum = (L) => L.reduce((t, u) => t + tail(regions[u.dir].n), 0);
+countries.Canada.lv = [lastYear, fed + 2, types('P'), types('L'), sum(CAN)];
+countries['Etats-Unis'].lv = [sum(US)];
 countries.Quebec = { qc: can('Quebec', 'P'), qcl: can('Quebec', 'L') };
 // Mexique
 const mx = J('mx.json'); for (const u of MEX) regions[u.dir] = { n: n(mx[u.c] ?? mx[+u.c]) };
+
+countries.Mexique.lv = [sum(MEX)];
 
 // Villes
 const us = J('usv.json'); for (const d in us) cities[d] = { n: Object.fromEntries(Object.entries(us[d]).filter(([y]) => y >= 2007)), s: 'US' };
@@ -57,7 +67,7 @@ for (const i in LIST) { const o = n(trim(oecd(i, A))); for (const d of LIST[i].s
 
 // Un saut d'au moins 5 et de 30 % vient d'une source devenue plus ou moins détaillée, pas de nouveaux impôts : la courbe commence après.
 const clean = (o) => { const y = Object.keys(o).filter((k) => k >= 1974 && k <= 2025); let from = 0; for (let i = 1; i <= y.length - 3; i++) { const a = o[y[i - 1]], b = o[y[i]]; if (Math.abs(a - b) >= 5 && Math.max(a, b) / Math.min(a, b) >= 1.3) from = i; } return Object.fromEntries(y.slice(from).map((k) => [k, o[k]])); };
-for (const g of [countries, regions, cities]) for (const d in g) for (const k in g[d]) if (typeof g[d][k] === 'object') g[d][k] = clean(g[d][k]);
+for (const g of [countries, regions, cities]) for (const d in g) for (const k in g[d]) if (typeof g[d][k] === 'object' && !Array.isArray(g[d][k])) g[d][k] = clean(g[d][k]);
 fs.writeFileSync(new URL('../taxes.json', import.meta.url), JSON.stringify({ countries, regions, cities }, null, 0).replace(/\},"(?=[A-Z])/g, '},\n"'));
 const show = (o) => { const k = Object.keys(o); return `${k[0]}-${k.at(-1)} ${o[k[0]]}→${o[k.at(-1)]}`; };
-for (const [name, g] of Object.entries({ countries, regions, cities })) console.log(`${name} ${Object.keys(g).length}\n${Object.entries(g).map(([d, v]) => `${d}[${Object.entries(v).filter(([, x]) => typeof x === 'object').map(([k, x]) => `${k} ${show(x)}`)}${v.customs ? '*' : ''}]`).join(' ')}`);
+for (const [name, g] of Object.entries({ countries, regions, cities })) console.log(`${name} ${Object.keys(g).length}\n${Object.entries(g).map(([d, v]) => `${d}[${Object.entries(v).filter(([, x]) => typeof x === 'object' && !Array.isArray(x)).map(([k, x]) => `${k} ${show(x)}`)}${v.customs ? '*' : ''}]`).join(' ')}`);
