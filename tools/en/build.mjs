@@ -256,7 +256,8 @@ const FILES = {
     .replace('m[4] >= 0);', 'm[4] >= 0).sort((a, b) => a[1][0].localeCompare(b[1][0]));'),
   'pdf.js': shared('pdf.js', PDF),
 };
-const picture = path.join(ROOT, 'en/apercu.png'), PREVIEW = fs.existsSync(picture) ? crypto.createHash('md5').update(fs.readFileSync(picture)).digest('hex').slice(0, 8) : '0';
+const picture = path.join(ROOT, 'en/apercu.jpg'), PREVIEW = fs.existsSync(picture) ? crypto.createHash('md5').update(fs.readFileSync(picture)).digest('hex').slice(0, 8) : '0';
+const SHIP = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'naufrage-en.webp'))).digest('hex').slice(0, 8);
 const VERSION = Object.fromEntries(Object.entries(FILES).map(([k, v]) => [k, crypto.createHash('md5').update(v).digest('hex').slice(0, 8)]));
 
 // ---- Addresses: files shared with the French pages are one level further up.
@@ -305,7 +306,8 @@ const tidy = (fr, dir) => {
   h = h.replace(/>(G\+D|G|D)<\/button>/g, (m, l) => `>${{ G: 'L', D: 'R', 'G+D': 'L+R' }[l]}</button>`);
   h = h.replace(/<a ([^>]*)href="https:\/\/(?:www\.)?libertarien\.net\/Naufrages\//g, `<a $1href="${SITE}en/`);
   h = h.replace(/(<link rel="canonical" href="|<meta property="og:url" content=")https:\/\/www\.libertarien\.net\/Naufrages\//g, `$1${SITE}en/`);
-  h = h.replace(/(<meta property="og:image" content=")[^"]*/, (m, a) => `${a}${SITE}en/apercu.png?v=${PREVIEW}`).replace(/(<meta property="og:image:alt" content=")[^"]*/, '$1Top of the SHIPWRECKS page: the title, the introduction and the maps of the world and Europe.');
+  h = h.replace(/(<meta property="og:image" content=")[^"]*/, (m, a) => `${a}${SITE}en/apercu.jpg?v=${PREVIEW}`).replace(/(<meta property="og:image:alt" content=")[^"]*/, '$1In black and white, the title SHIPWRECKS in front of a sinking liner covered with “Quick! Vote!” posters.');
+  h = h.replace(/\.\.\/naufrage\.webp\?v=\w+/, () => `../naufrage-en.webp?v=${SHIP}`);
   h = h.replace(/<\/title>/, '</title>\n<meta property="og:locale" content="en_GB">');
   return h;
 };

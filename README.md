@@ -11,7 +11,8 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `index.html` | The master page, NAUFRAGES: a world map and a map of Europe with a link to each country, the list of the debts that are falling, then one tile per country with its flag, a small chart (debt, public spending, GDP) with the line of governments below it, the debt/GDP ratio, inflation, unemployment, tax freedom day and a live debt clock. One menu sorts the tiles by any of 34 figures, in either direction, another converts all the clocks, and one button downloads every page as PDF in a ZIP file. Written by `tools/master.mjs`. |
 | `<Country>/index.html` | The country page: interactive charts, a currency menu, a PDF button, the full data table, definitions and sources. Apart from the flag, the currency menu and the PDF button it is one self-contained file, with no build step. |
 | `<Country>/export/` | The same charts as images (`site-1600x900`, `site-svg`, `reseaux-1080x1350`, `apercu-lien-1200x630`), the data as CSV, a standalone copy of the page and texts for social media. The charts added by `tools/panels.mjs` are in the CSV and the standalone copy, not in the images. |
-| `apercu.png` | The picture social networks show under a link to the main page: a snapshot of its top. |
+| `naufrage.webp` | The sinking liner behind the introduction of the main page, supplied by the site's owner and converted from their PNG (not in Git). `naufrage-en.webp` is the same with “Quick! Vote!” on the posters, for the English page. |
+| `apercu.jpg` | The picture social networks show under a link to the main page: its title over the liner. `apercu.png` is the older one, kept for links already shared. |
 | `devises.js` | The currency menu and its exchange rates, shared by all pages. Without it, pages still work in their own currency. |
 | `pdf.js` | Makes the PDF files in the visitor’s browser, when a PDF button is used. |
 | `/partager.js` | The row « Partager » of the main page. The file is not here: it is `V2/web/public/partager.js`, shared by the whole site. |
@@ -22,7 +23,8 @@ Live at **https://www.libertarien.net/Naufrages/**
 | `tools/latest.json` | Figures newer than the charts, for the clocks and the tiles only. Absent until there are some. |
 | `tools/clocks.mjs` | Writes the preview for social networks (headline and `comparaison-lien.png` of the page), the flag, the crown, the PDF button, the debt clock, the debt/GDP ratio, the law clock, the immigration counter, the line of governments and chambers, the currency menu and the link to the master page into every country page. |
 | `tools/currency.mjs` | The flag and currency part of `clocks.mjs`, with the currency of each page. |
-| `tools/preview.mjs` | Takes `apercu.png` with Edge or Chrome. Run it, then `master.mjs`, after a change to the title, the introduction or the maps of the main page. |
+| `tools/quick.mjs` | Makes `naufrage-en.webp` from the owner's PNG: replaces « VITE » with « QUICK » on the posters. Then run `en/build.mjs`, `preview.mjs en` and `en/build.mjs` again. |
+| `tools/preview.mjs` | Takes `apercu.jpg` with Edge or Chrome (`en` for the English one). Run it, then `master.mjs`, after a change to the title, the line under it or `naufrage.webp`. |
 | `tools/regimes.mjs` | Which countries get a crown. |
 | `tools/countries.mjs` | ISO code of each page, and where its debt comes from. |
 | `tools/figures.mjs` | Downloads unemployment, taxes, army, police and aid into `tools/figures.json`. |

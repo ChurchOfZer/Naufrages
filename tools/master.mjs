@@ -227,13 +227,14 @@ const WORDS = { 197: 'Cent quatre-vingt-dix-sept', 168: 'Cent soixante-huit', 14
 const some = WORDS[count] || String(count);
 const description = `Dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, couleur politique, armée, police, aide internationale et liberté économique de ${some.toLowerCase()} pays, année par année, de 1974 à 2025.`;
 // Picture shown by social networks under a link to this page, made by preview.mjs. Its address changes with it, so that they fetch the new one.
-const PICTURE = path.join(ROOT, 'apercu.png');
+const stamp = (file) => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, file))).digest('hex').slice(0, 8);
+const PICTURE = path.join(ROOT, 'apercu.jpg');
 const picture = !fs.existsSync(PICTURE) ? '' : `
-<meta property="og:image" content="https://www.libertarien.net/Naufrages/apercu.png?v=${crypto.createHash('md5').update(fs.readFileSync(PICTURE)).digest('hex').slice(0, 8)}">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://www.libertarien.net/Naufrages/apercu.jpg?v=${stamp('apercu.jpg')}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Haut de la page NAUFRAGES : le titre, l’introduction et les cartes du monde et de l’Europe.">
+<meta property="og:image:alt" content="En noir et blanc, le titre NAUFRAGES devant un paquebot qui coule, couvert d’affiches « Vite ! Vote ! ».">
 <meta name="twitter:card" content="summary_large_image">`;
 
 const html = `<!DOCTYPE html>
@@ -303,9 +304,16 @@ a:focus-visible{outline:none}.lt:focus-visible,select:focus-visible,h2 a:focus-v
 @media(max-width:860px){.m{grid-template-columns:minmax(0,1fr);gap:22px}.europe{max-width:560px}}
 @media(max-width:860px){.l{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
 @media(max-width:600px){#pdf{margin-left:0}.l{grid-template-columns:minmax(0,1fr)}.y{grid-column:1/-1}.c{grid-template-rows:auto}.c>svg{height:143px}header p{font-size:17px}.world{stroke-width:.9}}
+/* The shipwreck behind the introduction, as on /Guerre/: full width, always dark. Only where .hero is: portails.mjs copies this style. */
+body:has(.hero){overflow-x:clip}header:has(.hero){color-scheme:dark;color:var(--ink);isolation:isolate;z-index:1;padding-bottom:44px}
+.hero{position:absolute;inset:0 calc(50% - 50vw);z-index:-1;overflow:hidden;background:#080808}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 60%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.86) 0,rgba(8,8,8,.8) 40%,rgba(8,8,8,.5) 56%,rgba(8,8,8,.06) 70%,transparent)}
+header:has(.hero) :is(p,.lt){text-shadow:0 1px 6px #080808}header:has(.hero) :is(.lg,.sw){background:rgba(8,8,8,.72)}
+@media(max-width:860px){header:has(.hero){padding-bottom:230px}.hero img{top:auto;bottom:0;height:300px;object-position:66% 100%;-webkit-mask:linear-gradient(transparent,#000 110px);mask:linear-gradient(transparent,#000 110px)}.hero:after{background:linear-gradient(transparent calc(100% - 300px),rgba(8,8,8,.7) calc(100% - 290px),transparent calc(100% - 190px))}}
 ${SEARCH_CSS}
 </style></head><body>${topBar('')}<main>
-<header><a class="lt" href="https://www.libertarien.net/">Libertarien.net</a><h1>NAUFRAGES</h1>
+<header><div class="hero"><img src="naufrage.webp?v=${stamp('naufrage.webp')}" width="1904" height="640" alt="" fetchpriority="high"></div><a class="lt" href="https://www.libertarien.net/">Libertarien.net</a><h1>NAUFRAGES</h1>
 <p class="s">La magie de la démocratie</p>
 ${switcher('', '')}
 <p>${some} pays, de 1974 à 2025 : dette publique, impôts, dépenses de l’État, agents publics, normes, inflation, chômage, immigration, criminalité, salaire des dirigeants, armée, police et aide internationale. La politique asservit, ruine, et tue. Choisissez un pays sur la carte ou dans la liste pour voir dans quelle mesure. Les sceptiques peuvent s’amuser à chercher où l’État et son administration améliorent la vie des gens, et à chercher où voter a la moindre influence « positive ».</p><mdl-partage style="margin-top:14px"></mdl-partage></header>

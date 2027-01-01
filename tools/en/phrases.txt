@@ -9949,3 +9949,9 @@ Sources: <a*>British Columbia Ministry of Finance, # review</a>; <a*>local taxes
 
 Sources : <a*>ministère des Finances de l’Ontario</a> ; <a*>Ville de Toronto</a> ; <a*>règlement sur l’eau</a> ; <a*>Statistique PP, tableau #-#-#</a>, qui donne aussi la courbe, depuis #.
 Sources: <a*>Ontario Ministry of Finance</a>; <a*>City of Toronto</a>; <a*>water regulation</a>; <a*>Statistics PP, table #-#-#</a>, which also gives the curve, since #.
+
+En noir et blanc, le titre NAUFRAGES devant un paquebot qui coule, couvert d’affiches « Vite !
+In black and white, the title SHIPWRECKS in front of a sinking liner covered with posters: “Quick!
+
+Vote ! ».
+Vote!”.
